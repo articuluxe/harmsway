@@ -31,93 +31,100 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-petunia "A theme inspired by petunia colors.")
+(deftheme guava-themes-petunia
+  "A theme inspired by petunia colors."
+  :background-mode 'dark
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (petunia-class '((class color) (min-colors 257)))
-      (petunia-black                     "#000000")
-      (petunia-white                     "#FFFFFF")
+       (petunia-class '((class color) (min-colors 257)))
 
-      (petunia-red                       "#e60046")
-      (petunia-pink                      "#be64aa")
-      (petunia-cream                     "#ffa0a0")
-      (petunia-light-orange              "#ffb478")
-      (petunia-orange                    "#ff8728")
+       ;; Effective colors
+       (petunia-black                     "#000000")
+       (petunia-white                     "#FFFFFF")
 
-      (petunia-yellow                    "#e6e678")
+       (petunia-red                       "#e60046")
+       (petunia-pink                      "#be64aa")
+       (petunia-cream                     "#ffa0a0")
+       (petunia-light-orange              "#ffb478")
+       (petunia-orange                    "#ff8728")
 
-      (petunia-light-green               "#78c878")
-      (petunia-green-forest              "#008741")
-      (petunia-alt-green-forest          "#006941")
+       (petunia-yellow                    "#e6e678")
 
-      (petunia-blue                      "#287dd7")
-      (petunia-cyan                      "#00d7d7")
-      (petunia-dark-cyan                 "#007373")
+       (petunia-light-green               "#78c878")
+       (petunia-green-forest              "#008741")
 
-      (petunia-purple                    "#8c6ecd")
+       (petunia-blue                      "#287dd7")
+       (petunia-cyan                      "#00d7d7")
+       (petunia-dark-cyan                 "#007373")
 
-      (petunia-fg-1                      "#FFFFFF")
-      (petunia-fg-2                      "#c3c3c3")
-      (petunia-bg-1                      "#000000")
-      (petunia-highlight                 "#1e1e1e")
-      (petunia-shadow                    "#b3b3b3")
-      (petunia-tooltip                   "#ffffe0")
-      (petunia-region-1                  "#3246cd")
-      (petunia-region-2                  "#32a0cd")
+       (petunia-purple                    "#8264c3")
 
-      (petunia-error                     "#FF0000")
-      (petunia-warning                   "#ffff00")
-      (petunia-success                   "#00ff00")
-      (petunia-change                    "#3246cd")
+       ;; Harmonic colors
+       (petunia-complementary-a-0         "#46C8A5")
+       (petunia-complementary-a-1         "#C84669")
 
-      (petunia-mode-line                 "#8c6ecd")
-      (petunia-mode-line-inactive        "#008741")
-      (petunia-mode-line-modified        "#a9c9d7")
-      (petunia-bell                      "#FFDB5A")
+       (petunia-tetradic-a-0              "#a9c9d7")
+       (petunia-tetradic-a-1              "#CEA9D7")
+       (petunia-tetradic-a-2              "#D7B7A9")
+       (petunia-tetradic-a-3              "#B2D7A9")
 
-      (petunia-tab-1                     petunia-mode-line)
-      (petunia-tab-2                     petunia-mode-line-inactive)
-      (petunia-tab-3                     petunia-alt-green-forest)
+       (petunia-tetradic-b-0              "#A646B9")
+       (petunia-tetradic-b-1              "#59B946")
+       (petunia-tetradic-b-2              "#B96C46")
+       (petunia-tetradic-b-3              "#4693B9")
 
-      (petunia-fl-comment                petunia-light-green)
-      (petunia-fl-string                 petunia-orange)
-      (petunia-fl-keyword                petunia-green-forest)
-      (petunia-fl-builtin                petunia-purple)
-      (petunia-fl-type                   petunia-yellow)
-      (petunia-fl-function-name          petunia-red)
-      (petunia-fl-variable-name          petunia-pink)
-      (petunia-fl-constant               petunia-blue)
-      (petunia-fl-warning                petunia-warning)
-      (petunia-fl-punctuation            petunia-fg-2)
-      (petunia-fl-negation-char          petunia-light-orange)
+       ;; Symbolic colors
+       (petunia-fg-1                      "#FFFFFF")
+       (petunia-fg-2                      "#c3c3c3")
+       (petunia-bg-1                      "#000000")
+       (petunia-highlight                 "#1e1e1e")
+       (petunia-shadow                    "#b3b3b3")
+       (petunia-tooltip                   "#ffffe0")
+       (petunia-region-1                  "#3246cd")
+       (petunia-region-2                  "#32a0cd")
 
-      (petunia-diff-added                "#5aa05a")
-      (petunia-diff-removed              "#a05a5a")
-      (petunia-diff-refine-added         "#007800")
-      (petunia-diff-refine-removed       "#780000")
-      (petunia-diff-header               "#5a5a5a")
-      (petunia-diff-file-header          "#3c3c3c")
-      (petunia-diff-context              "#828282")
-      (petunia-smerge-base               "#5A5AA0")
+       (petunia-mode-line                 petunia-purple)
+       (petunia-mode-line-inactive        petunia-green-forest)
+       (petunia-mode-line-modified        petunia-tetradic-a-0)
+       (petunia-paren                     petunia-mode-line)
+       (petunia-bell                      "#FFDB5A")
 
-      (petunia-complementary-a-0         "#46C8A5")
-      (petunia-complementary-a-1         "#C84669")
+       (petunia-tab-1                     petunia-mode-line)
+       (petunia-tab-2                     petunia-mode-line-inactive)
+       (petunia-tab-3                     "#006941")
 
-      (petunia-tetradic-a-0              petunia-mode-line-modified)
-      (petunia-tetradic-a-1              "#CEA9D7")
-      (petunia-tetradic-a-2              "#D7B7A9")
-      (petunia-tetradic-a-3              "#B2D7A9")
+       (petunia-error                     "#FF0000")
+       (petunia-warning                   "#ffff00")
+       (petunia-success                   "#00ff00")
+       (petunia-change                    "#3246cd")
 
-      (petunia-tetradic-b-0              "#A646B9")
-      (petunia-tetradic-b-1              "#59B946")
-      (petunia-tetradic-b-2              "#B96C46")
-      (petunia-tetradic-b-3              "#4693B9"))
+       (petunia-diff-added                "#5aa05a")
+       (petunia-diff-removed              "#a05a5a")
+       (petunia-diff-refine-added         "#007800")
+       (petunia-diff-refine-removed       "#780000")
+       (petunia-diff-header               "#5a5a5a")
+       (petunia-diff-file-header          "#3c3c3c")
+       (petunia-diff-context              "#828282")
+       (petunia-smerge-base               "#5A5AA0")
+
+       (petunia-fl-comment                petunia-light-green)
+       (petunia-fl-string                 petunia-orange)
+       (petunia-fl-keyword                petunia-green-forest)
+       (petunia-fl-builtin                petunia-purple)
+       (petunia-fl-type                   petunia-blue)
+       (petunia-fl-function-name          petunia-red)
+       (petunia-fl-variable-name          petunia-pink)
+       (petunia-fl-constant               petunia-yellow)
+       (petunia-fl-warning                petunia-warning)
+       (petunia-fl-punctuation            petunia-fg-2)
+       (petunia-fl-negation-char          petunia-light-orange))
 
   (custom-theme-set-faces
    'guava-themes-petunia
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,petunia-class (:foreground ,petunia-fg-1 :background ,petunia-bg-1))))
@@ -149,12 +156,9 @@
    `(font-lock-function-name-face ((,petunia-class (:foreground ,petunia-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,petunia-class (:foreground ,petunia-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,petunia-class (:foreground ,petunia-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,petunia-class (:foreground ,petunia-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,petunia-class (:inherit warning))))
    `(font-lock-punctuation-face ((,petunia-class (:foreground ,petunia-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,petunia-class (:foreground ,petunia-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,petunia-class (:foreground ,petunia-white :background ,petunia-mode-line))))
@@ -207,8 +211,8 @@
    `(tab-line-highlight ((,petunia-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,petunia-class (:foreground ,petunia-black :background ,petunia-bell))))
-   `(show-paren-mismatch ((,petunia-class (:foreground ,petunia-white :background ,petunia-error :inherit show-paren-match))))
+   `(show-paren-match ((,petunia-class (:foreground ,petunia-bg-1 :background ,petunia-paren))))
+   `(show-paren-mismatch ((,petunia-class (:background ,petunia-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,petunia-class (:background ,petunia-error))))
@@ -258,6 +262,7 @@
    `(smerge-base ((,petunia-class (:foreground ,petunia-white :background ,petunia-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,petunia-class (:weight bold :foreground ,petunia-mode-line :inherit highlight))))
    `(completions-common-part ((,petunia-class (:foreground ,petunia-warning :weight bold))))
    `(completions-first-difference ((,petunia-class (:foreground ,petunia-error :weight bold))))
 
@@ -274,6 +279,7 @@
    `(org-document-title ((,petunia-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,petunia-class (:inherit shadow))))
    `(org-meta-line ((,petunia-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,petunia-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,petunia-class (:foreground ,petunia-tab-3))))
@@ -317,8 +323,8 @@
    `(package-status-dependency ((,petunia-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,petunia-class (:weight bold :foreground ,petunia-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,petunia-class (:weight bold :foreground ,petunia-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,petunia-class (:weight bold :foreground ,petunia-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,petunia-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,petunia-class (:foreground ,petunia-mode-line :distant-foreground unspecified))))
@@ -347,7 +353,7 @@
    `(eww-form-textarea ((,petunia-class (:foreground ,petunia-fg-1 :background ,petunia-tab-3 :box (:line-width 1 :color ,petunia-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,petunia-class (:foreground ,petunia-pink))))
@@ -379,10 +385,14 @@
    `(doom-modeline-project-parent-dir ((,petunia-class (:foreground ,petunia-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,petunia-class (:foreground ,petunia-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,petunia-class (:foreground ,petunia-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,petunia-class (:foreground ,petunia-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,petunia-class (:weight bold :foreground ,petunia-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,petunia-class (:foreground ,petunia-fg-1 :background ,petunia-bg-1))))
-   `(corfu-current ((,petunia-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,petunia-class (:weight bold :foreground ,petunia-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,petunia-class (:background ,petunia-shadow))))
    `(corfu-border ((,petunia-class (:background ,petunia-shadow))))
 
@@ -424,8 +434,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-petunia-theme.el ends here

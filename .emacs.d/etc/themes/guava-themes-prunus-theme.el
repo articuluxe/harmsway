@@ -31,105 +31,108 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-prunus "A theme inspired by cherry colors.")
+(deftheme guava-themes-prunus
+  "A theme inspired by cherry colors."
+  :background-mode 'dark
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (prunus-class '((class color) (min-colors 257)))
-      (prunus-black                     "#000000")
-      (prunus-white                     "#FFFFFF")
+       (prunus-class '((class color) (min-colors 257)))
 
-      (prunus-light-brown               "#826455")
-      (prunus-alt-light-brown           "#9b7d6e")
-      (prunus-brown                     "#50463c")
-      (prunus-alt-brown                 "#645a50")
-      (prunus-coffee                    "#bea091")
+       ;; Effective colors
+       (prunus-black                     "#000000")
+       (prunus-white                     "#FFFFFF")
 
-      (prunus-light-green               "#50a05f")
-      (prunus-green-forest              "#007341")
-      (prunus-green-subdued             "#2d5519")
-      (prunus-oxidized-green            "#4e584e")
+       (prunus-light-brown               "#826455")
+       (prunus-alt-light-brown           "#9b7d6e")
+       (prunus-brown                     "#50463c")
+       (prunus-alt-brown                 "#645a50")
+       (prunus-coffee                    "#bea091")
 
-      (prunus-light-red                 "#be3c32")
-      (prunus-red                       "#a01e14")
-      (prunus-deep-red                  "#781e14")
-      (prunus-light-pink                "#cd7888")
-      (prunus-pink                      "#cd3c88")
+       (prunus-light-green               "#50a05f")
+       (prunus-green-forest              "#007341")
+       (prunus-green-subdued             "#2d5519")
+       (prunus-oxidized-green            "#4e584e")
 
-      (prunus-blue                      "#4650e1")
-      (prunus-deep-blue                 "#4650af")
-      (prunus-cyan                      "#00b9b9")
-      (prunus-dark-cyan                 "#006969")
+       (prunus-light-red                 "#be3c32")
+       (prunus-red                       "#a01e14")
+       (prunus-deep-red                  "#781e14")
+       (prunus-light-pink                "#cd7888")
+       (prunus-pink                      "#cd3c88")
 
-      (prunus-purple                    "#7350a0")
-      (prunus-purple-red                "#8B2252")
+       (prunus-blue                      "#4650e1")
+       (prunus-deep-blue                 "#4650af")
+       (prunus-cyan                      "#00b9b9")
+       (prunus-dark-cyan                 "#006969")
 
-      (prunus-fg-1                      "#ebafc8")
-      (prunus-fg-2                      "#af738c")
-      (prunus-bg-1                      "#190f05")
-      (prunus-highlight                 "#2d2319")
-      (prunus-shadow                    "#b3b3b3")
-      (prunus-tooltip                   "#ffffe0")
-      (prunus-region-1                  "#3c3228")
-      (prunus-region-2                  "#645a50")
+       (prunus-purple                    "#7350a0")
+       (prunus-purple-red                "#8B2252")
 
-      (prunus-error                     "#FF0000")
-      (prunus-warning                   "#f6d911")
-      (prunus-success                   "#23D734")
-      (prunus-change                    "#4650e1")
+       ;; Harmonic colors
+       (prunus-complementary-a-0         "#46C8A5")
+       (prunus-complementary-a-1         "#C84669")
 
-      (prunus-mode-line                 "#50463c")
-      (prunus-mode-line-inactive        "#645a50")
-      (prunus-mode-line-modified        "#D2DCA0")
-      (prunus-bell                      "#465a5a")
+       (prunus-tetradic-a-0              "#D2DCA0")
+       (prunus-tetradic-a-1              "#A0DCC8")
+       (prunus-tetradic-a-2              "#AAA0DC")
+       (prunus-tetradic-a-3              "#DCA0B4")
 
-      (prunus-tab-1                     prunus-mode-line)
-      (prunus-tab-2                     prunus-mode-line-inactive)
-      (prunus-tab-3                     prunus-alt-light-brown)
+       (prunus-tetradic-b-0              "#A646B9")
+       (prunus-tetradic-b-1              "#59B946")
+       (prunus-tetradic-b-2              "#B96C46")
+       (prunus-tetradic-b-3              "#4693B9")
 
-      (prunus-fl-comment                prunus-green-forest)
-      (prunus-fl-string                 prunus-purple-red)
-      (prunus-fl-keyword                prunus-light-brown)
-      (prunus-fl-builtin                prunus-pink)
-      (prunus-fl-type                   prunus-coffee)
-      (prunus-fl-function-name          prunus-red)
-      (prunus-fl-variable-name          prunus-green-subdued)
-      (prunus-fl-constant               prunus-purple)
-      (prunus-fl-warning                prunus-warning)
-      (prunus-fl-punctuation            prunus-fg-2)
-      (prunus-fl-negation-char          prunus-deep-red)
+       ;; Symbolic colors
+       (prunus-fg-1                      "#ebafc8")
+       (prunus-fg-2                      "#af738c")
+       (prunus-bg-1                      "#190f05")
+       (prunus-highlight                 "#2d2319")
+       (prunus-shadow                    "#b3b3b3")
+       (prunus-tooltip                   "#ffffe0")
+       (prunus-region-1                  "#3c3228")
+       (prunus-region-2                  "#645a50")
 
-      (prunus-diff-added                "#5aa05a")
-      (prunus-diff-removed              "#a05a5a")
-      (prunus-diff-refine-added         "#007800")
-      (prunus-diff-refine-removed       "#780000")
-      (prunus-diff-header               "#5a5a5a")
-      (prunus-diff-file-header          "#3c3c3c")
-      (prunus-diff-context              "#828282")
-      (prunus-smerge-base               "#5A5AA0")
+       (prunus-mode-line                 prunus-brown)
+       (prunus-mode-line-inactive        prunus-alt-brown)
+       (prunus-mode-line-modified        prunus-tetradic-a-0)
+       (prunus-paren                     prunus-mode-line)
+       (prunus-bell                      "#465a5a")
 
-      (prunus-tetradic-b-0                "#af50c8")
-      (prunus-tetradic-b-1                "#28a03c")
-      (prunus-tetradic-b-2                "#ff6400")
-      (prunus-tetradic-b-3                "#3c82ff")
+       (prunus-tab-1                     prunus-mode-line)
+       (prunus-tab-2                     prunus-mode-line-inactive)
+       (prunus-tab-3                     "#9b7d6e")
 
-      (prunus-complementary-a-0         "#46C8A5")
-      (prunus-complementary-a-1         "#C84669")
+       (prunus-error                     "#FF0000")
+       (prunus-warning                   "#f6d911")
+       (prunus-success                   "#23D734")
+       (prunus-change                    "#4650e1")
 
-      (prunus-tetradic-a-0              prunus-mode-line-modified)
-      (prunus-tetradic-a-1              "#A0DCC8")
-      (prunus-tetradic-a-2              "#AAA0DC")
-      (prunus-tetradic-a-3              "#DCA0B4")
+       (prunus-diff-added                "#5aa05a")
+       (prunus-diff-removed              "#a05a5a")
+       (prunus-diff-refine-added         "#007800")
+       (prunus-diff-refine-removed       "#780000")
+       (prunus-diff-header               "#5a5a5a")
+       (prunus-diff-file-header          "#3c3c3c")
+       (prunus-diff-context              "#828282")
+       (prunus-smerge-base               "#5A5AA0")
 
-      (prunus-tetradic-b-0              "#A646B9")
-      (prunus-tetradic-b-1              "#59B946")
-      (prunus-tetradic-b-2              "#B96C46")
-      (prunus-tetradic-b-3              "#4693B9"))
+       (prunus-fl-comment                prunus-green-forest)
+       (prunus-fl-string                 prunus-purple-red)
+       (prunus-fl-keyword                prunus-light-brown)
+       (prunus-fl-builtin                prunus-pink)
+       (prunus-fl-type                   prunus-coffee)
+       (prunus-fl-function-name          prunus-red)
+       (prunus-fl-variable-name          prunus-green-subdued)
+       (prunus-fl-constant               prunus-purple)
+       (prunus-fl-warning                prunus-warning)
+       (prunus-fl-punctuation            prunus-fg-2)
+       (prunus-fl-negation-char          prunus-deep-red))
 
   (custom-theme-set-faces
    'guava-themes-prunus
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,prunus-class (:foreground ,prunus-fg-1 :background ,prunus-bg-1))))
@@ -161,12 +164,9 @@
    `(font-lock-function-name-face ((,prunus-class (:foreground ,prunus-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,prunus-class (:foreground ,prunus-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,prunus-class (:foreground ,prunus-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,prunus-class (:foreground ,prunus-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,prunus-class (:inherit warning))))
    `(font-lock-punctuation-face ((,prunus-class (:foreground ,prunus-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,prunus-class (:foreground ,prunus-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,prunus-class (:foreground ,prunus-white :background ,prunus-mode-line))))
@@ -219,8 +219,8 @@
    `(tab-line-highlight ((,prunus-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,prunus-class (:foreground ,prunus-white :background ,prunus-bell))))
-   `(show-paren-mismatch ((,prunus-class (:foreground ,prunus-white :background ,prunus-error :inherit show-paren-match))))
+   `(show-paren-match ((,prunus-class (:foreground ,prunus-bg-1 :background ,prunus-paren))))
+   `(show-paren-mismatch ((,prunus-class (:background ,prunus-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,prunus-class (:background ,prunus-error))))
@@ -270,6 +270,7 @@
    `(smerge-base ((,prunus-class (:foreground ,prunus-white :background ,prunus-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,prunus-class (:weight bold :foreground ,prunus-mode-line :inherit highlight))))
    `(completions-common-part ((,prunus-class (:foreground ,prunus-warning :weight bold))))
    `(completions-first-difference ((,prunus-class (:foreground ,prunus-error :weight bold))))
 
@@ -286,6 +287,7 @@
    `(org-document-title ((,prunus-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,prunus-class (:inherit shadow))))
    `(org-meta-line ((,prunus-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,prunus-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,prunus-class (:foreground ,prunus-tab-3))))
@@ -329,8 +331,8 @@
    `(package-status-dependency ((,prunus-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,prunus-class (:weight bold :foreground ,prunus-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,prunus-class (:weight bold :foreground ,prunus-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,prunus-class (:weight bold :foreground ,prunus-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,prunus-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,prunus-class (:foreground ,prunus-mode-line :distant-foreground unspecified))))
@@ -359,7 +361,7 @@
    `(eww-form-textarea ((,prunus-class (:foreground ,prunus-fg-1 :background ,prunus-tab-3 :box (:line-width 1 :color ,prunus-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,prunus-class (:foreground ,prunus-light-pink))))
@@ -391,10 +393,14 @@
    `(doom-modeline-project-parent-dir ((,prunus-class (:foreground ,prunus-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,prunus-class (:foreground ,prunus-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,prunus-class (:foreground ,prunus-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,prunus-class (:foreground ,prunus-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,prunus-class (:weight bold :foreground ,prunus-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,prunus-class (:foreground ,prunus-fg-1 :background ,prunus-bg-1))))
-   `(corfu-current ((,prunus-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,prunus-class (:weight bold :foreground ,prunus-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,prunus-class (:background ,prunus-shadow))))
    `(corfu-border ((,prunus-class (:background ,prunus-shadow))))
 
@@ -436,8 +442,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-prunus-theme.el ends here

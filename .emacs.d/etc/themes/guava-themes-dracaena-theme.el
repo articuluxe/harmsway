@@ -31,96 +31,104 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-dracaena "A theme inspired by the dragon tree colors.")
+(deftheme guava-themes-dracaena
+  "A theme inspired by the dragon tree colors."
+  :background-mode 'dark
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (dracaena-class '((class color) (min-colors 257)))
-      (dracaena-black                     "#000000")
-      (dracaena-white                     "#FFFFFF")
+       (dracaena-class '((class color) (min-colors 257)))
 
-      (dracaena-gray                      "#484e4b")
+       ;; Effective colors
+       (dracaena-black                     "#000000")
+       (dracaena-white                     "#FFFFFF")
 
-      (dracaena-light-green               "#78be78")
-      (dracaena-green                     "#288c23")
+       (dracaena-gray                      "#5c625f")
 
-      (dracaena-snakeplant-yellow         "#dcd78c")
+       (dracaena-light-green               "#78be78")
+       (dracaena-green                     "#288c23")
 
-      (dracaena-light-orange              "#ffb38f")
-      (dracaena-orange                    "#e6825f")
-      (dracaena-orange-red                "#f06e6e")
-      (dracaena-red                       "#b43c50")
-      (dracaena-pink                      "#cd6eaf")
+       (dracaena-snakeplant-yellow         "#dcd78c")
 
-      (dracaena-light-brown               "#a89d92")
+       (dracaena-light-orange              "#ffb38f")
+       (dracaena-orange                    "#e6825f")
+       (dracaena-orange-red                "#f06e6e")
+       (dracaena-red                       "#b43c50")
+       (dracaena-pink                      "#cd6eaf")
 
-      (dracaena-light-blue                "#6496f0")
-      (dracaena-blue                      "#2d50d5")
-      (dracaena-steel-blue                "#4678d2")
-      (dracaena-cyan                      "#00d7d7")
-      (dracaena-dark-cyan                 "#008787")
+       (dracaena-light-brown               "#a89d92")
 
-      (dracaena-fg-1                      "#becee6")
-      (dracaena-fg-2                      "#8292aa")
-      (dracaena-bg-1                      "#343a37")
-      (dracaena-highlight                 "#252b28")
-      (dracaena-shadow                    "#b3b3b3")
-      (dracaena-tooltip                   "#ffffe0")
-      (dracaena-region-1                  "#883634")
-      (dracaena-region-2                  "#005f55")
+       (dracaena-light-blue                "#6496f0")
+       (dracaena-blue                      "#2d50d5")
+       (dracaena-steel-blue                "#4678d2")
+       (dracaena-cyan                      "#00d7d7")
+       (dracaena-dark-cyan                 "#008787")
 
-      (dracaena-error                     "#FF0000")
-      (dracaena-warning                   "#f6be14")
-      (dracaena-success                   "#29d925")
-      (dracaena-change                    "#2d50d5")
+       ;; Harmonic colors
+       (dracaena-complementary-a-0         "#46E6A6")
+       (dracaena-complementary-a-1         "#E64686")
 
-      (dracaena-mode-line                 "#b43c50")
-      (dracaena-mode-line-inactive        "#5c625f")
-      (dracaena-mode-line-modified        "#D29B7D")
-      (dracaena-bell                      "#3CB464")
+       (dracaena-tetradic-a-0              "#96DCC8")
+       (dracaena-tetradic-a-1              "#DC96AA")
+       (dracaena-tetradic-a-2              "#A596DC")
+       (dracaena-tetradic-a-3              "#CDDC96")
 
-      (dracaena-tab-1                     dracaena-mode-line)
-      (dracaena-tab-2                     dracaena-mode-line-inactive)
-      (dracaena-tab-3                     dracaena-gray)
+       (dracaena-tetradic-b-0              "#BA5ACD")
+       (dracaena-tetradic-b-1              "#6DCD5A")
+       (dracaena-tetradic-b-2              "#CD805A")
+       (dracaena-tetradic-b-3              "#5AA7CD")
 
-      (dracaena-fl-comment                dracaena-green)
-      (dracaena-fl-string                 dracaena-snakeplant-yellow)
-      (dracaena-fl-keyword                dracaena-light-green)
-      (dracaena-fl-builtin                dracaena-red)
-      (dracaena-fl-type                   dracaena-pink)
-      (dracaena-fl-function-name          dracaena-light-orange)
-      (dracaena-fl-variable-name          dracaena-orange-red)
-      (dracaena-fl-constant               dracaena-light-blue)
-      (dracaena-fl-warning                dracaena-warning)
-      (dracaena-fl-punctuation            dracaena-fg-2)
-      (dracaena-fl-negation-char          dracaena-orange)
+       ;; Symbolic colors
+       (dracaena-fg-1                      "#becee6")
+       (dracaena-fg-2                      "#8292aa")
+       (dracaena-bg-1                      "#343a37")
+       (dracaena-highlight                 "#252b28")
+       (dracaena-shadow                    "#b3b3b3")
+       (dracaena-tooltip                   "#ffffe0")
+       (dracaena-region-1                  "#883634")
+       (dracaena-region-2                  "#005f55")
 
-      (dracaena-diff-added                "#5aa05a")
-      (dracaena-diff-removed              "#a05a5a")
-      (dracaena-diff-refine-added         "#007800")
-      (dracaena-diff-refine-removed       "#780000")
-      (dracaena-diff-header               "#5a5a5a")
-      (dracaena-diff-file-header          "#3c3c3c")
-      (dracaena-diff-context              "#828282")
-      (dracaena-smerge-base               "#5A5AA0")
+       (dracaena-mode-line                 dracaena-red)
+       (dracaena-mode-line-inactive        dracaena-gray)
+       (dracaena-mode-line-modified        dracaena-tetradic-a-0)
+       (dracaena-paren                     dracaena-mode-line)
+       (dracaena-bell                      "#3CB464")
 
-      (dracaena-complementary-a-0         "#46E6A6")
-      (dracaena-complementary-a-1         "#E64686")
+       (dracaena-tab-1                     dracaena-mode-line)
+       (dracaena-tab-2                     dracaena-mode-line-inactive)
+       (dracaena-tab-3                     "#484e4b")
 
-      (dracaena-tetradic-a-0              dracaena-mode-line-modified)
-      (dracaena-tetradic-a-1              "#8AD27D")
-      (dracaena-tetradic-a-2              "#c57dd2")
-      (dracaena-tetradic-a-3              "#7DB4D2")
+       (dracaena-error                     "#FF0000")
+       (dracaena-warning                   "#f6be14")
+       (dracaena-success                   "#29d925")
+       (dracaena-change                    "#2d50d5")
 
-      (dracaena-tetradic-b-0              "#BA5ACD")
-      (dracaena-tetradic-b-1              "#6DCD5A")
-      (dracaena-tetradic-b-2              "#CD805A")
-      (dracaena-tetradic-b-3              "#5AA7CD"))
+       (dracaena-diff-added                "#5aa05a")
+       (dracaena-diff-removed              "#a05a5a")
+       (dracaena-diff-refine-added         "#007800")
+       (dracaena-diff-refine-removed       "#780000")
+       (dracaena-diff-header               "#5a5a5a")
+       (dracaena-diff-file-header          "#3c3c3c")
+       (dracaena-diff-context              "#828282")
+       (dracaena-smerge-base               "#5A5AA0")
+
+       (dracaena-fl-comment                dracaena-green)
+       (dracaena-fl-string                 dracaena-snakeplant-yellow)
+       (dracaena-fl-keyword                dracaena-light-green)
+       (dracaena-fl-builtin                dracaena-red)
+       (dracaena-fl-type                   dracaena-pink)
+       (dracaena-fl-function-name          dracaena-light-orange)
+       (dracaena-fl-variable-name          dracaena-orange-red)
+       (dracaena-fl-constant               dracaena-light-blue)
+       (dracaena-fl-warning                dracaena-warning)
+       (dracaena-fl-punctuation            dracaena-fg-2)
+       (dracaena-fl-negation-char          dracaena-orange))
 
   (custom-theme-set-faces
    'guava-themes-dracaena
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,dracaena-class (:foreground ,dracaena-fg-1 :background ,dracaena-bg-1))))
@@ -152,12 +160,9 @@
    `(font-lock-function-name-face ((,dracaena-class (:foreground ,dracaena-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,dracaena-class (:foreground ,dracaena-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,dracaena-class (:foreground ,dracaena-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,dracaena-class (:foreground ,dracaena-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,dracaena-class (:inherit warning))))
    `(font-lock-punctuation-face ((,dracaena-class (:foreground ,dracaena-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,dracaena-class (:foreground ,dracaena-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,dracaena-class (:foreground ,dracaena-white :background ,dracaena-mode-line))))
@@ -210,8 +215,8 @@
    `(tab-line-highlight ((,dracaena-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,dracaena-class (:foreground ,dracaena-white :background ,dracaena-bell))))
-   `(show-paren-mismatch ((,dracaena-class (:foreground ,dracaena-white :background ,dracaena-error :inherit show-paren-match))))
+   `(show-paren-match ((,dracaena-class (:foreground ,dracaena-bg-1 :background ,dracaena-paren))))
+   `(show-paren-mismatch ((,dracaena-class (:background ,dracaena-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,dracaena-class (:background ,dracaena-error))))
@@ -238,10 +243,10 @@
 
    ;; pulse-highlight-start-face
    ;; M-: (pulse-momentary-highlight-region (point-min) (point-max))
-   `(pulse-highlight-start-face ((,dracaena-class (:background ,dracaena-steel-blue))))
+   `(pulse-highlight-start-face ((,dracaena-class (:background ,dracaena-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,dracaena-class (:foreground ,dracaena-snakeplant-yellow :background "grey19" :box (:line-width (-1 . -1) :color "grey35") :inherit fixed-pitch))))
+   `(help-key-binding ((,dracaena-class (:foreground ,dracaena-cyan :background "grey19" :box (:line-width (-1 . -1) :color "grey35") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,dracaena-class (:foreground ,dracaena-white :background ,dracaena-diff-added :extend t :inherit diff-changed))))
@@ -261,6 +266,7 @@
    `(smerge-base ((,dracaena-class (:foreground ,dracaena-white :background ,dracaena-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,dracaena-class (:weight bold :foreground ,dracaena-mode-line :inherit highlight))))
    `(completions-common-part ((,dracaena-class (:foreground ,dracaena-warning :weight bold))))
    `(completions-first-difference ((,dracaena-class (:foreground ,dracaena-error :weight bold))))
 
@@ -277,6 +283,7 @@
    `(org-document-title ((,dracaena-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,dracaena-class (:inherit shadow))))
    `(org-meta-line ((,dracaena-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,dracaena-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,dracaena-class (:foreground ,dracaena-tab-3))))
@@ -320,8 +327,8 @@
    `(package-status-dependency ((,dracaena-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,dracaena-class (:weight bold :foreground ,dracaena-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,dracaena-class (:weight bold :foreground ,dracaena-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,dracaena-class (:weight bold :foreground ,dracaena-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,dracaena-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,dracaena-class (:foreground ,dracaena-mode-line :distant-foreground unspecified))))
@@ -350,7 +357,7 @@
    `(eww-form-textarea ((,dracaena-class (:foreground ,dracaena-fg-1 :background ,dracaena-tab-3 :box (:line-width 1 :color ,dracaena-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,dracaena-class (:foreground ,dracaena-snakeplant-yellow))))
@@ -382,10 +389,14 @@
    `(doom-modeline-project-parent-dir ((,dracaena-class (:foreground ,dracaena-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,dracaena-class (:foreground ,dracaena-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,dracaena-class (:foreground ,dracaena-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,dracaena-class (:foreground ,dracaena-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,dracaena-class (:weight bold :foreground ,dracaena-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,dracaena-class (:foreground ,dracaena-fg-1 :background ,dracaena-bg-1))))
-   `(corfu-current ((,dracaena-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,dracaena-class (:weight bold :foreground ,dracaena-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,dracaena-class (:background ,dracaena-shadow))))
    `(corfu-border ((,dracaena-class (:background ,dracaena-shadow))))
 
@@ -427,8 +438,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-dracaena-theme.el ends here

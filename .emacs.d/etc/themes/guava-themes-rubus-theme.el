@@ -31,98 +31,105 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-rubus "A theme inspired by raspberry, blackberry, and dewberry colors.")
+(deftheme guava-themes-rubus
+  "A theme inspired by raspberry, blackberry, and dewberry colors."
+  :background-mode 'dark
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (rubus-class '((class color) (min-colors 257)))
-      (rubus-black                     "#000000")
-      (rubus-white                     "#FFFFFF")
+       (rubus-class '((class color) (min-colors 257)))
 
-      (rubus-raspberry                 "#aa3232")
-      (rubus-red-pink                  "#c83c64")
-      (rubus-pink-cream                "#c87873")
-      (rubus-alt-pink-cream            "#aa5550")
-      (rubus-orange                    "#ffa07a")
+       ;; Effective colors
+       (rubus-black                     "#000000")
+       (rubus-white                     "#FFFFFF")
 
-      (rubus-yellow                    "#fde8b9")
+       (rubus-raspberry                 "#aa3232")
+       (rubus-alt-raspberry             "#cd7378")
+       (rubus-red-pink                  "#c8466e")
+       (rubus-orange                    "#ffa07a")
 
-      (rubus-light-green               "#4ecd75")
-      (rubus-green                     "#1e8264")
-      (rubus-green-forest              "#00824b")
-      (rubus-green-blue                "#5b9696")
+       (rubus-yellow                    "#fde8b9")
 
-      (rubus-light-blue                "#5096f1")
-      (rubus-blue                      "#1455f1")
-      (rubus-blue-subdued              "#1c81a1")
-      (rubus-cyan                      "#00c3c3")
-      (rubus-dark-cyan                 "#007373")
+       (rubus-light-green               "#4ecd75")
+       (rubus-green                     "#1e8264")
+       (rubus-green-forest              "#00824b")
+       (rubus-green-blue                "#5b9696")
 
-      (rubus-light-purple              "#beaadc")
-      (rubus-purple                    "#8c78dc")
-      (rubus-purple-pink               "#aa649b")
+       (rubus-light-blue                "#5096f1")
+       (rubus-blue                      "#1455f1")
+       (rubus-blue-subdued              "#1c81a1")
+       (rubus-cyan                      "#00c3c3")
+       (rubus-dark-cyan                 "#007373")
 
-      (rubus-fg-1                      "#FFFFFF")
-      (rubus-fg-2                      "#c3c3c3")
-      (rubus-bg-1                      "#0e1216")
-      (rubus-highlight                 "#22262a")
-      (rubus-shadow                    "#b3b3b3")
-      (rubus-tooltip                   "#ffffe0")
-      (rubus-region-1                  "#663a43")
-      (rubus-region-2                  "#6e504b")
+       (rubus-light-purple              "#beaadc")
+       (rubus-purple                    "#8c78dc")
+       (rubus-purple-pink               "#aa649b")
 
-      (rubus-error                     "#ff1e00")
-      (rubus-warning                   "#f6d909")
-      (rubus-success                   "#1ebe1e")
-      (rubus-change                    "#1455f1")
+       ;; Harmonic colors
+       (rubus-complementary-a-0         "#46C8A5")
+       (rubus-complementary-a-1         "#C84669")
 
-      (rubus-mode-line                 "#aa3232")
-      (rubus-mode-line-inactive        "#cd7378")
-      (rubus-mode-line-modified        "#A0DCC8")
-      (rubus-bell                      "#326EAA")
+       (rubus-tetradic-a-0              "#A0DCC8")
+       (rubus-tetradic-a-1              "#DCA0B4")
+       (rubus-tetradic-a-2              "#AAA0DC")
+       (rubus-tetradic-a-3              "#D2DCA0")
 
-      (rubus-tab-1                     rubus-mode-line)
-      (rubus-tab-2                     rubus-mode-line-inactive)
-      (rubus-tab-3                     rubus-alt-pink-cream)
+       (rubus-tetradic-b-0              "#B046CD")
+       (rubus-tetradic-b-1              "#63CD46")
+       (rubus-tetradic-b-2              "#CD6C46")
+       (rubus-tetradic-b-3              "#46A7CD")
 
-      (rubus-fl-comment                rubus-green-forest)
-      (rubus-fl-string                 rubus-orange)
-      (rubus-fl-keyword                rubus-red-pink)
-      (rubus-fl-builtin                rubus-raspberry)
-      (rubus-fl-type                   rubus-blue-subdued)
-      (rubus-fl-function-name          rubus-purple-pink)
-      (rubus-fl-variable-name          rubus-yellow)
-      (rubus-fl-constant               rubus-purple)
-      (rubus-fl-warning                rubus-warning)
-      (rubus-fl-punctuation            rubus-fg-2)
-      (rubus-fl-negation-char          rubus-green-blue)
+       ;; Symbolic colors
+       (rubus-fg-1                      "#FFFFFF")
+       (rubus-fg-2                      "#c3c3c3")
+       (rubus-bg-1                      "#0e1216")
+       (rubus-highlight                 "#22262a")
+       (rubus-shadow                    "#b3b3b3")
+       (rubus-tooltip                   "#ffffe0")
+       (rubus-region-1                  "#663a43")
+       (rubus-region-2                  "#6e504b")
 
-      (rubus-diff-added                "#5aa05a")
-      (rubus-diff-removed              "#a05a5a")
-      (rubus-diff-refine-added         "#007800")
-      (rubus-diff-refine-removed       "#780000")
-      (rubus-diff-header               "#5a5a5a")
-      (rubus-diff-file-header          "#3c3c3c")
-      (rubus-diff-context              "#828282")
-      (rubus-smerge-base               "#5A5AA0")
+       (rubus-mode-line                 rubus-raspberry)
+       (rubus-mode-line-inactive        rubus-alt-raspberry)
+       (rubus-mode-line-modified        rubus-tetradic-a-0)
+       (rubus-paren                     rubus-mode-line)
+       (rubus-bell                      "#326EAA")
 
-      (rubus-complementary-a-0         "#46C8A5")
-      (rubus-complementary-a-1         "#C84669")
+       (rubus-tab-1                     rubus-mode-line)
+       (rubus-tab-2                     rubus-mode-line-inactive)
+       (rubus-tab-3                     "#aa5550")
 
-      (rubus-tetradic-a-0              rubus-mode-line-modified)
-      (rubus-tetradic-a-1              "#DCA0B4")
-      (rubus-tetradic-a-2              "#AAA0DC")
-      (rubus-tetradic-a-3              "#D2DCA0")
+       (rubus-error                     "#ff1e00")
+       (rubus-warning                   "#f6d909")
+       (rubus-success                   "#1ebe1e")
+       (rubus-change                    "#1455f1")
 
-      (rubus-tetradic-b-0              "#BA5ACD")
-      (rubus-tetradic-b-1              "#6DCD5A")
-      (rubus-tetradic-b-2              "#CD805A")
-      (rubus-tetradic-b-3              "#5AA7CD"))
+       (rubus-diff-added                "#5aa05a")
+       (rubus-diff-removed              "#a05a5a")
+       (rubus-diff-refine-added         "#007800")
+       (rubus-diff-refine-removed       "#780000")
+       (rubus-diff-header               "#5a5a5a")
+       (rubus-diff-file-header          "#3c3c3c")
+       (rubus-diff-context              "#828282")
+       (rubus-smerge-base               "#5A5AA0")
+
+       (rubus-fl-comment                rubus-green-forest)
+       (rubus-fl-string                 rubus-orange)
+       (rubus-fl-keyword                rubus-red-pink)
+       (rubus-fl-builtin                rubus-raspberry)
+       (rubus-fl-type                   rubus-blue-subdued)
+       (rubus-fl-function-name          rubus-purple-pink)
+       (rubus-fl-variable-name          rubus-yellow)
+       (rubus-fl-constant               rubus-purple)
+       (rubus-fl-warning                rubus-warning)
+       (rubus-fl-punctuation            rubus-fg-2)
+       (rubus-fl-negation-char          rubus-green-blue))
 
   (custom-theme-set-faces
    'guava-themes-rubus
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,rubus-class (:foreground ,rubus-fg-1 :background ,rubus-bg-1))))
@@ -154,12 +161,9 @@
    `(font-lock-function-name-face ((,rubus-class (:foreground ,rubus-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,rubus-class (:foreground ,rubus-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,rubus-class (:foreground ,rubus-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,rubus-class (:foreground ,rubus-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,rubus-class (:inherit warning))))
    `(font-lock-punctuation-face ((,rubus-class (:foreground ,rubus-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,rubus-class (:foreground ,rubus-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,rubus-class (:foreground ,rubus-white :background ,rubus-mode-line))))
@@ -212,8 +216,8 @@
    `(tab-line-highlight ((,rubus-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,rubus-class (:foreground ,rubus-white :background ,rubus-bell))))
-   `(show-paren-mismatch ((,rubus-class (:foreground ,rubus-white :background ,rubus-error :inherit show-paren-match))))
+   `(show-paren-match ((,rubus-class (:foreground ,rubus-bg-1 :background ,rubus-paren))))
+   `(show-paren-mismatch ((,rubus-class (:background ,rubus-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,rubus-class (:background ,rubus-error))))
@@ -240,7 +244,7 @@
 
    ;; pulse-highlight-start-face
    ;; M-: (pulse-momentary-highlight-region (point-min) (point-max))
-   `(pulse-highlight-start-face ((,rubus-class (:background ,rubus-light-blue))))
+   `(pulse-highlight-start-face ((,rubus-class (:background ,rubus-cyan))))
 
    ;; help-key-binding
    `(help-key-binding ((,rubus-class (:foreground ,rubus-cyan :background "grey19" :box (:line-width (-1 . -1) :color "grey35") :inherit fixed-pitch))))
@@ -263,6 +267,7 @@
    `(smerge-base ((,rubus-class (:foreground ,rubus-white :background ,rubus-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,rubus-class (:weight bold :foreground ,rubus-mode-line :inherit highlight))))
    `(completions-common-part ((,rubus-class (:foreground ,rubus-warning :weight bold))))
    `(completions-first-difference ((,rubus-class (:foreground ,rubus-error :weight bold))))
 
@@ -270,7 +275,7 @@
    `(org-todo ((,rubus-class (:foreground ,rubus-error :weight bold))))
    `(org-done ((,rubus-class (:foreground ,rubus-success :weight bold))))
    `(org-hide ((,rubus-class (:foreground ,rubus-bg-1))))
-   `(org-table ((,rubus-class (:foreground ,rubus-pink-cream))))
+   `(org-table ((,rubus-class (:foreground ,rubus-raspberry))))
    `(org-table-header ((,rubus-class (:inverse-video t :inherit org-table))))
    `(org-date ((,rubus-class (:foreground ,rubus-green-blue))))
    `(org-date-selected ((,rubus-class (:foreground unspecified :inverse-video t :inherit org-date))))
@@ -279,6 +284,7 @@
    `(org-document-title ((,rubus-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,rubus-class (:inherit shadow))))
    `(org-meta-line ((,rubus-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,rubus-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,rubus-class (:foreground ,rubus-tab-3))))
@@ -322,8 +328,8 @@
    `(package-status-dependency ((,rubus-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,rubus-class (:weight bold :foreground ,rubus-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,rubus-class (:weight bold :foreground ,rubus-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,rubus-class (:weight bold :foreground ,rubus-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,rubus-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,rubus-class (:foreground ,rubus-mode-line :distant-foreground unspecified))))
@@ -352,7 +358,7 @@
    `(eww-form-textarea ((,rubus-class (:foreground ,rubus-fg-1 :background ,rubus-tab-3 :box (:line-width 1 :color ,rubus-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,rubus-class (:foreground ,rubus-green-blue))))
@@ -384,10 +390,14 @@
    `(doom-modeline-project-parent-dir ((,rubus-class (:foreground ,rubus-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,rubus-class (:foreground ,rubus-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,rubus-class (:foreground ,rubus-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,rubus-class (:foreground ,rubus-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,rubus-class (:weight bold :foreground ,rubus-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,rubus-class (:foreground ,rubus-fg-1 :background ,rubus-bg-1))))
-   `(corfu-current ((,rubus-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,rubus-class (:weight bold :foreground ,rubus-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,rubus-class (:background ,rubus-shadow))))
    `(corfu-border ((,rubus-class (:background ,rubus-shadow))))
 
@@ -429,8 +439,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-rubus-theme.el ends here

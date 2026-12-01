@@ -31,101 +31,106 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-ceiba "A theme inspired by the ceiba tree colors.")
+(deftheme guava-themes-ceiba
+  "A theme inspired by the ceiba tree colors."
+  :background-mode 'light
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (ceiba-class '((class color) (min-colors 257)))
-      (ceiba-black                     "#000000")
-      (ceiba-white                     "#FFFFFF")
+       (ceiba-class '((class color) (min-colors 257)))
 
-      ;; (ceiba-light-gray                "#bab49e")
+       ;; Effective colors
+       (ceiba-black                     "#000000")
+       (ceiba-white                     "#FFFFFF")
 
-      (ceiba-light-green               "#64786e")
-      (ceiba-green                     "#5b6452")
-      (ceiba-deep-green                "#2b5535")
-      (ceiba-green-forest              "#006441")
-      (ceiba-green-blue                "#11645a")
+       (ceiba-light-green               "#64786e")
+       (ceiba-green                     "#5b6452")
+       (ceiba-deep-green                "#2b5535")
+       (ceiba-green-forest              "#006441")
+       (ceiba-green-blue                "#11645a")
 
-      (ceiba-light-orange              "#f1a147")
-      (ceiba-orange                    "#ca6f39")
-      (ceiba-deep-orange               "#a85639")
+       (ceiba-light-orange              "#f1a147")
+       (ceiba-orange                    "#ca6f39")
+       (ceiba-deep-orange               "#a85639")
 
-      ;; (ceiba-steel-blue                "#aabed8")
-      (ceiba-blue                      "#2327dc")
-      (ceiba-alt-blue                  "#2268a7")
-      (ceiba-cyan                      "#008787")
-      (ceiba-dark-cyan                 "#005f5f")
+       (ceiba-blue                      "#2327dc")
+       (ceiba-alt-blue                  "#2268a7")
+       (ceiba-cyan                      "#008787")
+       (ceiba-dark-cyan                 "#005f5f")
 
-      (ceiba-light-purple              "#bec8ff")
-      (ceiba-purple                    "#4e466d")
-      (ceiba-purple-red                "#762362")
+       (ceiba-light-purple              "#bec8ff")
+       (ceiba-purple                    "#4e466d")
+       (ceiba-purple-red                "#762362")
 
-      (ceiba-light-brown               "#a08c6e")
-      (ceiba-brown                     "#6d4b30")
-      (ceiba-brown-wood                "#53453d")
+       (ceiba-brown                     "#6d4b30")
+       (ceiba-alt-brown                 "#826e51")
+       (ceiba-brown-wood                "#53453d")
 
-      (ceiba-fg-1                      "#000000")
-      (ceiba-fg-2                      "#3c3c3c")
-      (ceiba-bg-1                      "#bab49e")
-      (ceiba-highlight                 "#a6a08a")
-      (ceiba-shadow                    "#7f7f7f")
-      (ceiba-tooltip                   "#ffffe0")
-      (ceiba-region-1                  "#798585")
-      (ceiba-region-2                  "#826e51")
+       ;; Harmonic colors
+       (ceiba-complementary-a-0         "#4680DE")
+       (ceiba-complementary-a-1         "#DE4680")
 
-      (ceiba-error                     "#ff0000")
-      (ceiba-warning                   "#f6c911")
-      (ceiba-success                   "#1ea01e")
-      (ceiba-change                    "#2327dc")
+       (ceiba-tetradic-a-0              "#aa98aa")
+       (ceiba-tetradic-a-1              "#AAA198")
+       (ceiba-tetradic-a-2              "#98AA98")
+       (ceiba-tetradic-a-3              "#98A1AA")
 
-      (ceiba-mode-line                 "#5b6452")
-      (ceiba-mode-line-inactive        "#826e51")
-      (ceiba-mode-line-modified        "#aa98aa")
-      (ceiba-bell                      "#786678")
+       (ceiba-tetradic-b-0              "#803C96")
+       (ceiba-tetradic-b-1              "#53963C")
+       (ceiba-tetradic-b-2              "#96533C")
+       (ceiba-tetradic-b-3              "#3C8096")
 
-      (ceiba-tab-1                     ceiba-mode-line)
-      (ceiba-tab-2                     ceiba-mode-line-inactive)
-      (ceiba-tab-3                     ceiba-light-brown)
+       ;; Symbolic colors
+       (ceiba-fg-1                      "#000000")
+       (ceiba-fg-2                      "#3c3c3c")
+       (ceiba-bg-1                      "#bab49e")
+       (ceiba-highlight                 "#a6a08a")
+       (ceiba-shadow                    "#7f7f7f")
+       (ceiba-tooltip                   "#ffffe0")
+       (ceiba-region-1                  "#a08c6e")
+       (ceiba-region-2                  "#798585")
 
-      (ceiba-fl-comment                ceiba-deep-green)
-      (ceiba-fl-string                 ceiba-brown)
-      (ceiba-fl-keyword                ceiba-purple)
-      (ceiba-fl-builtin                ceiba-green)
-      (ceiba-fl-type                   ceiba-green-blue)
-      (ceiba-fl-function-name          ceiba-brown-wood)
-      (ceiba-fl-variable-name          ceiba-alt-blue)
-      (ceiba-fl-constant               ceiba-deep-orange)
-      (ceiba-fl-warning                ceiba-warning)
-      (ceiba-fl-punctuation            ceiba-fg-2)
-      (ceiba-fl-negation-char          ceiba-orange)
+       (ceiba-mode-line                 ceiba-green)
+       (ceiba-mode-line-inactive        ceiba-alt-brown)
+       (ceiba-mode-line-modified        ceiba-tetradic-a-0)
+       (ceiba-paren                     ceiba-mode-line)
+       (ceiba-bell                      "#786678")
 
-      (ceiba-diff-added                "#c8f0c8")
-      (ceiba-diff-removed              "#f0c8c8")
-      (ceiba-diff-refine-added         "#78f078")
-      (ceiba-diff-refine-removed       "#f07878")
-      (ceiba-diff-header               "#b4b4b4")
-      (ceiba-diff-file-header          "#8c8c8c")
-      (ceiba-diff-context              "#dcdcdc")
-      (ceiba-smerge-base               "#C8C8F0")
+       (ceiba-tab-1                     ceiba-mode-line)
+       (ceiba-tab-2                     ceiba-mode-line-inactive)
+       (ceiba-tab-3                     "#a08c6e")
 
-      (ceiba-complementary-a-0         "#4680DE")
-      (ceiba-complementary-a-1         "#DE4680")
+       (ceiba-error                     "#ff0000")
+       (ceiba-warning                   "#f6c911")
+       (ceiba-success                   "#1ea01e")
+       (ceiba-change                    "#2327dc")
 
-      (ceiba-tetradic-a-0              ceiba-mode-line-modified)
-      (ceiba-tetradic-a-1              "#AAA198")
-      (ceiba-tetradic-a-2              "#98AA98")
-      (ceiba-tetradic-a-3              "#98A1AA")
+       (ceiba-diff-added                "#c8f0c8")
+       (ceiba-diff-removed              "#f0c8c8")
+       (ceiba-diff-refine-added         "#78f078")
+       (ceiba-diff-refine-removed       "#f07878")
+       (ceiba-diff-header               "#b4b4b4")
+       (ceiba-diff-file-header          "#8c8c8c")
+       (ceiba-diff-context              "#dcdcdc")
+       (ceiba-smerge-base               "#C8C8F0")
 
-      (ceiba-tetradic-b-0              "#803C96")
-      (ceiba-tetradic-b-1              "#53963C")
-      (ceiba-tetradic-b-2              "#96533C")
-      (ceiba-tetradic-b-3              "#3C8096"))
+       (ceiba-fl-comment                ceiba-deep-green)
+       (ceiba-fl-string                 ceiba-brown)
+       (ceiba-fl-keyword                ceiba-purple)
+       (ceiba-fl-builtin                ceiba-green)
+       (ceiba-fl-type                   ceiba-green-blue)
+       (ceiba-fl-function-name          ceiba-brown-wood)
+       (ceiba-fl-variable-name          ceiba-alt-blue)
+       (ceiba-fl-constant               ceiba-deep-orange)
+       (ceiba-fl-warning                ceiba-warning)
+       (ceiba-fl-punctuation            ceiba-fg-2)
+       (ceiba-fl-negation-char          ceiba-orange))
 
   (custom-theme-set-faces
    'guava-themes-ceiba
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,ceiba-class (:foreground ,ceiba-fg-1 :background ,ceiba-bg-1))))
@@ -157,12 +162,9 @@
    `(font-lock-function-name-face ((,ceiba-class (:foreground ,ceiba-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,ceiba-class (:foreground ,ceiba-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,ceiba-class (:foreground ,ceiba-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,ceiba-class (:foreground ,ceiba-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,ceiba-class (:inherit warning))))
    `(font-lock-punctuation-face ((,ceiba-class (:foreground ,ceiba-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,ceiba-class (:foreground ,ceiba-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,ceiba-class (:foreground ,ceiba-white :background ,ceiba-mode-line))))
@@ -215,8 +217,8 @@
    `(tab-line-highlight ((,ceiba-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,ceiba-class (:foreground ,ceiba-white :background ,ceiba-bell))))
-   `(show-paren-mismatch ((,ceiba-class (:foreground ,ceiba-white :background ,ceiba-error :inherit show-paren-match))))
+   `(show-paren-match ((,ceiba-class (:foreground ,ceiba-bg-1 :background ,ceiba-paren))))
+   `(show-paren-mismatch ((,ceiba-class (:background ,ceiba-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,ceiba-class (:background ,ceiba-error))))
@@ -243,10 +245,10 @@
 
    ;; pulse-highlight-start-face
    ;; M-: (pulse-momentary-highlight-region (point-min) (point-max))
-   `(pulse-highlight-start-face ((,ceiba-class (:background ,ceiba-alt-blue))))
+   `(pulse-highlight-start-face ((,ceiba-class (:background ,ceiba-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,ceiba-class (:foreground ,ceiba-blue :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
+   `(help-key-binding ((,ceiba-class (:foreground ,ceiba-dark-cyan :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,ceiba-class (:foreground ,ceiba-black :background ,ceiba-diff-added :extend t :inherit diff-changed))))
@@ -266,6 +268,7 @@
    `(smerge-base ((,ceiba-class (:foreground ,ceiba-black :background ,ceiba-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,ceiba-class (:weight bold :foreground ,ceiba-mode-line :inherit highlight))))
    `(completions-common-part ((,ceiba-class (:foreground ,ceiba-change :weight bold))))
    `(completions-first-difference ((,ceiba-class (:foreground ,ceiba-error :weight bold))))
 
@@ -282,6 +285,7 @@
    `(org-document-title ((,ceiba-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,ceiba-class (:inherit shadow))))
    `(org-meta-line ((,ceiba-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,ceiba-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,ceiba-class (:foreground ,ceiba-tab-3))))
@@ -325,8 +329,8 @@
    `(package-status-dependency ((,ceiba-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,ceiba-class (:weight bold :foreground ,ceiba-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,ceiba-class (:weight bold :foreground ,ceiba-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,ceiba-class (:weight bold :foreground ,ceiba-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,ceiba-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,ceiba-class (:foreground ,ceiba-mode-line :distant-foreground unspecified))))
@@ -355,7 +359,7 @@
    `(eww-form-textarea ((,ceiba-class (:foreground ,ceiba-fg-1 :background ,ceiba-tab-3 :box (:line-width 1 :color ,ceiba-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,ceiba-class (:foreground ,ceiba-alt-blue))))
@@ -387,10 +391,14 @@
    `(doom-modeline-project-parent-dir ((,ceiba-class (:foreground ,ceiba-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,ceiba-class (:foreground ,ceiba-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,ceiba-class (:foreground ,ceiba-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,ceiba-class (:foreground ,ceiba-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,ceiba-class (:weight bold :foreground ,ceiba-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,ceiba-class (:foreground ,ceiba-fg-1 :background ,ceiba-bg-1))))
-   `(corfu-current ((,ceiba-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,ceiba-class (:weight bold :foreground ,ceiba-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,ceiba-class (:background ,ceiba-shadow))))
    `(corfu-border ((,ceiba-class (:background ,ceiba-shadow))))
 
@@ -432,8 +440,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-ceiba-theme.el ends here

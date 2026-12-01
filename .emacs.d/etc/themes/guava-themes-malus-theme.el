@@ -31,97 +31,104 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-malus "A theme inspired by apple colors.")
+(deftheme guava-themes-malus
+  "A theme inspired by apple colors."
+  :background-mode 'dark
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (malus-class '((class color) (min-colors 257)))
-      ;; (malus-black                     "#000000")
-      (malus-white                     "#FFFFFF")
-      (malus-black                     "#000000")
+       (malus-class '((class color) (min-colors 257)))
 
-      (malus-brown                     "#826e5a")
+       ;; Effective colors
+       (malus-black                     "#000000")
+       (malus-white                     "#FFFFFF")
 
-      (malus-yellow-subdued            "#d2c864")
+       (malus-brown                     "#826e5a")
 
-      (malus-green-granny              "#96dc50")
-      (malus-green-forest              "#27ab50")
+       (malus-yellow-subdued            "#d2c864")
 
-      (malus-red-sweetango             "#cd5a5f")
-      (malus-alt-red-sweetango         "#7d5a5f")
-      (malus-deep-red                  "#aa4628")
-      (malus-alt-deep-red              "#aa2846")
+       (malus-green-granny              "#96dc50")
+       (malus-green-forest              "#27ab50")
 
-      (malus-light-blue                "#5096be")
-      (malus-blue                      "#4548e3")
-      (malus-blue-subdued              "#9cc4de")
-      (malus-oceanic-blue              "#49835f")
-      (malus-cyan                      "#00cdcd")
-      (malus-dark-cyan                 "#007d7d")
+       (malus-red-sweetango             "#cd5a5f")
+       (malus-alt-red-sweetango         "#7d5a5f")
+       (malus-deep-red                  "#aa4628")
+       (malus-alt-deep-red              "#aa2846")
 
-      (malus-purple                    "#8468ed")
+       (malus-light-blue                "#5096be")
+       (malus-blue                      "#4548e3")
+       (malus-blue-subdued              "#9cc4de")
+       (malus-oceanic-blue              "#49835f")
+       (malus-cyan                      "#00cdcd")
+       (malus-dark-cyan                 "#007d7d")
 
-      (malus-fg-1                      "#fafbb7")
-      (malus-fg-2                      "#bebf7b")
-      (malus-bg-1                      "#1e0910")
-      (malus-highlight                 "#321d24")
-      (malus-shadow                    "#b3b3b3")
-      (malus-tooltip                   "#ffffe0")
-      (malus-region-1                  "#788250")
-      (malus-region-2                  "#8c9632")
+       (malus-purple                    "#8468ed")
 
-      (malus-error                     "#d70000")
-      (malus-warning                   "#f6d911")
-      (malus-success                   "#23d723")
-      (malus-change                    "#4548e3")
+       ;; Harmonic colors
+       (malus-complementary-a-0         "#46C8A5")
+       (malus-complementary-a-1         "#C84669")
 
-      (malus-mode-line                 "#cd5a5f")
-      (malus-mode-line-inactive        "#49835f")
-      (malus-mode-line-modified        "#D2DCA0")
-      (malus-bell                      "#5A99CD")
+       (malus-tetradic-a-0              "#AADCC8")
+       (malus-tetradic-a-1              "#DCAABE")
+       (malus-tetradic-a-2              "#AFAADC")
+       (malus-tetradic-a-3              "#D7DCAA")
 
-      (malus-tab-1                     malus-mode-line)
-      (malus-tab-2                     malus-mode-line-inactive)
-      (malus-tab-3                     malus-deep-red)
+       (malus-tetradic-b-0              "#BA5ACD")
+       (malus-tetradic-b-1              "#6DCD5A")
+       (malus-tetradic-b-2              "#CD805A")
+       (malus-tetradic-b-3              "#5AA7CD")
 
-      (malus-fl-comment                malus-green-granny)
-      (malus-fl-string                 malus-light-blue)
-      (malus-fl-keyword                malus-green-forest)
-      (malus-fl-builtin                malus-red-sweetango)
-      (malus-fl-type                   malus-alt-deep-red)
-      (malus-fl-function-name          malus-deep-red)
-      (malus-fl-variable-name          malus-yellow-subdued)
-      (malus-fl-constant               malus-purple)
-      (malus-fl-warning                malus-warning)
-      (malus-fl-punctuation            malus-fg-2)
-      (malus-fl-negation-char          malus-oceanic-blue)
+       ;; Symbolic colors
+       (malus-fg-1                      "#fafbb7")
+       (malus-fg-2                      "#bebf7b")
+       (malus-bg-1                      "#1e0910")
+       (malus-highlight                 "#321d24")
+       (malus-shadow                    "#b3b3b3")
+       (malus-tooltip                   "#ffffe0")
+       (malus-region-1                  "#788250")
+       (malus-region-2                  "#8c9632")
 
-      (malus-diff-added                "#5aa05a")
-      (malus-diff-removed              "#a05a5a")
-      (malus-diff-refine-added         "#007800")
-      (malus-diff-refine-removed       "#780000")
-      (malus-diff-header               "#5a5a5a")
-      (malus-diff-file-header          "#3c3c3c")
-      (malus-diff-context              "#828282")
-      (malus-smerge-base               "#5A5AA0")
+       (malus-mode-line                 malus-red-sweetango)
+       (malus-mode-line-inactive        malus-oceanic-blue)
+       (malus-mode-line-modified        malus-tetradic-a-0)
+       (malus-paren                     malus-mode-line)
+       (malus-bell                      "#5A99CD")
 
-      (malus-complementary-a-0         "#46C8A5")
-      (malus-complementary-a-1         "#C84669")
+       (malus-tab-1                     malus-mode-line)
+       (malus-tab-2                     malus-mode-line-inactive)
+       (malus-tab-3                     "#5d9773")
 
-      (malus-tetradic-a-0              malus-mode-line-modified)
-      (malus-tetradic-a-1              "#A0DCC8")
-      (malus-tetradic-a-2              "#AAA0DC")
-      (malus-tetradic-a-3              "#DCA0B4")
+       (malus-error                     "#d70000")
+       (malus-warning                   "#f6d911")
+       (malus-success                   "#23d723")
+       (malus-change                    "#4548e3")
 
-      (malus-tetradic-b-0              "#BA5ACD")
-      (malus-tetradic-b-1              "#6DCD5A")
-      (malus-tetradic-b-2              "#CD805A")
-      (malus-tetradic-b-3              "#5AA7CD"))
+       (malus-diff-added                "#5aa05a")
+       (malus-diff-removed              "#a05a5a")
+       (malus-diff-refine-added         "#007800")
+       (malus-diff-refine-removed       "#780000")
+       (malus-diff-header               "#5a5a5a")
+       (malus-diff-file-header          "#3c3c3c")
+       (malus-diff-context              "#828282")
+       (malus-smerge-base               "#5A5AA0")
+
+       (malus-fl-comment                malus-green-granny)
+       (malus-fl-string                 malus-light-blue)
+       (malus-fl-keyword                malus-green-forest)
+       (malus-fl-builtin                malus-red-sweetango)
+       (malus-fl-type                   malus-alt-deep-red)
+       (malus-fl-function-name          malus-deep-red)
+       (malus-fl-variable-name          malus-yellow-subdued)
+       (malus-fl-constant               malus-purple)
+       (malus-fl-warning                malus-warning)
+       (malus-fl-punctuation            malus-fg-2)
+       (malus-fl-negation-char          malus-oceanic-blue))
 
   (custom-theme-set-faces
    'guava-themes-malus
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,malus-class (:foreground ,malus-fg-1 :background ,malus-bg-1))))
@@ -153,12 +160,9 @@
    `(font-lock-function-name-face ((,malus-class (:foreground ,malus-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,malus-class (:foreground ,malus-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,malus-class (:foreground ,malus-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,malus-class (:foreground ,malus-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,malus-class (:inherit warning))))
    `(font-lock-punctuation-face ((,malus-class (:foreground ,malus-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,malus-class (:foreground ,malus-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,malus-class (:foreground ,malus-white :background ,malus-mode-line))))
@@ -211,8 +215,8 @@
    `(tab-line-highlight ((,malus-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,malus-class (:foreground ,malus-white :background ,malus-bell))))
-   `(show-paren-mismatch ((,malus-class (:foreground ,malus-white :background ,malus-error :inherit show-paren-match))))
+   `(show-paren-match ((,malus-class (:foreground ,malus-bg-1 :background ,malus-paren))))
+   `(show-paren-mismatch ((,malus-class (:background ,malus-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,malus-class (:background ,malus-error))))
@@ -262,6 +266,7 @@
    `(smerge-base ((,malus-class (:foreground ,malus-white :background ,malus-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,malus-class (:weight bold :foreground ,malus-mode-line :inherit highlight))))
    `(completions-common-part ((,malus-class (:foreground ,malus-warning :weight bold))))
    `(completions-first-difference ((,malus-class (:foreground ,malus-error :weight bold))))
 
@@ -278,6 +283,7 @@
    `(org-document-title ((,malus-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,malus-class (:inherit shadow))))
    `(org-meta-line ((,malus-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,malus-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,malus-class (:foreground ,malus-tab-3))))
@@ -321,8 +327,8 @@
    `(package-status-dependency ((,malus-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,malus-class (:weight bold :foreground ,malus-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,malus-class (:weight bold :foreground ,malus-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,malus-class (:weight bold :foreground ,malus-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,malus-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,malus-class (:foreground ,malus-mode-line :distant-foreground unspecified))))
@@ -351,7 +357,7 @@
    `(eww-form-textarea ((,malus-class (:foreground ,malus-fg-1 :background ,malus-tab-3 :box (:line-width 1 :color ,malus-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,malus-class (:foreground ,malus-blue-subdued))))
@@ -383,10 +389,14 @@
    `(doom-modeline-project-parent-dir ((,malus-class (:foreground ,malus-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,malus-class (:foreground ,malus-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,malus-class (:foreground ,malus-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,malus-class (:foreground ,malus-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,malus-class (:weight bold :foreground ,malus-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,malus-class (:foreground ,malus-fg-1 :background ,malus-bg-1))))
-   `(corfu-current ((,malus-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,malus-class (:weight bold :foreground ,malus-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,malus-class (:background ,malus-shadow))))
    `(corfu-border ((,malus-class (:background ,malus-shadow))))
 
@@ -428,8 +438,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-malus-theme.el ends here

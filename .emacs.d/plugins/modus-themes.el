@@ -4444,21 +4444,6 @@ Each color is a string.  Also see `modus-themes-preview-mode-copy-entry'."
 
 ;;;; Internal functions
 
-(defun modus-themes--warn (option)
-  "Warn that OPTION has changed."
-  (prog1 nil
-    (display-warning
-     'modus-themes
-     (format "`%s' has changed; please read the updated documentation" option)
-     :warning)))
-
-(defun modus-themes--list-or-warn (option)
-  "Return list or nil value of OPTION, else `modus-themes--warn'."
-  (let* ((value (symbol-value option)))
-    (if (or (null value) (listp value))
-        value
-      (modus-themes--warn option))))
-
 (defun modus-themes--property-lookup (properties alist-key list-pred default)
   "Return value from property alist or list.
 Check PROPERTIES for an alist value that corresponds to
@@ -5695,6 +5680,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(highlight-changes ((,c :foreground ,warning :underline nil)))
     `(highlight-changes-delete ((,c :foreground ,err :underline t)))
     `(hl-line ((,c :background ,bg-hl-line :extend t)))
+    `(hl-line-nonselected ((,c :background ,bg-dim :extend t)))
 ;;;;; highlight-numbers
     `(highlight-numbers-number ((,c :foreground ,constant)))
 ;;;;; highlight-thing

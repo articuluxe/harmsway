@@ -31,103 +31,109 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-citrus "A theme inspired by orange, lime, lemon, and grapefruit colors.")
+(deftheme guava-themes-citrus
+  "A theme inspired by orange, lime, lemon, and grapefruit colors."
+  :background-mode 'light
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (citrus-class '((class color) (min-colors 257)))
-      (citrus-black                     "#000000")
-      (citrus-white                     "#edf2ed")
+       (citrus-class '((class color) (min-colors 257)))
 
-      (citrus-light-green               "#6ea56e")
-      (citrus-green-lime                "#589337")
-      (citrus-deep-green                "#0a6b0a")
-      (citrus-green-blue                "#197d5a")
+       ;; Effective colors
+       (citrus-black                     "#000000")
+       (citrus-white                     "#edf2ed")
 
-      (citrus-yellow                    "#f5d49b")
-      ;; (citrus-alt-yellow                "#e1b69b")
-      (citrus-deep-yellow               "#b99869")
+       (citrus-light-green               "#6ea56e")
+       (citrus-green-lime                "#589337")
+       (citrus-deep-green                "#0a6b0a")
+       (citrus-green-blue                "#197d5a")
 
-      (citrus-red                       "#df352c")
-      (citrus-deep-red                  "#a0352c")
-      (citrus-orange-red                "#ce462c")
-      (citrus-orange-orange             "#f29a43")
-      (citrus-alt-orange                "#f26e43")
-      (citrus-deep-orange               "#c85802")
+       (citrus-yellow                    "#f5d49b")
+       (citrus-deep-yellow               "#b99869")
 
-      (citrus-brown                     "#735f50")
+       (citrus-red                       "#df352c")
+       (citrus-deep-red                  "#a0352c")
+       (citrus-orange-red                "#ce462c")
+       (citrus-orange-orange             "#f29a43")
+       (citrus-deep-orange               "#c85802")
 
-      (citrus-light-blue                "#4eb096")
-      (citrus-blue                      "#3275a5")
-      (citrus-deep-blue                 "#2327dc")
-      (citrus-cyan                      "#00a5a5")
-      (citrus-dark-cyan                 "#005f5f")
+       (citrus-brown                     "#735f50")
 
-      (citrus-light-purple              "#bec8ff")
-      (citrus-deep-purple               "#6d4393")
-      (citrus-purple-red                "#77003a")
+       (citrus-light-blue                "#4eb096")
+       (citrus-blue                      "#3275a5")
+       (citrus-deep-blue                 "#2327dc")
+       (citrus-cyan                      "#00a5a5")
+       (citrus-dark-cyan                 "#005f5f")
 
-      (citrus-fg-1                      "#000000")
-      (citrus-fg-2                      "#3c3c3c")
-      (citrus-bg-1                      "#edf2ed")
-      (citrus-highlight                 "#d9ded9")
-      (citrus-shadow                    "#6b6b6b")
-      (citrus-tooltip                   "#ffffe0")
-      (citrus-region-1                  "#f5d49b")
-      (citrus-region-2                  "#f29a43")
+       (citrus-light-purple              "#bec8ff")
+       (citrus-deep-purple               "#6d4393")
+       (citrus-purple-red                "#77003a")
 
-      (citrus-error                     "#FF0000")
-      (citrus-warning                   "#ffbe00")
-      (citrus-success                   "#2bdc26")
-      (citrus-change                    "#2327dc")
+       ;; Harmonic colors
+       (citrus-complementary-a-0         "#4680DE")
+       (citrus-complementary-a-1         "#DE4680")
 
-      (citrus-mode-line                 "#589337")
-      (citrus-mode-line-inactive        "#6ea56e")
-      (citrus-mode-line-modified        "#E6F0B4")
-      (citrus-bell                      "#933787")
+       (citrus-tetradic-a-0              "#E6F0B4")
+       (citrus-tetradic-a-1              "#B4F0DC")
+       (citrus-tetradic-a-2              "#BEB4F0")
+       (citrus-tetradic-a-3              "#F0B4C8")
 
-      (citrus-tab-1                     citrus-orange-red)
-      (citrus-tab-2                     citrus-orange-orange)
-      (citrus-tab-3                     citrus-alt-orange)
+       (citrus-tetradic-b-0              "#7B6EAA")
+       (citrus-tetradic-b-1              "#9DAA6E")
+       (citrus-tetradic-b-2              "#AA6E7F")
+       (citrus-tetradic-b-3              "#6EAA99")
 
-      (citrus-fl-comment                citrus-green-blue)
-      (citrus-fl-string                 citrus-light-green)
-      (citrus-fl-keyword                citrus-red)
-      (citrus-fl-builtin                citrus-deep-orange)
-      (citrus-fl-type                   citrus-blue)
-      (citrus-fl-function-name          citrus-deep-green)
-      (citrus-fl-variable-name          citrus-green-lime)
-      (citrus-fl-constant               citrus-deep-blue)
-      (citrus-fl-warning                citrus-warning)
-      (citrus-fl-punctuation            citrus-fg-2)
-      (citrus-fl-negation-char          citrus-purple-red)
+       ;; Symbolic colors
+       (citrus-fg-1                      "#000000")
+       (citrus-fg-2                      "#3c3c3c")
+       (citrus-bg-1                      "#edf2ed")
+       (citrus-highlight                 "#d9ded9")
+       (citrus-shadow                    "#6b6b6b")
+       (citrus-tooltip                   "#ffffe0")
+       (citrus-region-1                  "#f5d49b")
+       (citrus-region-2                  "#f29a43")
 
-      (citrus-diff-added                "#c8f0c8")
-      (citrus-diff-removed              "#f0c8c8")
-      (citrus-diff-refine-added         "#78f078")
-      (citrus-diff-refine-removed       "#f07878")
-      (citrus-diff-header               "#b4b4b4")
-      (citrus-diff-file-header          "#8c8c8c")
-      (citrus-diff-context              "#dcdcdc")
-      (citrus-smerge-base               "#C8C8F0")
+       (citrus-mode-line                 citrus-green-lime)
+       (citrus-mode-line-inactive        citrus-light-green)
+       (citrus-mode-line-modified        citrus-tetradic-a-0)
+       (citrus-paren                     citrus-mode-line)
+       (citrus-bell                      "#933787")
 
-      (citrus-complementary-a-0         "#4680DE")
-      (citrus-complementary-a-1         "#DE4680")
+       (citrus-tab-1                     citrus-orange-red)
+       (citrus-tab-2                     citrus-orange-orange)
+       (citrus-tab-3                     "#f26e43")
 
-      (citrus-tetradic-a-0              citrus-mode-line-modified)
-      (citrus-tetradic-a-1              "#B4F0DC")
-      (citrus-tetradic-a-2              "#BEB4F0")
-      (citrus-tetradic-a-3              "#F0B4C8")
+       (citrus-error                     "#FF0000")
+       (citrus-warning                   "#ffbe00")
+       (citrus-success                   "#2bdc26")
+       (citrus-change                    "#2327dc")
 
-      (citrus-tetradic-b-0              "#7B6EAA")
-      (citrus-tetradic-b-1              "#9DAA6E")
-      (citrus-tetradic-b-2              "#AA6E7F")
-      (citrus-tetradic-b-3              "#6EAA99"))
+       (citrus-diff-added                "#c8f0c8")
+       (citrus-diff-removed              "#f0c8c8")
+       (citrus-diff-refine-added         "#78f078")
+       (citrus-diff-refine-removed       "#f07878")
+       (citrus-diff-header               "#b4b4b4")
+       (citrus-diff-file-header          "#8c8c8c")
+       (citrus-diff-context              "#dcdcdc")
+       (citrus-smerge-base               "#C8C8F0")
+
+       (citrus-fl-comment                citrus-green-blue)
+       (citrus-fl-string                 citrus-light-green)
+       (citrus-fl-keyword                citrus-red)
+       (citrus-fl-builtin                citrus-deep-orange)
+       (citrus-fl-type                   citrus-blue)
+       (citrus-fl-function-name          citrus-deep-green)
+       (citrus-fl-variable-name          citrus-green-lime)
+       (citrus-fl-constant               citrus-deep-blue)
+       (citrus-fl-warning                citrus-warning)
+       (citrus-fl-punctuation            citrus-fg-2)
+       (citrus-fl-negation-char          citrus-purple-red))
 
   (custom-theme-set-faces
    'guava-themes-citrus
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,citrus-class (:foreground ,citrus-fg-1 :background ,citrus-bg-1))))
@@ -159,12 +165,9 @@
    `(font-lock-function-name-face ((,citrus-class (:foreground ,citrus-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,citrus-class (:foreground ,citrus-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,citrus-class (:foreground ,citrus-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,citrus-class (:foreground ,citrus-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,citrus-class (:inherit warning))))
    `(font-lock-punctuation-face ((,citrus-class (:foreground ,citrus-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,citrus-class (:foreground ,citrus-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,citrus-class (:foreground ,citrus-white :background ,citrus-mode-line))))
@@ -217,8 +220,8 @@
    `(tab-line-highlight ((,citrus-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,citrus-class (:foreground ,citrus-white :background ,citrus-bell))))
-   `(show-paren-mismatch ((,citrus-class (:foreground ,citrus-white :background ,citrus-error :inherit show-paren-match))))
+   `(show-paren-match ((,citrus-class (:foreground ,citrus-bg-1 :background ,citrus-paren))))
+   `(show-paren-mismatch ((,citrus-class (:background ,citrus-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,citrus-class (:background ,citrus-error))))
@@ -245,10 +248,10 @@
 
    ;; pulse-highlight-start-face
    ;; M-: (pulse-momentary-highlight-region (point-min) (point-max))
-   `(pulse-highlight-start-face ((,citrus-class (:background ,citrus-light-blue))))
+   `(pulse-highlight-start-face ((,citrus-class (:background ,citrus-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,citrus-class (:foreground ,citrus-deep-blue :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
+   `(help-key-binding ((,citrus-class (:foreground ,citrus-dark-cyan :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,citrus-class (:foreground ,citrus-black :background ,citrus-diff-added :extend t :inherit diff-changed))))
@@ -268,6 +271,7 @@
    `(smerge-base ((,citrus-class (:foreground ,citrus-black :background ,citrus-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,citrus-class (:weight bold :foreground ,citrus-mode-line :inherit highlight))))
    `(completions-common-part ((,citrus-class (:foreground ,citrus-change :weight bold))))
    `(completions-first-difference ((,citrus-class (:foreground ,citrus-error :weight bold))))
 
@@ -284,6 +288,7 @@
    `(org-document-title ((,citrus-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,citrus-class (:inherit shadow))))
    `(org-meta-line ((,citrus-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,citrus-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,citrus-class (:foreground ,citrus-tab-3))))
@@ -327,8 +332,8 @@
    `(package-status-dependency ((,citrus-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,citrus-class (:weight bold :foreground ,citrus-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,citrus-class (:weight bold :foreground ,citrus-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,citrus-class (:weight bold :foreground ,citrus-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,citrus-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,citrus-class (:foreground ,citrus-mode-line :distant-foreground unspecified))))
@@ -357,7 +362,7 @@
    `(eww-form-textarea ((,citrus-class (:foreground ,citrus-fg-1 :background ,citrus-tab-3 :box (:line-width 1 :color ,citrus-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,citrus-class (:foreground ,citrus-deep-yellow))))
@@ -389,10 +394,14 @@
    `(doom-modeline-project-parent-dir ((,citrus-class (:foreground ,citrus-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,citrus-class (:foreground ,citrus-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,citrus-class (:foreground ,citrus-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,citrus-class (:foreground ,citrus-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,citrus-class (:weight bold :foreground ,citrus-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,citrus-class (:foreground ,citrus-fg-1 :background ,citrus-bg-1))))
-   `(corfu-current ((,citrus-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,citrus-class (:weight bold :foreground ,citrus-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,citrus-class (:background ,citrus-shadow))))
    `(corfu-border ((,citrus-class (:background ,citrus-shadow))))
 
@@ -434,8 +443,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-citrus-theme.el ends here

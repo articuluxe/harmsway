@@ -33,6 +33,14 @@
 
 (deftheme zenburn "The Zenburn color theme.")
 
+;; Emacs 29+ reads these to find the variants of a theme, see
+;; `theme-choose-variant'.  It has to know them before the theme is loaded,
+;; hence the autoload.  `deftheme' takes them as well, but only since
+;; Emacs 29, so they are set here for every version.
+;;;###autoload
+(put 'zenburn 'theme-properties
+     '(:background-mode dark :family zenburn :kind color-scheme))
+
 (defgroup zenburn-theme nil
   "Zenburn theme."
   :group 'faces
@@ -210,8 +218,8 @@ Each element has the form (NAME . HEX).
   "Semantic color mappings layered on top of `zenburn-default-colors-alist'.
 Each element has the form (NAME . VALUE) where VALUE is either a
 hex string or the symbol of an entry in `zenburn-default-colors-alist'.
-Symbols are resolved against the positional palette at expansion
-time, so user overrides in `zenburn-override-colors-alist' flow
+Symbols are resolved against the positional palette when the theme
+is loaded, so user overrides in `zenburn-override-colors-alist' flow
 through automatically.")
 
 (defmacro zenburn-with-color-variables (&rest body)
@@ -236,9 +244,54 @@ the just-introduced bindings."
      ,@body))
 
 ;;; Theme Faces
-(zenburn-with-color-variables
+
+(defun zenburn--semantic-color (name semantic-colors colors)
+  "Return the value of the semantic color NAME in SEMANTIC-COLORS.
+A value that is a symbol names another semantic color or an entry of the
+palette COLORS."
+  (let ((value (cdr (assoc name semantic-colors)))
+        (seen (list name)))
+    (while (and value (symbolp value))
+      (let ((target (symbol-name value)))
+        (when (member target seen)
+          (error "Zenburn color `%s' refers to itself" name))
+        (push target seen)
+        (setq value (cdr (or (assoc target semantic-colors)
+                             (assoc target colors)
+                             (error "Zenburn color `%s' refers to unknown color `%s'"
+                                    name target))))))
+    value))
+
+(defmacro zenburn--with-palette (colors semantic-colors &rest body)
+  "Bind every Zenburn color name around BODY.
+Unlike `zenburn-with-color-variables', which is tied to the default
+palette, this looks the values up in COLORS and SEMANTIC-COLORS when it
+runs, so the same face definitions can serve more than one palette.
+In both alists the first entry for a name wins."
+  (declare (indent 2))
+  (let ((palette (make-symbol "palette"))
+        (semantic (make-symbol "semantic")))
+    `(let* ((,palette ,colors)
+            (,semantic ,semantic-colors)
+            ,@(mapcar (lambda (entry)
+                        `(,(intern (car entry))
+                          (zenburn--semantic-color ,(car entry) ,palette nil)))
+                      zenburn-default-colors-alist)
+            ,@(mapcar (lambda (entry)
+                        `(,(intern (car entry))
+                          (zenburn--semantic-color ,(car entry) ,semantic ,palette)))
+                      zenburn-default-semantic-colors-alist))
+       ,@body)))
+
+(defun zenburn--apply-theme (theme colors semantic-colors)
+  "Give THEME the Zenburn faces and variables, in the given palette.
+COLORS and SEMANTIC-COLORS have the form of
+`zenburn-default-colors-alist' and
+`zenburn-default-semantic-colors-alist' and have to define the same
+names."
+ (zenburn--with-palette colors semantic-colors
   (custom-theme-set-faces
-   'zenburn
+   theme
 
 ;;;; Built-in packages
 
@@ -263,6 +316,30 @@ the just-introduced bindings."
    `(tooltip ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1))))
    `(read-multiple-choice-face ((t (:foreground ,zenburn-yellow :weight bold))))
    `(zenburn-variable-pitch ((t (:inherit ,(if zenburn-use-variable-pitch 'variable-pitch 'default)))))
+   `(help-key-binding ((t (:inherit fixed-pitch :foreground ,zenburn-blue :background ,zenburn-bg-1
+                           :box (:line-width -1 :color ,zenburn-bg+1)))))
+   `(nobreak-space ((t (:foreground ,zenburn-yellow :underline t))))
+   `(nobreak-hyphen ((t (:foreground ,zenburn-yellow))))
+   `(separator-line ((t (:background ,zenburn-bg+3 :height 0.1))))
+   `(tool-bar ((t (:foreground ,zenburn-fg :background ,zenburn-bg-1))))
+   `(tty-menu-enabled-face ((t (:foreground ,zenburn-fg :background ,zenburn-bg-1))))
+   `(tty-menu-disabled-face ((t (:foreground ,zenburn-fg-1 :background ,zenburn-bg-1))))
+   `(tty-menu-selected-face ((t (:foreground ,zenburn-fg :background ,zenburn-bg+2))))
+   `(minibuffer-nonselected ((t (:foreground ,zenburn-bg :background ,zenburn-yellow))))
+   `(confusingly-reordered ((t (:underline (:style wave :color ,zenburn-red-1)))))
+   `(textsec-suspicious ((t (:foreground ,zenburn-red :background ,zenburn-diff-removed-bg))))
+   `(icon-button ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1
+                      :box (:line-width -1 :color ,zenburn-bg+3)))))
+   `(emoji-with-derivations ((t (:background ,zenburn-bg+1))))
+   `(widget-single-line-field ((t (:background ,zenburn-bg+1))))
+   `(widget-button-pressed ((t (:foreground ,zenburn-red))))
+   `(widget-documentation ((t (:foreground ,zenburn-fg-05))))
+   `(homoglyph ((t (:foreground ,zenburn-yellow))))
+   `(scroll-bar ((t (:foreground ,zenburn-fg-1 :background ,zenburn-bg-1))))
+   `(shadow ((t (:foreground ,zenburn-fg-05))))
+   `(window-divider ((t (:foreground ,zenburn-bg+3))))
+   `(window-divider-first-pixel ((t (:foreground ,zenburn-bg+3))))
+   `(window-divider-last-pixel ((t (:foreground ,zenburn-bg+3))))
 ;;;;; ansi-colors
    `(ansi-color-black ((t (:foreground ,zenburn-bg
                                        :background ,zenburn-bg-1))))
@@ -280,6 +357,14 @@ the just-introduced bindings."
                                       :background ,zenburn-blue))))
    `(ansi-color-white ((t (:foreground ,zenburn-fg
                                        :background ,zenburn-fg-1))))
+   `(ansi-color-bright-black ((t (:foreground ,zenburn-bg+3 :background ,zenburn-bg+3))))
+   `(ansi-color-bright-blue ((t (:foreground ,zenburn-blue+1 :background ,zenburn-blue+1))))
+   `(ansi-color-bright-cyan ((t (:foreground ,zenburn-blue+2 :background ,zenburn-blue+2))))
+   `(ansi-color-bright-green ((t (:foreground ,zenburn-green+3 :background ,zenburn-green+3))))
+   `(ansi-color-bright-magenta ((t (:foreground ,zenburn-magenta :background ,zenburn-magenta))))
+   `(ansi-color-bright-red ((t (:foreground ,zenburn-red+1 :background ,zenburn-red+1))))
+   `(ansi-color-bright-white ((t (:foreground ,zenburn-fg+1 :background ,zenburn-fg+1))))
+   `(ansi-color-bright-yellow ((t (:foreground ,zenburn-yellow :background ,zenburn-yellow))))
 ;;;;; compilation
    `(compilation-column-number ((t (:foreground ,zenburn-yellow))))
    `(compilation-error ((t (:foreground ,zenburn-red-1 :weight bold :underline t))))
@@ -306,6 +391,23 @@ the just-introduced bindings."
    `(custom-variable-tag ((t (:foreground ,zenburn-blue :weight bold))))
    `(custom-group-tag ((t (:foreground ,zenburn-blue :weight bold :height 1.2))))
    `(custom-state ((t (:foreground ,zenburn-green+4))))
+   `(custom-button-pressed-unraised ((t (:foreground ,zenburn-magenta :underline t))))
+   `(custom-changed ((t (:foreground ,zenburn-orange))))
+   `(custom-comment ((t (:background ,zenburn-bg+1))))
+   `(custom-comment-tag ((t (:foreground ,zenburn-fg-05))))
+   `(custom-invalid ((t (:foreground ,zenburn-red :background ,zenburn-diff-removed-bg))))
+   `(custom-modified ((t (:foreground ,zenburn-yellow))))
+   `(custom-rogue ((t (:foreground ,zenburn-red :background ,zenburn-bg-1))))
+   `(custom-set ((t (:foreground ,zenburn-blue))))
+   `(custom-themed ((t (:foreground ,zenburn-cyan))))
+   `(custom-variable-obsolete ((t (:foreground ,zenburn-fg-1))))
+   `(custom-button ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1
+                                    :box (:line-width 2 :color ,zenburn-bg+3 :style released-button)))))
+   `(custom-button-mouse ((t (:foreground ,zenburn-fg :background ,zenburn-bg+2
+                                          :box (:line-width 2 :color ,zenburn-bg+3 :style released-button)))))
+   `(custom-button-pressed ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1
+                                            :box (:line-width 2 :color ,zenburn-bg+3 :style pressed-button)))))
+   `(custom-group-tag-1 ((t (:foreground ,zenburn-magenta :weight bold :height 1.2))))
 ;;;;; display-fill-column-indicator
    `(fill-column-indicator ((t :foreground ,zenburn-bg-05 :weight semilight)))
 ;;;;; eldoc
@@ -313,6 +415,16 @@ the just-introduced bindings."
 ;;;;; eww
    '(eww-invalid-certificate ((t (:inherit error))))
    '(eww-valid-certificate   ((t (:inherit success))))
+   `(eww-form-file ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1
+                        :box (:line-width -1 :color ,zenburn-fg-1)))))
+   `(eww-form-checkbox ((t (:foreground ,zenburn-blue :weight bold))))
+   `(eww-form-select ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1
+                                      :box (:line-width -1 :color ,zenburn-bg+3)))))
+   `(eww-form-submit ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1
+                                      :box (:line-width -1 :color ,zenburn-fg-1)))))
+   `(eww-form-text ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1
+                                    :box (:line-width -1 :color ,zenburn-bg+3)))))
+   `(eww-form-textarea ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1))))
 ;;;;; grep
    `(match ((t (:background ,zenburn-bg-1 :foreground ,zenburn-orange :weight bold))))
 ;;;;; hi-lock
@@ -323,8 +435,14 @@ the just-introduced bindings."
    `(hi-blue-b  ((t (:foreground ,zenburn-blue    :weight     bold))))
    `(hi-green-b ((t (:foreground ,zenburn-green+2 :weight     bold))))
    `(hi-red-b   ((t (:foreground ,zenburn-red     :weight     bold))))
+   `(hi-aquamarine ((t (:foreground ,zenburn-bg :background ,zenburn-cyan))))
+   `(hi-salmon ((t (:foreground ,zenburn-bg :background ,zenburn-orange))))
 ;;;;; info
    `(Info-quoted ((t (:inherit font-lock-constant-face))))
+   `(info-menu-star ((t (:foreground ,zenburn-red))))
+   `(info-node ((t (:foreground ,zenburn-blue :weight bold))))
+   `(info-title-1 ((t (:inherit info-title-2 :height 1.2))))
+   `(info-title-2 ((t (:inherit info-title-3 :height 1.2))))
 ;;;;; isearch
    `(isearch ((t (:foreground ,zenburn-yellow-2 :weight bold :background ,zenburn-bg+2))))
    `(isearch-fail ((t (:foreground ,zenburn-fg :background ,zenburn-red-4))))
@@ -340,6 +458,7 @@ the just-introduced bindings."
                       :box (:line-width -1 :style released-button)))))
    `(mode-line-active ((t (:inherit mode-line))))
    `(mode-line-buffer-id ((t (:foreground ,zenburn-yellow :weight bold))))
+   `(mode-line-highlight ((t (:foreground ,zenburn-orange))))
    `(mode-line-inactive
      ((t (:foreground ,zenburn-green-2
                       :background ,zenburn-bg-05
@@ -409,6 +528,135 @@ the just-introduced bindings."
 ;;;;; woman
    '(woman-bold   ((t (:inherit font-lock-keyword-face))))
    '(woman-italic ((t (:inherit (font-lock-string-face italic)))))
+
+;;;;; icomplete
+   `(icomplete-vertical-selected-prefix-indicator-face ((t (:foreground ,zenburn-blue :weight bold))))
+   `(icomplete-vertical-unselected-prefix-indicator-face ((t (:foreground ,zenburn-fg-1))))
+
+;;;;; proced
+   `(proced-cpu ((t (:foreground ,zenburn-magenta :weight bold))))
+   `(proced-emacs-pid ((t (:foreground ,zenburn-magenta))))
+   `(proced-executable ((t (:foreground ,zenburn-blue))))
+   `(proced-interruptible-sleep-status-code ((t (:foreground ,zenburn-fg-1))))
+   `(proced-mem ((t (:foreground ,zenburn-magenta))))
+   `(proced-memory-high-usage ((t (:foreground ,zenburn-red))))
+   `(proced-memory-low-usage ((t (:foreground ,zenburn-green+2))))
+   `(proced-memory-medium-usage ((t (:foreground ,zenburn-yellow))))
+   `(proced-pgrp ((t (:foreground ,zenburn-cyan))))
+   `(proced-pid ((t (:foreground ,zenburn-blue+1))))
+   `(proced-ppid ((t (:foreground ,zenburn-blue+1))))
+   `(proced-run-status-code ((t (:foreground ,zenburn-green+2))))
+   `(proced-sess ((t (:foreground ,zenburn-cyan))))
+   `(proced-session-leader-pid ((t (:foreground ,zenburn-blue+1 :underline t))))
+   `(proced-time-colon ((t (:foreground ,zenburn-fg-1))))
+   `(proced-uninterruptible-sleep-status-code ((t (:foreground ,zenburn-red))))
+
+;;;;; vc
+   `(log-view-file ((t (:foreground ,zenburn-blue :weight bold :extend t))))
+   `(log-view-message ((t (:foreground ,zenburn-magenta :weight bold :extend t))))
+
+;;;;; cua
+   `(cua-global-mark ((t (:foreground ,zenburn-bg :background ,zenburn-yellow))))
+   `(cua-rectangle ((t (:foreground ,zenburn-fg :background ,zenburn-bg+2))))
+   `(cua-rectangle-noselect ((t (:foreground ,zenburn-fg-05 :background ,zenburn-bg+1))))
+
+;;;;; edebug
+   `(edebug-disabled-breakpoint ((t (:background ,zenburn-diff-added-bg :extend t))))
+
+;;;;; edmacro
+   `(edmacro-label ((t (:foreground ,zenburn-blue :weight bold))))
+
+;;;;; elisp-mode
+   `(elisp-condition ((t (:foreground ,zenburn-red))))
+   `(elisp-major-mode-name ((t (:foreground ,zenburn-green+2))))
+   `(elisp-non-local-exit ((t (:inherit elisp-function :underline (:color ,zenburn-red)))))
+   `(elisp-rx ((t (:foreground ,zenburn-blue+2))))
+   `(elisp-shorthand-font-lock-face ((t (:foreground ,zenburn-blue+1))))
+   `(elisp-symbol-at-mouse ((t (:background ,zenburn-bg+1))))
+   `(elisp-symbol-role ((t (:foreground ,zenburn-blue))))
+   `(elisp-symbol-role-definition ((t (:foreground ,zenburn-blue))))
+   `(elisp-unknown-call ((t (:foreground ,zenburn-fg-05))))
+
+;;;;; gdb
+   `(breakpoint-disabled ((t (:foreground ,zenburn-fg-1))))
+   `(breakpoint-enabled ((t (:foreground ,zenburn-red :weight bold))))
+
+;;;;; hexl
+   `(hexl-ascii-region ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1))))
+
+;;;;; highlight-changes
+   `(highlight-changes ((t (:foreground ,zenburn-yellow-2))))
+   `(highlight-changes-delete ((t (:foreground ,zenburn-red-2 :underline t))))
+
+;;;;; ibuffer
+   `(ibuffer-locked-buffer ((t (:foreground ,zenburn-orange))))
+
+;;;;; image-dired
+   `(image-dired-thumb-flagged ((t (:foreground ,zenburn-bg :background ,zenburn-red))))
+   `(image-dired-thumb-header-file-size ((t (:foreground ,zenburn-blue+1))))
+   `(image-dired-thumb-mark ((t (:foreground ,zenburn-orange))))
+
+;;;;; make-mode
+   `(makefile-makepp-perl ((t (:background ,zenburn-bg+1))))
+   `(makefile-space ((t (:background ,zenburn-red))))
+
+;;;;; markdown-ts-mode
+   `(markdown-ts-code-block-markup-hidden ((t (:background ,zenburn-bg-1 :extend t))))
+   `(markdown-ts-hard-line-break-space ((t (:background ,zenburn-bg+1))))
+
+;;;;; nxml-mode
+   `(nxml-glyph ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1))))
+
+;;;;; package
+   `(package-mark-delete-line ((t (:background ,zenburn-diff-removed-bg :extend t))))
+   `(package-mark-install-line ((t (:background ,zenburn-diff-added-bg :extend t))))
+
+;;;;; table
+   `(table-cell ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1))))
+
+;;;;; todo-mode
+   `(todo-archived-only ((t (:foreground ,zenburn-fg-1))))
+   `(todo-button ((t (:background ,zenburn-bg+1))))
+   `(todo-category-string ((t (:foreground ,zenburn-blue))))
+   `(todo-comment ((t (:foreground ,zenburn-fg-1))))
+   `(todo-diary-expired ((t (:foreground ,zenburn-fg-05))))
+   `(todo-done ((t (:foreground ,zenburn-fg-1))))
+   `(todo-done-sep ((t (:foreground ,zenburn-fg-1))))
+   `(todo-mark ((t (:foreground ,zenburn-orange :weight bold))))
+   `(todo-nondiary ((t (:foreground ,zenburn-green+2))))
+   `(todo-prefix-string ((t (:foreground ,zenburn-cyan))))
+   `(todo-search ((t (:foreground ,zenburn-fg :background ,zenburn-bg+2))))
+   `(todo-sorted-column ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1))))
+   `(todo-top-priority ((t (:foreground ,zenburn-orange))))
+
+;;;;; bookmark
+   `(bookmark-face ((t (:foreground ,zenburn-yellow))))
+
+;;;;; calendar
+   `(diary ((t (:foreground ,zenburn-yellow))))
+   `(diary-button ((t (:foreground ,zenburn-blue :underline t))))
+   `(holiday ((t (:foreground ,zenburn-orange))))
+
+;;;;; dired
+   `(dired-broken-symlink ((t (:foreground ,zenburn-red :weight bold))))
+
+;;;;; epa
+   `(epa-field-body ((t (:foreground ,zenburn-fg-05 :slant italic))))
+   `(epa-field-name ((t (:foreground ,zenburn-blue :weight bold))))
+   `(epa-mark ((t (:foreground ,zenburn-orange :weight bold))))
+   `(epa-string ((t (:foreground ,zenburn-green+2))))
+   `(epa-validity-high ((t (:foreground ,zenburn-green+2 :weight bold))))
+   `(epa-validity-medium ((t (:foreground ,zenburn-yellow))))
+
+;;;;; shr
+   `(shr-mark ((t (:foreground ,zenburn-bg :background ,zenburn-yellow))))
+   `(shr-selected-link ((t (:foreground ,zenburn-orange :underline t))))
+
+;;;;; sieve
+   `(sieve-action-commands ((t (:foreground ,zenburn-blue))))
+   `(sieve-control-commands ((t (:foreground ,zenburn-magenta))))
+   `(sieve-tagged-arguments ((t (:foreground ,zenburn-orange))))
+   `(sieve-test-commands ((t (:foreground ,zenburn-cyan))))
 
 ;;;; Third-party packages
 
@@ -567,6 +815,8 @@ the just-introduced bindings."
    `(company-scrollbar-fg ((t (:background ,zenburn-bg-1))))
    `(company-scrollbar-bg ((t (:background ,zenburn-bg+2))))
    `(company-preview-common ((t (:foreground ,zenburn-green+2 :background ,zenburn-bg-1))))
+   `(company-echo-common ((t (:foreground ,zenburn-blue :weight bold))))
+   `(company-template-field ((t (:foreground ,zenburn-fg :background ,zenburn-bg+2))))
 ;;;;; corfu
    `(corfu-default ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1))))
    `(corfu-current ((t (:foreground ,zenburn-fg :background ,zenburn-bg-1))))
@@ -575,6 +825,9 @@ the just-introduced bindings."
    `(corfu-annotations ((t (:foreground ,zenburn-fg-1))))
    `(corfu-deprecated ((t (:foreground ,zenburn-fg-1 :strike-through t))))
    `(corfu-popupinfo ((t (:background ,zenburn-bg-05))))
+   `(corfu-indexed ((t (:foreground ,zenburn-fg-05 :background ,zenburn-bg+1 :height 0.75))))
+   `(corfu-quick1 ((t (:foreground ,zenburn-bg :background ,zenburn-blue :weight bold))))
+   `(corfu-quick2 ((t (:foreground ,zenburn-bg :background ,zenburn-magenta :weight bold))))
 ;;;;; consult
    `(consult-preview-line ((t (:background ,zenburn-bg+1))))
    `(consult-highlight-match ((t (:foreground ,zenburn-yellow :weight bold))))
@@ -745,6 +998,11 @@ the just-introduced bindings."
    `(diff-header ((t (:background ,zenburn-bg+2))))
    `(diff-file-header
      ((t (:background ,zenburn-bg+2 :foreground ,zenburn-fg :weight bold))))
+   `(diff-changed-unspecified ((t (:background ,zenburn-diff-changed-bg :extend t))))
+   `(diff-error ((t (:foreground ,zenburn-red-1 :weight bold))))
+   `(diff-indicator-added ((t (:foreground ,zenburn-green))))
+   `(diff-indicator-changed ((t (:foreground ,zenburn-yellow-2))))
+   `(diff-indicator-removed ((t (:foreground ,zenburn-red-2))))
 ;;;;; diff-hl
    `(diff-hl-change ((t (:foreground ,zenburn-blue :background ,zenburn-blue-2))))
    `(diff-hl-delete ((t (:foreground ,zenburn-red+1 :background ,zenburn-red-1))))
@@ -935,6 +1193,11 @@ the just-introduced bindings."
    `(erc-prompt-face ((t (:foreground ,zenburn-orange :background ,zenburn-bg :weight bold))))
    `(erc-timestamp-face ((t (:foreground ,zenburn-green+4))))
    `(erc-underline-face ((t (:underline t))))
+   `(erc-fill-wrap-merge-indicator-face ((t (:foreground ,zenburn-fg-05))))
+   `(erc-header-line ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1))))
+   `(erc-inverse-face ((t (:foreground ,zenburn-bg :background ,zenburn-fg))))
+   `(erc-keep-place-indicator-arrow ((t (:foreground ,zenburn-green+2))))
+   `(erc-keep-place-indicator-line ((t (:underline (:style wave :color ,zenburn-green+2)))))
 ;;;;; erlang
    `(erlang-font-lock-exported-function-name-face ((t (:inherit font-lock-function-name-face :weight bold))))
    `(erlang-edoc-heading ((t (:foreground ,zenburn-orange :weight bold))))
@@ -947,6 +1210,8 @@ the just-introduced bindings."
 ;;;;; ert
    `(ert-test-result-expected ((t (:foreground ,zenburn-green+4 :background ,zenburn-bg))))
    `(ert-test-result-unexpected ((t (:foreground ,zenburn-red :background ,zenburn-bg))))
+   `(testcover-1value ((t (:background ,zenburn-diff-changed-bg))))
+   `(testcover-nohits ((t (:background ,zenburn-diff-removed-bg))))
 ;;;;; eshell
    `(eshell-prompt ((t (:foreground ,zenburn-yellow :weight bold))))
    `(eshell-ls-archive ((t (:foreground ,zenburn-red-1 :weight bold))))
@@ -959,6 +1224,7 @@ the just-introduced bindings."
    `(eshell-ls-product ((t (:inherit font-lock-doc-face))))
    `(eshell-ls-special ((t (:foreground ,zenburn-yellow :weight bold))))
    `(eshell-ls-symlink ((t (:foreground ,zenburn-cyan :weight bold))))
+   `(eshell-ls-readonly ((t (:foreground ,zenburn-fg-05))))
 ;;;;; flx
    `(flx-highlight-face ((t (:foreground ,zenburn-green+2 :weight bold))))
 ;;;;; flycheck
@@ -977,6 +1243,9 @@ the just-introduced bindings."
    `(flycheck-fringe-error ((t (:foreground ,zenburn-red-1 :weight bold))))
    `(flycheck-fringe-warning ((t (:foreground ,zenburn-yellow :weight bold))))
    `(flycheck-fringe-info ((t (:foreground ,zenburn-cyan :weight bold))))
+   `(flycheck-annotate-error-background ((t (:background ,zenburn-diff-removed-bg :extend t))))
+   `(flycheck-annotate-info-background ((t (:background ,zenburn-blue-5 :extend t))))
+   `(flycheck-annotate-warning-background ((t (:background ,zenburn-diff-changed-bg :extend t))))
 ;;;;; flymake
    `(flymake-errline
      ((((supports :underline (:style wave)))
@@ -1144,6 +1413,13 @@ the just-introduced bindings."
    `(gnus-signature ((t (:foreground ,zenburn-yellow))))
    `(gnus-x ((t (:background ,zenburn-fg :foreground ,zenburn-bg))))
    `(mm-uu-extract ((t (:background ,zenburn-bg-05 :foreground ,zenburn-green+1))))
+   `(gnus-emphasis-highlight-words ((t (:foreground ,zenburn-bg :background ,zenburn-yellow))))
+   `(gnus-server-cloud ((t (:foreground ,zenburn-cyan :weight bold))))
+   `(gnus-server-cloud-host ((t (:foreground ,zenburn-bg :background ,zenburn-cyan))))
+   `(gnus-splash ((t (:foreground ,zenburn-fg-1))))
+   `(gnus-summary-normal-undownloaded ((t (:foreground ,zenburn-fg-05))))
+   `(mm-command-output ((t (:foreground ,zenburn-green+2))))
+   `(spam ((t (:foreground ,zenburn-fg-1))))
 ;;;;; go-guru
    `(go-guru-hl-identifier-face ((t (:foreground ,zenburn-bg-1 :background ,zenburn-green+1))))
 ;;;;; gptel
@@ -1228,6 +1504,40 @@ the just-introduced bindings."
    `(helm-moccur-buffer ((t (:foreground ,zenburn-cyan :background ,zenburn-bg))))
    `(helm-mu-contacts-address-face ((t (:foreground ,zenburn-fg-1 :background ,zenburn-bg))))
    `(helm-mu-contacts-name-face ((t (:foreground ,zenburn-fg :background ,zenburn-bg))))
+   `(helm-M-x-short-doc ((t (:foreground ,zenburn-fg-05))))
+   `(helm-bookmark-file-not-found ((t (:foreground ,zenburn-fg-05))))
+   `(helm-buffer-archive ((t (:foreground ,zenburn-yellow))))
+   `(helm-buffer-directory ((t (:foreground ,zenburn-blue :weight bold))))
+   `(helm-buffer-renamed-out ((t (:foreground ,zenburn-green+2))))
+   `(helm-delete-async-message ((t (:foreground ,zenburn-yellow))))
+   `(helm-eshell-prompts-buffer-name ((t (:foreground ,zenburn-green+2))))
+   `(helm-eshell-prompts-promptidx ((t (:foreground ,zenburn-blue+1))))
+   `(helm-etags-file ((t (:foreground ,zenburn-yellow))))
+   `(helm-fd-finish ((t (:foreground ,zenburn-green+2))))
+   `(helm-ff-backup-file ((t (:foreground ,zenburn-fg-05))))
+   `(helm-ff-denied ((t (:foreground ,zenburn-red))))
+   `(helm-ff-dotted-directory ((t (:foreground ,zenburn-fg-05))))
+   `(helm-ff-dotted-symlink-directory ((t (:foreground ,zenburn-fg-1 :slant italic))))
+   `(helm-ff-pipe ((t (:foreground ,zenburn-yellow))))
+   `(helm-ff-rsync-progress-1 ((t (:foreground ,zenburn-bg :background ,zenburn-cyan))))
+   `(helm-ff-rsync-progress-2 ((t (:foreground ,zenburn-bg :background ,zenburn-orange))))
+   `(helm-ff-rsync-progress-3 ((t (:foreground ,zenburn-bg :background ,zenburn-fg))))
+   `(helm-ff-rsync-progress-svg ((t (:foreground ,zenburn-fg :background ,zenburn-bg-1))))
+   `(helm-ff-socket ((t (:foreground ,zenburn-magenta))))
+   `(helm-ff-suid ((t (:foreground ,zenburn-bg :background ,zenburn-red))))
+   `(helm-history-remote ((t (:foreground ,zenburn-orange))))
+   `(helm-indirect-buffer ((t (:foreground ,zenburn-fg-1 :slant italic))))
+   `(helm-lisp-completion-info ((t (:foreground ,zenburn-red))))
+   `(helm-lisp-show-completion ((t (:background ,zenburn-bg+1))))
+   `(helm-locate-finish ((t (:foreground ,zenburn-green+2))))
+   `(helm-mode-prefix ((t (:foreground ,zenburn-bg :background ,zenburn-red))))
+   `(helm-no-file-buffer-modified ((t (:foreground ,zenburn-orange))))
+   `(helm-resume-need-update ((t (:foreground ,zenburn-bg :background ,zenburn-red))))
+   `(helm-tooltip ((t (:foreground ,zenburn-fg :background ,zenburn-bg-1))))
+   `(helm-ucs-char ((t (:foreground ,zenburn-yellow))))
+   `(helm-dim-prompt ((t (:foreground ,zenburn-fg-05))))
+   `(helm-header-line-left-margin ((t (:foreground ,zenburn-bg :background ,zenburn-yellow))))
+   `(helm-prefarg ((t (:foreground ,zenburn-green+2))))
 ;;;;; helm-lxc
    `(helm-lxc-face-frozen ((t (:foreground ,zenburn-blue :background ,zenburn-bg))))
    `(helm-lxc-face-running ((t (:foreground ,zenburn-green :background ,zenburn-bg))))
@@ -1349,6 +1659,21 @@ the just-introduced bindings."
    `(lsp-face-highlight-textual ((t (:background ,zenburn-bg+2))))
    `(lsp-face-highlight-read ((t (:background ,zenburn-bg+2))))
    `(lsp-face-highlight-write ((t (:background ,zenburn-bg+2 :weight bold))))
+   `(lsp-dired-path-error-face ((t (:underline (:style wave :color ,zenburn-red-1)))))
+   `(lsp-dired-path-hint-face ((t (:underline (:style wave :color ,zenburn-green+2)))))
+   `(lsp-dired-path-info-face ((t (:underline (:style wave :color ,zenburn-cyan)))))
+   `(lsp-dired-path-warning-face ((t (:underline (:style wave :color ,zenburn-yellow)))))
+   `(lsp-headerline-breadcrumb-path-error-face ((t (:inherit lsp-headerline-breadcrumb-path-face :underline (:style wave :color ,zenburn-red-1)))))
+   `(lsp-headerline-breadcrumb-path-hint-face ((t (:inherit lsp-headerline-breadcrumb-path-face :underline (:style wave :color ,zenburn-green+2)))))
+   `(lsp-headerline-breadcrumb-path-info-face ((t (:inherit lsp-headerline-breadcrumb-path-face :underline (:style wave :color ,zenburn-cyan)))))
+   `(lsp-headerline-breadcrumb-path-warning-face ((t (:inherit lsp-headerline-breadcrumb-path-face :underline (:style wave :color ,zenburn-yellow)))))
+   `(lsp-headerline-breadcrumb-symbols-error-face ((t (:inherit lsp-headerline-breadcrumb-symbols-face :underline (:style wave :color ,zenburn-red-1)))))
+   `(lsp-headerline-breadcrumb-symbols-hint-face ((t (:inherit lsp-headerline-breadcrumb-symbols-face :underline (:style wave :color ,zenburn-green+2)))))
+   `(lsp-headerline-breadcrumb-symbols-info-face ((t (:inherit lsp-headerline-breadcrumb-symbols-face :underline (:style wave :color ,zenburn-cyan)))))
+   `(lsp-headerline-breadcrumb-symbols-warning-face ((t (:inherit lsp-headerline-breadcrumb-symbols-face :underline (:style wave :color ,zenburn-yellow)))))
+   `(lsp-installation-buffer-face ((t (:foreground ,zenburn-green+2))))
+   `(lsp-installation-finished-buffer-face ((t (:foreground ,zenburn-orange))))
+   `(lsp-modeline-code-actions-preferred-face ((t (:foreground ,zenburn-yellow))))
 ;;;;; lsp-ui
    `(lsp-ui-doc-background ((t (:background ,zenburn-bg-05))))
    `(lsp-ui-doc-header ((t (:foreground ,zenburn-fg :background ,zenburn-blue-4 :weight bold))))
@@ -1375,6 +1700,9 @@ the just-introduced bindings."
    `(ruler-mode-tab-stop ((t (:inherit ruler-mode-fill-column))))
    `(ruler-mode-current-column ((t (:foreground ,zenburn-yellow :box t))))
    `(ruler-mode-default ((t (:foreground ,zenburn-green+2 :background ,zenburn-bg))))
+   `(ruler-mode-fringes ((t (:inherit ruler-mode-default :foreground ,zenburn-green+2))))
+   `(ruler-mode-margins ((t (:inherit ruler-mode-default :foreground ,zenburn-fg))))
+   `(ruler-mode-pad ((t (:inherit ruler-mode-default :background ,zenburn-bg+1))))
 
 ;;;;; lui
    `(lui-time-stamp-face ((t (:foreground ,zenburn-blue-1))))
@@ -1396,6 +1724,16 @@ the just-introduced bindings."
    `(macrostep-macro-face
      ((t (:underline t))))
 ;;;;; magit
+   `(magit-blame-highlight ((t (:background ,zenburn-bg+1 :extend t))))
+   `(magit-diff-added-indicator ((t (:foreground ,zenburn-green))))
+   `(magit-diff-base ((t (:foreground ,zenburn-yellow :background ,zenburn-diff-changed-bg :extend t))))
+   `(magit-diff-base-heading ((t (:foreground ,zenburn-yellow :background ,zenburn-bg-1 :extend t))))
+   `(magit-diff-base-highlight ((t (:foreground ,zenburn-yellow :background ,zenburn-diff-changed-bg :weight bold :extend t))))
+   `(magit-diff-base-indicator ((t (:foreground ,zenburn-yellow-2))))
+   `(magit-diff-context ((t (:foreground ,zenburn-fg-1 :extend t))))
+   `(magit-diff-our-heading ((t (:foreground ,zenburn-red :background ,zenburn-bg-1 :extend t))))
+   `(magit-diff-removed-indicator ((t (:foreground ,zenburn-red-2))))
+   `(magit-diff-their-heading ((t (:foreground ,zenburn-green+2 :background ,zenburn-bg-1 :extend t))))
 ;;;;;; headings and diffs
    ;; Please read (info "(magit)Theming Faces") before changing this.
    `(magit-section-highlight           ((t (:background ,zenburn-bg+05))))
@@ -1416,7 +1754,7 @@ the just-introduced bindings."
    `(magit-diff-lines-heading          ((t (:background ,zenburn-orange
                                                         :foreground ,zenburn-bg+2))))
    `(magit-diff-context-highlight      ((t (:background ,zenburn-bg+05
-                                                        :foreground "grey70"))))
+                                                        :foreground ,zenburn-fg-05))))
    `(magit-diffstat-added              ((t (:foreground ,zenburn-green+4))))
    `(magit-diffstat-removed            ((t (:foreground ,zenburn-red))))
 ;;;;;; popup
@@ -1530,8 +1868,10 @@ the just-introduced bindings."
    `(markup-typewriter-face ((t (:inherit font-lock-constant-face))))
    `(markup-verbatim-face ((t (:inherit font-lock-constant-face))))
    `(markup-value-face ((t (:foreground ,zenburn-yellow))))
+;;;;; markdown-mode
+   `(markdown-highlighting-face ((t (:foreground ,zenburn-bg :background ,zenburn-yellow))))
+
 ;;;;; message-mode
-   `(message-cited-text ((t (:inherit font-lock-comment-face))))
    `(message-header-name ((t (:foreground ,zenburn-green+1))))
    `(message-header-other ((t (:foreground ,zenburn-green))))
    `(message-header-to ((t (:foreground ,zenburn-yellow :weight bold))))
@@ -1541,6 +1881,10 @@ the just-introduced bindings."
    `(message-header-xheader ((t (:foreground ,zenburn-green))))
    `(message-mml ((t (:foreground ,zenburn-yellow :weight bold))))
    `(message-separator ((t (:inherit font-lock-comment-face))))
+   `(message-cited-text-1 ((t (:inherit font-lock-comment-face))))
+   `(message-cited-text-2 ((t (:foreground ,zenburn-green+2))))
+   `(message-cited-text-3 ((t (:foreground ,zenburn-cyan))))
+   `(message-cited-text-4 ((t (:foreground ,zenburn-fg-05))))
 ;;;;; mic-paren
    `(paren-face-match ((t (:foreground ,zenburn-cyan :background ,zenburn-bg :weight bold))))
    `(paren-face-mismatch ((t (:foreground ,zenburn-bg :background ,zenburn-magenta :weight bold))))
@@ -1718,6 +2062,17 @@ the just-introduced bindings."
    `(org-habit-ready-future-face ((t :background ,zenburn-green-2)))
    `(org-habit-alert-future-face ((t :background ,zenburn-yellow-2 :foreground ,zenburn-bg)))
    `(org-habit-overdue-future-face ((t :background ,zenburn-red-4)))
+   `(org-agenda-dimmed-todo-face ((t (:foreground ,zenburn-fg-1))))
+   `(org-agenda-restriction-lock ((t (:background ,zenburn-bg+1))))
+   `(org-beamer-tag ((t (:box (:line-width 1 :color ,zenburn-fg-1)))))
+   `(org-clock-overlay ((t (:foreground ,zenburn-fg :background ,zenburn-bg+2))))
+   `(org-date-selected ((t (:foreground ,zenburn-bg :background ,zenburn-blue+1))))
+   `(org-dispatcher-highlight ((t (:foreground ,zenburn-yellow :background ,zenburn-bg+1 :weight bold))))
+   `(org-headline-todo ((t (:foreground ,zenburn-orange))))
+   `(org-latex-and-related ((t (:foreground ,zenburn-orange))))
+   `(org-table-header ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1 :weight bold))))
+   `(org-agenda-done ((t (:foreground ,zenburn-green+2))))
+   `(org-drawer ((t (:foreground ,zenburn-fg-05))))
 ;;;;; org-ref
    `(org-ref-ref-face ((t :underline t)))
    `(org-ref-label-face ((t :underline t)))
@@ -1825,7 +2180,7 @@ the just-introduced bindings."
    `(realgud-bp-enabled-face ((t (:inherit error))))
    `(realgud-bp-disabled-face ((t (:inherit secondary-selection))))
    `(realgud-bp-line-enabled-face ((t (:box (:color ,zenburn-red :style nil)))))
-   `(realgud-bp-line-disabled-face ((t (:box (:color "grey70" :style nil)))))
+   `(realgud-bp-line-disabled-face ((t (:box (:color ,zenburn-fg-05 :style nil)))))
    `(realgud-line-number ((t (:foreground ,zenburn-yellow))))
    `(realgud-backtrace-number ((t (:foreground ,zenburn-yellow, :weight bold))))
 ;;;;; regex-tool
@@ -1850,6 +2205,12 @@ the just-introduced bindings."
    `(rst-level-4-face ((t (:foreground ,zenburn-yellow-2))))
    `(rst-level-5-face ((t (:foreground ,zenburn-cyan))))
    `(rst-level-6-face ((t (:foreground ,zenburn-green-2))))
+   `(rst-level-1 ((t (:foreground ,zenburn-orange :weight bold))))
+   `(rst-level-2 ((t (:foreground ,zenburn-green+4 :weight bold))))
+   `(rst-level-3 ((t (:foreground ,zenburn-blue-1 :weight bold))))
+   `(rst-level-4 ((t (:foreground ,zenburn-yellow-2 :weight bold))))
+   `(rst-level-5 ((t (:foreground ,zenburn-cyan :weight bold))))
+   `(rst-level-6 ((t (:foreground ,zenburn-green+2 :weight bold))))
 ;;;;; selectrum
    `(selectrum-current-candidate ((t (:foreground ,zenburn-yellow :weight bold :underline t))))
    `(selectrum-primary-highlight ((t (:background ,zenburn-green-2))))
@@ -1860,6 +2221,7 @@ the just-introduced bindings."
 ;;;;; show-paren
    `(show-paren-mismatch ((t (:foreground ,zenburn-fg+1 :background ,zenburn-red-4 :weight bold))))
    `(show-paren-match ((t (:foreground ,zenburn-fg :background ,zenburn-bg+3 :weight bold))))
+   `(blink-matching-paren-offscreen ((t (:inherit show-paren-match))))
 ;;;;; smart-mode-line
    ;; use (setq sml/theme nil) to enable Zenburn for sml
    `(sml/global ((t (:foreground ,zenburn-fg :weight bold))))
@@ -1883,13 +2245,13 @@ the just-introduced bindings."
    `(sp-show-pair-mismatch-face ((t (:foreground ,zenburn-fg+1 :background ,zenburn-red-4 :weight bold))))
    `(sp-show-pair-match-face ((t (:background ,zenburn-bg+3 :weight bold))))
 ;;;;; smerge
-   `(smerge-base ((t (:background "#555511" :extend t))))
+   `(smerge-base ((t (:background ,zenburn-diff-changed-bg :extend t))))
    `(smerge-markers ((t (:foreground ,zenburn-fg-1 :background ,zenburn-bg+1 :extend t))))
-   `(smerge-upper ((t (:background "#553333" :extend t))))
-   `(smerge-lower ((t (:background "#335533" :extend t))))
-   `(smerge-refined-added ((t (:foreground ,zenburn-green+4 :background "#338833" :weight bold))))
-   `(smerge-refined-removed ((t (:foreground ,zenburn-red :background "#883333" :weight bold))))
-   `(smerge-refined-changed ((t (:foreground ,zenburn-yellow :background "#888811" :weight bold))))
+   `(smerge-upper ((t (:background ,zenburn-diff-removed-bg :extend t))))
+   `(smerge-lower ((t (:background ,zenburn-diff-added-bg :extend t))))
+   `(smerge-refined-added ((t (:foreground ,zenburn-green+4 :background ,zenburn-diff-refine-added-bg :weight bold))))
+   `(smerge-refined-removed ((t (:foreground ,zenburn-red :background ,zenburn-diff-refine-removed-bg :weight bold))))
+   `(smerge-refined-changed ((t (:foreground ,zenburn-yellow :background ,zenburn-diff-refine-changed-bg :weight bold))))
 ;;;;; sml-mode-line
    '(sml-modeline-end-face ((t :inherit default :width condensed)))
 ;;;;; SLIME
@@ -1985,6 +2347,7 @@ the just-introduced bindings."
    `(tab-bar-tab-ungrouped ((t (:foreground ,zenburn-fg-1 :background ,zenburn-bg+1))))
    `(tab-bar-tab-group-current ((t (:foreground ,zenburn-yellow :background ,zenburn-bg :weight bold))))
    `(tab-bar-tab-group-inactive ((t (:foreground ,zenburn-fg-1 :background ,zenburn-bg+1))))
+   `(tab-bar-tab-highlight ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1))))
 ;;;;; tab-line
    `(tab-line ((t (:background ,zenburn-bg+1))))
    `(tab-line-tab ((t (:foreground ,zenburn-fg
@@ -2014,8 +2377,8 @@ the just-introduced bindings."
    `(transient-unreachable ((t (:foreground ,zenburn-fg-1))))
    `(transient-inapt-suffix ((t (:foreground ,zenburn-fg-1 :slant italic))))
    `(transient-active-infix ((t (:background ,zenburn-bg+1))))
-   `(transient-enabled-suffix ((t (:foreground ,zenburn-green+2 :background "#335533" :weight bold))))
-   `(transient-disabled-suffix ((t (:foreground ,zenburn-red :background "#553333" :weight bold))))
+   `(transient-enabled-suffix ((t (:foreground ,zenburn-green+2 :background ,zenburn-diff-added-bg :weight bold))))
+   `(transient-disabled-suffix ((t (:foreground ,zenburn-red :background ,zenburn-diff-removed-bg :weight bold))))
    `(transient-higher-level ((t (:underline t))))
    `(transient-key ((t (:foreground ,zenburn-blue))))
    `(transient-key-stay ((t (:foreground ,zenburn-cyan :weight bold))))
@@ -2027,6 +2390,13 @@ the just-introduced bindings."
    `(transient-unreachable-key ((t (:foreground ,zenburn-fg-1))))
    `(transient-nonstandard-key ((t (:foreground ,zenburn-yellow :underline t))))
    `(transient-mismatched-key ((t (:foreground ,zenburn-yellow :underline t))))
+   `(transient-amaranth ((t (:foreground ,zenburn-red-1))))
+   `(transient-blue ((t (:foreground ,zenburn-blue))))
+   `(transient-pink ((t (:foreground ,zenburn-magenta))))
+   `(transient-purple ((t (:foreground ,zenburn-magenta))))
+   `(transient-red ((t (:foreground ,zenburn-red))))
+   `(transient-separator ((t (:background ,zenburn-bg+1 :extend t))))
+   `(transient-teal ((t (:foreground ,zenburn-cyan))))
 ;;;;; treemacs
    `(treemacs-directory-face ((t (:foreground ,zenburn-blue :weight bold))))
    `(treemacs-directory-collapsed-face ((t (:foreground ,zenburn-blue))))
@@ -2086,6 +2456,8 @@ the just-introduced bindings."
    `(vertico-multiline ((t (:foreground ,zenburn-green))))
    `(vertico-group-title ((t (:foreground ,zenburn-yellow :weight bold))))
    `(vertico-group-separator ((t (:foreground ,zenburn-green :strike-through t))))
+   `(vertico-quick1 ((t (:foreground ,zenburn-bg :background ,zenburn-blue :weight bold))))
+   `(vertico-quick2 ((t (:foreground ,zenburn-bg :background ,zenburn-magenta :weight bold))))
 ;;;;; visual-regexp
    `(vr/group-0 ((t (:foreground ,zenburn-bg :background ,zenburn-green :weight bold))))
    `(vr/group-1 ((t (:foreground ,zenburn-bg :background ,zenburn-orange :weight bold))))
@@ -2139,6 +2511,8 @@ the just-introduced bindings."
    `(whitespace-indentation ((t (:background ,zenburn-yellow :foreground ,zenburn-bg))))
    `(whitespace-empty ((t (:background ,zenburn-yellow))))
    `(whitespace-space-after-tab ((t (:background ,zenburn-yellow :foreground ,zenburn-bg))))
+   `(whitespace-missing-newline-at-eof ((t (:foreground ,zenburn-bg :background ,zenburn-yellow))))
+   `(whitespace-big-indent ((t (:foreground ,zenburn-orange :background ,zenburn-bg+1))))
 ;;;;; wanderlust
    `(wl-highlight-folder-few-face ((t (:foreground ,zenburn-red-2))))
    `(wl-highlight-folder-many-face ((t (:foreground ,zenburn-red-1))))
@@ -2189,6 +2563,10 @@ the just-introduced bindings."
    `(window-tool-bar-button-disabled ((t (:foreground ,zenburn-fg
                                           :background ,zenburn-bg+3
                                           :box (:line-width -1 :style released-button)))))
+   `(window-tool-bar-button-checked ((t (:foreground ,zenburn-fg :background ,zenburn-bg+1
+                                         :box (:line-width -1 :style pressed-button)))))
+   `(window-tool-bar-button-checked-hover ((t (:foreground ,zenburn-fg :background ,zenburn-bg+2
+                                               :box (:line-width -1 :style pressed-button)))))
 ;;;;; wgrep
    `(wgrep-face ((t (:foreground ,zenburn-green :background ,zenburn-green-5))))
    `(wgrep-delete-face ((t (:foreground ,zenburn-red :background ,zenburn-red-6))))
@@ -2205,12 +2583,11 @@ the just-introduced bindings."
 ;;;;; yascroll
    `(yascroll:thumb-text-area ((t (:background ,zenburn-bg-1))))
    `(yascroll:thumb-fringe ((t (:background ,zenburn-bg-1 :foreground ,zenburn-bg-1))))
-   ))
+   )
 
 ;;; Theme Variables
-(zenburn-with-color-variables
   (custom-theme-set-variables
-   'zenburn
+   theme
 ;;;;; ansi-color
    `(ansi-color-names-vector [,zenburn-bg ,zenburn-red ,zenburn-green ,zenburn-yellow
                                           ,zenburn-blue ,zenburn-magenta ,zenburn-cyan ,zenburn-fg])
@@ -2242,7 +2619,13 @@ the just-introduced bindings."
        (360. . ,zenburn-magenta)))
    `(vc-annotate-very-old-color ,zenburn-magenta)
    `(vc-annotate-background ,zenburn-bg-1)
-   ))
+   )))
+
+(zenburn--apply-theme
+ 'zenburn
+ (append zenburn-override-colors-alist zenburn-default-colors-alist)
+ (append zenburn-override-semantic-colors-alist
+         zenburn-default-semantic-colors-alist))
 
 ;;; Rainbow Support
 

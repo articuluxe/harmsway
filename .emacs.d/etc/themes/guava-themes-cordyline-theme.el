@@ -31,95 +31,103 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-cordyline "A theme inspired by the ti plant colors.")
+(deftheme guava-themes-cordyline
+  "A theme inspired by the ti plant colors."
+  :background-mode 'dark
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (cordyline-class '((class color) (min-colors 257)))
-      (cordyline-black                     "#000000")
-      (cordyline-white                     "#FFFFFF")
+       (cordyline-class '((class color) (min-colors 257)))
 
-      (cordyline-orange-red                "#ce462c")
-      (cordyline-pink-red                  "#df7882")
-      (cordyline-pink-purple               "#da70d6")
+       ;; Effective colors
+       (cordyline-black                     "#000000")
+       (cordyline-white                     "#FFFFFF")
 
-      (cordyline-light-blue                "#7387e1")
-      (cordyline-blue                      "#5064b9")
-      (cordyline-alt-blue                  "#2173d5")
-      (cordyline-steel-blue                "#4f94cd")
-      (cordyline-cyan                      "#00d7d7")
-      (cordyline-dark-cyan                 "#008787")
+       (cordyline-orange-red                "#ce462c")
+       (cordyline-pink-red                  "#df7882")
+       (cordyline-pink-purple               "#da70d6")
 
-      (cordyline-light-green               "#afd2b9")
-      (cordyline-green                     "#007d5f")
+       (cordyline-light-blue                "#7387e1")
+       (cordyline-blue                      "#5064b9")
+       (cordyline-alt-blue                  "#2173d5")
+       (cordyline-steel-blue                "#4f94cd")
+       (cordyline-cyan                      "#00d7d7")
+       (cordyline-dark-cyan                 "#008787")
 
-      (cordyline-light-purple              "#b46ee6")
-      (cordyline-alt-light-purple          "#a29cf1")
-      (cordyline-purple                    "#7d5ab9")
-      (cordyline-alt-purple                "#785a6e")
-      (cordyline-purple-red                "#a03c5a")
+       (cordyline-light-green               "#afd2b9")
+       (cordyline-green                     "#007d5f")
 
-      (cordyline-fg-1                      "#FFFFFF")
-      (cordyline-fg-2                      "#c3c3c3")
-      (cordyline-bg-1                      "#2f212e")
-      (cordyline-highlight                 "#3e303d")
-      (cordyline-shadow                    "#b3b3b3")
-      (cordyline-tooltip                   "#ffffe0")
-      (cordyline-region-1                  "#6e1551")
-      (cordyline-region-2                  "#00695f")
+       (cordyline-light-purple              "#b46ee6")
+       (cordyline-alt-light-purple          "#aa82c8")
+       (cordyline-purple                    "#7d5ab9")
+       (cordyline-alt-purple                "#5a375a")
+       (cordyline-purple-red                "#aa4664")
 
-      (cordyline-error                     "#FF0000")
-      (cordyline-warning                   "#f6d909")
-      (cordyline-success                   "#23a334")
-      (cordyline-change                    "#214bd5")
+       ;; Harmonic colors
+       (cordyline-complementary-a-0         "#46C8A5")
+       (cordyline-complementary-a-1         "#C84669")
 
-      (cordyline-mode-line                 "#a03c5a")
-      (cordyline-mode-line-inactive        "#5a375a")
-      (cordyline-mode-line-modified        "#78A8CD")
-      (cordyline-bell                      "#3C8CA0")
+       (cordyline-tetradic-a-0              "#8CB8D7")
+       (cordyline-tetradic-a-1              "#D18CD7")
+       (cordyline-tetradic-a-2              "#92D78C")
+       (cordyline-tetradic-a-3              "#D7AB8C")
 
-      (cordyline-tab-1                     cordyline-mode-line)
-      (cordyline-tab-2                     cordyline-mode-line-inactive)
-      (cordyline-tab-3                     cordyline-alt-purple)
+       (cordyline-tetradic-b-0              "#A646B9")
+       (cordyline-tetradic-b-1              "#59B946")
+       (cordyline-tetradic-b-2              "#B96C46")
+       (cordyline-tetradic-b-3              "#4693B9")
 
-      (cordyline-fl-comment                cordyline-light-blue)
-      (cordyline-fl-string                 cordyline-pink-red)
-      (cordyline-fl-keyword                cordyline-purple)
-      (cordyline-fl-builtin                cordyline-purple-red)
-      (cordyline-fl-type                   cordyline-light-purple)
-      (cordyline-fl-function-name          cordyline-pink-purple)
-      (cordyline-fl-variable-name          cordyline-blue)
-      (cordyline-fl-constant               cordyline-alt-blue)
-      (cordyline-fl-warning                cordyline-warning)
-      (cordyline-fl-punctuation            cordyline-fg-2)
-      (cordyline-fl-negation-char          cordyline-orange-red)
+       ;; Symbolic colors
+       (cordyline-fg-1                      "#FFFFFF")
+       (cordyline-fg-2                      "#c3c3c3")
+       (cordyline-bg-1                      "#2f212e")
+       (cordyline-highlight                 "#3e303d")
+       (cordyline-shadow                    "#b3b3b3")
+       (cordyline-tooltip                   "#ffffe0")
+       (cordyline-region-1                  "#6e1551")
+       (cordyline-region-2                  "#00695f")
 
-      (cordyline-diff-added                "#5aa05a")
-      (cordyline-diff-removed              "#a05a5a")
-      (cordyline-diff-refine-added         "#007800")
-      (cordyline-diff-refine-removed       "#780000")
-      (cordyline-diff-header               "#5a5a5a")
-      (cordyline-diff-file-header          "#3c3c3c")
-      (cordyline-diff-context              "#828282")
-      (cordyline-smerge-base               "#5A5AA0")
+       (cordyline-mode-line                 cordyline-purple-red)
+       (cordyline-mode-line-inactive        cordyline-alt-purple)
+       (cordyline-mode-line-modified        cordyline-tetradic-a-0)
+       (cordyline-paren                     cordyline-mode-line)
+       (cordyline-bell                      "#3C8CA0")
 
-      (cordyline-complementary-a-0         "#46C8A5")
-      (cordyline-complementary-a-1         "#C84669")
+       (cordyline-tab-1                     cordyline-mode-line)
+       (cordyline-tab-2                     cordyline-mode-line-inactive)
+       (cordyline-tab-3                     "#6e4b6e")
 
-      (cordyline-tetradic-a-0              cordyline-mode-line-modified)
-      (cordyline-tetradic-a-1              "#C778CD")
-      (cordyline-tetradic-a-2              "#7ECD78")
-      (cordyline-tetradic-a-3              "#CD9D78")
+       (cordyline-error                     "#FF0000")
+       (cordyline-warning                   "#f6d909")
+       (cordyline-success                   "#23a334")
+       (cordyline-change                    "#214bd5")
 
-      (cordyline-tetradic-b-0              "#A646B9")
-      (cordyline-tetradic-b-1              "#59B946")
-      (cordyline-tetradic-b-2              "#B96C46")
-      (cordyline-tetradic-b-3              "#4693B9"))
+       (cordyline-diff-added                "#5aa05a")
+       (cordyline-diff-removed              "#a05a5a")
+       (cordyline-diff-refine-added         "#007800")
+       (cordyline-diff-refine-removed       "#780000")
+       (cordyline-diff-header               "#5a5a5a")
+       (cordyline-diff-file-header          "#3c3c3c")
+       (cordyline-diff-context              "#828282")
+       (cordyline-smerge-base               "#5A5AA0")
+
+       (cordyline-fl-comment                cordyline-light-blue)
+       (cordyline-fl-string                 cordyline-pink-red)
+       (cordyline-fl-keyword                cordyline-purple)
+       (cordyline-fl-builtin                cordyline-purple-red)
+       (cordyline-fl-type                   cordyline-light-purple)
+       (cordyline-fl-function-name          cordyline-pink-purple)
+       (cordyline-fl-variable-name          cordyline-blue)
+       (cordyline-fl-constant               cordyline-alt-blue)
+       (cordyline-fl-warning                cordyline-warning)
+       (cordyline-fl-punctuation            cordyline-fg-2)
+       (cordyline-fl-negation-char          cordyline-orange-red))
 
   (custom-theme-set-faces
    'guava-themes-cordyline
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,cordyline-class (:foreground ,cordyline-fg-1 :background ,cordyline-bg-1))))
@@ -151,12 +159,9 @@
    `(font-lock-function-name-face ((,cordyline-class (:foreground ,cordyline-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,cordyline-class (:foreground ,cordyline-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,cordyline-class (:foreground ,cordyline-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,cordyline-class (:foreground ,cordyline-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,cordyline-class (:inherit warning))))
    `(font-lock-punctuation-face ((,cordyline-class (:foreground ,cordyline-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,cordyline-class (:foreground ,cordyline-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,cordyline-class (:foreground ,cordyline-white :background ,cordyline-mode-line))))
@@ -209,8 +214,8 @@
    `(tab-line-highlight ((,cordyline-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,cordyline-class (:foreground ,cordyline-white :background ,cordyline-bell))))
-   `(show-paren-mismatch ((,cordyline-class (:foreground ,cordyline-white :background ,cordyline-error :inherit show-paren-match))))
+   `(show-paren-match ((,cordyline-class (:foreground ,cordyline-bg-1 :background ,cordyline-paren))))
+   `(show-paren-mismatch ((,cordyline-class (:background ,cordyline-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,cordyline-class (:background ,cordyline-error))))
@@ -237,10 +242,10 @@
 
    ;; pulse-highlight-start-face
    ;; M-: (pulse-momentary-highlight-region (point-min) (point-max))
-   `(pulse-highlight-start-face ((,cordyline-class (:background ,cordyline-steel-blue))))
+   `(pulse-highlight-start-face ((,cordyline-class (:background ,cordyline-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,cordyline-class (:foreground ,cordyline-alt-light-purple :background "grey19" :box (:line-width (-1 . -1) :color "grey35") :inherit fixed-pitch))))
+   `(help-key-binding ((,cordyline-class (:foreground ,cordyline-cyan :background "grey19" :box (:line-width (-1 . -1) :color "grey35") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,cordyline-class (:foreground ,cordyline-white :background ,cordyline-diff-added :extend t :inherit diff-changed))))
@@ -260,6 +265,7 @@
    `(smerge-base ((,cordyline-class (:foreground ,cordyline-white :background ,cordyline-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,cordyline-class (:weight bold :foreground ,cordyline-mode-line :inherit highlight))))
    `(completions-common-part ((,cordyline-class (:foreground ,cordyline-warning :weight bold))))
    `(completions-first-difference ((,cordyline-class (:foreground ,cordyline-error :weight bold))))
 
@@ -276,6 +282,7 @@
    `(org-document-title ((,cordyline-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,cordyline-class (:inherit shadow))))
    `(org-meta-line ((,cordyline-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,cordyline-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,cordyline-class (:foreground ,cordyline-tab-3))))
@@ -319,8 +326,8 @@
    `(package-status-dependency ((,cordyline-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,cordyline-class (:weight bold :foreground ,cordyline-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,cordyline-class (:weight bold :foreground ,cordyline-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,cordyline-class (:weight bold :foreground ,cordyline-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,cordyline-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,cordyline-class (:foreground ,cordyline-mode-line :distant-foreground unspecified))))
@@ -349,13 +356,13 @@
    `(eww-form-textarea ((,cordyline-class (:foreground ,cordyline-fg-1 :background ,cordyline-tab-3 :box (:line-width 1 :color ,cordyline-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,cordyline-class (:foreground ,cordyline-green))))
    `(elfeed-search-date-face ((,cordyline-class (:foreground ,cordyline-light-blue))))
    `(elfeed-search-feed-face ((,cordyline-class (:foreground ,cordyline-alt-blue))))
-   `(elfeed-search-title-face ((,cordyline-class (:foreground ,cordyline-alt-purple))))
+   `(elfeed-search-title-face ((,cordyline-class (:foreground ,cordyline-alt-light-purple))))
    `(elfeed-search-unread-title-face ((,cordyline-class (:weight bold :foreground ,cordyline-purple-red))))
    `(elfeed-search-filter-face ((,cordyline-class (:weight bold :foreground ,cordyline-tetradic-a-1))))
    `(elfeed-search-last-update-face ((,cordyline-class (:weight bold :foreground ,cordyline-tetradic-a-1))))
@@ -381,10 +388,14 @@
    `(doom-modeline-project-parent-dir ((,cordyline-class (:foreground ,cordyline-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,cordyline-class (:foreground ,cordyline-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,cordyline-class (:foreground ,cordyline-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,cordyline-class (:foreground ,cordyline-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,cordyline-class (:weight bold :foreground ,cordyline-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,cordyline-class (:foreground ,cordyline-fg-1 :background ,cordyline-bg-1))))
-   `(corfu-current ((,cordyline-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,cordyline-class (:weight bold :foreground ,cordyline-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,cordyline-class (:background ,cordyline-shadow))))
    `(corfu-border ((,cordyline-class (:background ,cordyline-shadow))))
 
@@ -426,8 +437,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-cordyline-theme.el ends here

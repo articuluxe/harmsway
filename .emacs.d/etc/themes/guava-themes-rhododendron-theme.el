@@ -31,100 +31,104 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-rhododendron "A theme inspired by the azalea tree colors.")
+(deftheme guava-themes-rhododendron
+  "A theme inspired by the azalea tree colors."
+  :background-mode 'light
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (rhododendron-class '((class color) (min-colors 257)))
-      (rhododendron-black                     "#000000")
-      (rhododendron-white                     "#FFFFFF")
+       (rhododendron-class '((class color) (min-colors 257)))
 
-      (rhododendron-forest-green              "#228b22")
-      (rhododendron-deep-green                "#3e7411")
+       ;; Effective colors
+       (rhododendron-black                     "#000000")
+       (rhododendron-white                     "#FFFFFF")
 
-      (rhododendron-red                       "#c00353")
-      (rhododendron-red-orange                "#cd605f")
-      (rhododendron-light-orange              "#ff967c")
-      (rhododendron-bright-orange             "#ff5b4c")
-      (rhododendron-cream                     "#fcbdb2")
+       (rhododendron-light-green               "#418769")
+       (rhododendron-green                     "#0f5f0f")
 
-      (rhododendron-blue                      "#3c3cee")
-      (rhododendron-deep-blue                 "#3e3d8b")
-      (rhododendron-cyan                      "#009bcd")
-      (rhododendron-dark-cyan                 "#00699b")
+       (rhododendron-red                       "#c00353")
+       (rhododendron-red-orange                "#cd605f")
+       (rhododendron-orange                    "#cd645f")
+       (rhododendron-cream                     "#fcbdb2")
 
-      (rhododendron-bright-pink               "#fd3aae")
-      (rhododendron-alt-bright-pink           "#e78deb")
-      (rhododendron-deep-pink                 "#c00e88")
+       (rhododendron-deep-blue                 "#55558b")
+       (rhododendron-cyan                      "#009bcd")
+       (rhododendron-dark-cyan                 "#00699b")
 
-      (rhododendron-light-purple              "#e0bde7")
-      (rhododendron-purple                    "#826ec0")
-      ;; (rhododendron-purple-pink               "#ad20f0")
-      (rhododendron-purple-blue               "#5346cc")
-      (rhododendron-purple-red                "#a8206f")
-      (rhododendron-dark-purple-red           "#7d2061")
+       (rhododendron-bright-pink               "#e9589a")
+       (rhododendron-deep-pink                 "#ca1892")
 
-      (rhododendron-fg-1                      "#000000")
-      (rhododendron-fg-2                      "#3c3c3c")
-      (rhododendron-bg-1                      "#e8c7e3")
-      (rhododendron-highlight                 "#d4b3cf")
-      (rhododendron-shadow                    "#898989")
-      (rhododendron-tooltip                   "#ffffe0")
-      (rhododendron-region-1                  "#e78deb")
-      (rhododendron-region-2                  "#64d264")
+       (rhododendron-light-purple              "#e0bde7")
+       (rhododendron-purple                    "#826ec0")
+       (rhododendron-purple-blue               "#5346cc")
+       (rhododendron-purple-red                "#940c5b")
+       (rhododendron-dark-purple-red           "#7d2061")
 
-      (rhododendron-error                     "#FF0000")
-      (rhododendron-warning                   "#F68511")
-      (rhododendron-success                   "#29b425")
-      (rhododendron-change                    "#3c3cee")
+       ;; Harmonic colors
+       (rhododendron-complementary-a-0         "#4680DE")
+       (rhododendron-complementary-a-1         "#DE4680")
 
-      (rhododendron-mode-line                 "#c00353")
-      (rhododendron-mode-line-inactive        "#fd3aae")
-      (rhododendron-mode-line-modified        "#94DCFD")
-      (rhododendron-bell                      "#03C013")
+       (rhododendron-tetradic-a-0              "#94DCFD")
+       (rhododendron-tetradic-a-1              "#EA94FD")
+       (rhododendron-tetradic-a-2              "#A7FD94")
+       (rhododendron-tetradic-a-3              "#FDB594")
 
-      (rhododendron-tab-1                     rhododendron-mode-line)
-      (rhododendron-tab-2                     rhododendron-mode-line-inactive)
-      (rhododendron-tab-3                     rhododendron-alt-bright-pink)
+       (rhododendron-tetradic-b-0              "#8946AA")
+       (rhododendron-tetradic-b-1              "#67AA46")
+       (rhododendron-tetradic-b-2              "#AA5746")
+       (rhododendron-tetradic-b-3              "#4699AA")
 
-      (rhododendron-fl-comment                rhododendron-deep-green)
-      (rhododendron-fl-string                 rhododendron-purple-red)
-      (rhododendron-fl-keyword                rhododendron-deep-blue)
-      (rhododendron-fl-builtin                rhododendron-red)
-      (rhododendron-fl-type                   rhododendron-forest-green)
-      (rhododendron-fl-function-name          rhododendron-deep-pink)
-      (rhododendron-fl-variable-name          rhododendron-bright-orange)
-      (rhododendron-fl-constant               rhododendron-bright-pink)
-      (rhododendron-fl-warning                rhododendron-warning)
-      (rhododendron-fl-punctuation            rhododendron-fg-2)
-      (rhododendron-fl-negation-char          rhododendron-red-orange)
+       ;; Symbolic colors
+       (rhododendron-fg-1                      "#000000")
+       (rhododendron-fg-2                      "#3c3c3c")
+       (rhododendron-bg-1                      "#e8c7e3")
+       (rhododendron-highlight                 "#d4b3cf")
+       (rhododendron-shadow                    "#898989")
+       (rhododendron-tooltip                   "#ffffe0")
+       (rhododendron-region-1                  "#e78deb")
+       (rhododendron-region-2                  "#64d264")
 
-      (rhododendron-diff-added                "#c8f0c8")
-      (rhododendron-diff-removed              "#f0c8c8")
-      (rhododendron-diff-refine-added         "#78f078")
-      (rhododendron-diff-refine-removed       "#f07878")
-      (rhododendron-diff-header               "#b4b4b4")
-      (rhododendron-diff-file-header          "#8c8c8c")
-      (rhododendron-diff-context              "#dcdcdc")
-      (rhododendron-smerge-base               "#C8C8F0")
+       (rhododendron-mode-line                 rhododendron-red)
+       (rhododendron-mode-line-inactive        rhododendron-bright-pink)
+       (rhododendron-mode-line-modified        rhododendron-tetradic-a-0)
+       (rhododendron-paren                     rhododendron-mode-line)
+       (rhododendron-bell                      "#03C013")
 
-      (rhododendron-complementary-a-0         "#4680DE")
-      (rhododendron-complementary-a-1         "#DE4680")
+       (rhododendron-tab-1                     rhododendron-mode-line)
+       (rhododendron-tab-2                     rhododendron-mode-line-inactive)
+       (rhododendron-tab-3                     "#fd6cae")
 
-      (rhododendron-tetradic-a-0              rhododendron-mode-line-modified)
-      (rhododendron-tetradic-a-1              "#EA94FD")
-      (rhododendron-tetradic-a-2              "#A7FD94")
-      (rhododendron-tetradic-a-3              "#FDB594")
+       (rhododendron-error                     "#FF0000")
+       (rhododendron-warning                   "#F68511")
+       (rhododendron-success                   "#29b425")
+       (rhododendron-change                    "#3c3cee")
 
-      (rhododendron-tetradic-b-0              "#9D50B4")
-      (rhododendron-tetradic-b-1              "#67B450")
-      (rhododendron-tetradic-b-2              "#B46B50")
-      (rhododendron-tetradic-b-3              "#5099B4"))
+       (rhododendron-diff-added                "#c8f0c8")
+       (rhododendron-diff-removed              "#f0c8c8")
+       (rhododendron-diff-refine-added         "#78f078")
+       (rhododendron-diff-refine-removed       "#f07878")
+       (rhododendron-diff-header               "#b4b4b4")
+       (rhododendron-diff-file-header          "#8c8c8c")
+       (rhododendron-diff-context              "#dcdcdc")
+       (rhododendron-smerge-base               "#C8C8F0")
+
+       (rhododendron-fl-comment                rhododendron-green)
+       (rhododendron-fl-string                 rhododendron-purple-red)
+       (rhododendron-fl-keyword                rhododendron-deep-blue)
+       (rhododendron-fl-builtin                rhododendron-red)
+       (rhododendron-fl-type                   rhododendron-light-green)
+       (rhododendron-fl-function-name          rhododendron-deep-pink)
+       (rhododendron-fl-variable-name          rhododendron-bright-pink)
+       (rhododendron-fl-constant               rhododendron-orange)
+       (rhododendron-fl-warning                rhododendron-warning)
+       (rhododendron-fl-punctuation            rhododendron-fg-2)
+       (rhododendron-fl-negation-char          rhododendron-red-orange))
 
   (custom-theme-set-faces
    'guava-themes-rhododendron
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,rhododendron-class (:foreground ,rhododendron-fg-1 :background ,rhododendron-bg-1))))
@@ -156,12 +160,9 @@
    `(font-lock-function-name-face ((,rhododendron-class (:foreground ,rhododendron-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,rhododendron-class (:foreground ,rhododendron-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,rhododendron-class (:foreground ,rhododendron-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,rhododendron-class (:foreground ,rhododendron-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,rhododendron-class (:inherit warning))))
    `(font-lock-punctuation-face ((,rhododendron-class (:foreground ,rhododendron-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,rhododendron-class (:foreground ,rhododendron-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,rhododendron-class (:foreground ,rhododendron-black :background ,rhododendron-mode-line))))
@@ -214,8 +215,8 @@
    `(tab-line-highlight ((,rhododendron-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,rhododendron-class (:foreground ,rhododendron-black :background ,rhododendron-bell))))
-   `(show-paren-mismatch ((,rhododendron-class (:foreground ,rhododendron-black :background ,rhododendron-error :inherit show-paren-match))))
+   `(show-paren-match ((,rhododendron-class (:foreground ,rhododendron-bg-1 :background ,rhododendron-paren))))
+   `(show-paren-mismatch ((,rhododendron-class (:background ,rhododendron-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,rhododendron-class (:background ,rhododendron-error))))
@@ -226,8 +227,8 @@
 
    ;; outline
    `(outline-1 ((,rhododendron-class (:foreground ,rhododendron-purple-red :weight medium))))
-   `(outline-2 ((,rhododendron-class (:foreground ,rhododendron-deep-green :weight medium))))
-   `(outline-3 ((,rhododendron-class (:foreground ,rhododendron-bright-orange :weight medium))))
+   `(outline-2 ((,rhododendron-class (:foreground ,rhododendron-green :weight medium))))
+   `(outline-3 ((,rhododendron-class (:foreground ,rhododendron-orange :weight medium))))
    `(outline-4 ((,rhododendron-class (:foreground ,rhododendron-purple-blue :weight medium))))
    `(outline-5 ((,rhododendron-class (:inherit outline-1))))
    `(outline-6 ((,rhododendron-class (:inherit outline-2))))
@@ -242,10 +243,10 @@
 
    ;; pulse-highlight-start-face
    ;; M-: (pulse-momentary-highlight-region (point-min) (point-max))
-   `(pulse-highlight-start-face ((,rhododendron-class (:background ,rhododendron-blue))))
+   `(pulse-highlight-start-face ((,rhododendron-class (:background ,rhododendron-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,rhododendron-class (:foreground ,rhododendron-blue :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
+   `(help-key-binding ((,rhododendron-class (:foreground ,rhododendron-dark-cyan :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,rhododendron-class (:foreground ,rhododendron-black :background ,rhododendron-diff-added :extend t :inherit diff-changed))))
@@ -265,6 +266,7 @@
    `(smerge-base ((,rhododendron-class (:foreground ,rhododendron-black :background ,rhododendron-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,rhododendron-class (:weight bold :foreground ,rhododendron-mode-line :inherit highlight))))
    `(completions-common-part ((,rhododendron-class (:foreground ,rhododendron-change :weight bold))))
    `(completions-first-difference ((,rhododendron-class (:foreground ,rhododendron-error :weight bold))))
 
@@ -281,6 +283,7 @@
    `(org-document-title ((,rhododendron-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,rhododendron-class (:inherit shadow))))
    `(org-meta-line ((,rhododendron-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,rhododendron-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,rhododendron-class (:foreground ,rhododendron-tab-3))))
@@ -324,8 +327,8 @@
    `(package-status-dependency ((,rhododendron-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,rhododendron-class (:weight bold :foreground ,rhododendron-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,rhododendron-class (:weight bold :foreground ,rhododendron-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,rhododendron-class (:weight bold :foreground ,rhododendron-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,rhododendron-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,rhododendron-class (:foreground ,rhododendron-mode-line :distant-foreground unspecified))))
@@ -354,7 +357,7 @@
    `(eww-form-textarea ((,rhododendron-class (:foreground ,rhododendron-fg-1 :background ,rhododendron-tab-3 :box (:line-width 1 :color ,rhododendron-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,rhododendron-class (:foreground ,rhododendron-dark-purple-red))))
@@ -386,10 +389,14 @@
    `(doom-modeline-project-parent-dir ((,rhododendron-class (:foreground ,rhododendron-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,rhododendron-class (:foreground ,rhododendron-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,rhododendron-class (:foreground ,rhododendron-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,rhododendron-class (:foreground ,rhododendron-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,rhododendron-class (:weight bold :foreground ,rhododendron-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,rhododendron-class (:foreground ,rhododendron-fg-1 :background ,rhododendron-bg-1))))
-   `(corfu-current ((,rhododendron-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,rhododendron-class (:weight bold :foreground ,rhododendron-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,rhododendron-class (:background ,rhododendron-shadow))))
    `(corfu-border ((,rhododendron-class (:background ,rhododendron-shadow))))
 
@@ -431,8 +438,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-rhododendron-theme.el ends here

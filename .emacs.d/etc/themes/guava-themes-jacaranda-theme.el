@@ -31,97 +31,103 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-jacaranda "A theme inspired by jacaranda colors.")
+(deftheme guava-themes-jacaranda
+  "A theme inspired by jacaranda colors."
+  :background-mode 'light
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (jacaranda-class '((class color) (min-colors 257)))
-      (jacaranda-black                     "#000000")
-      (jacaranda-white                     "#FFFFFF")
+       (jacaranda-class '((class color) (min-colors 257)))
 
-      (jacaranda-light-green               "#52aa63")
-      (jacaranda-green                     "#8ec654")
-      (jacaranda-deep-green                "#267a63")
-      (jacaranda-oceanic-green             "#10a575")
-      (jacaranda-gray-green                "#646e64")
+       ;; Effective colors
+       (jacaranda-black                     "#000000")
+       (jacaranda-white                     "#FFFFFF")
 
-      (jacaranda-orange                    "#ff9f79")
-      (jacaranda-red                       "#af2a36")
+       (jacaranda-light-green               "#52aa63")
+       (jacaranda-green                     "#8ec654")
+       (jacaranda-deep-green                "#267a63")
+       (jacaranda-oceanic-green             "#10a575")
+       (jacaranda-gray-green                "#646e64")
 
-      (jacaranda-light-blue                "#73a5eb")
-      (jacaranda-blue                      "#4b7dc3")
-      (jacaranda-deep-blue                 "#3246e3")
-      ;; (jacaranda-antarctic-blue            "#8cb2e6")
-      (jacaranda-cyan                      "#00afaf")
-      (jacaranda-dark-cyan                 "#005f5f")
+       (jacaranda-orange                    "#ff9f79")
+       (jacaranda-red                       "#af2a36")
 
-      (jacaranda-light-purple              "#be87e6")
-      (jacaranda-purple                    "#aa69e6")
-      (jacaranda-deep-purple               "#640cbe")
-      (jacaranda-purple-red                "#8b2252")
-      (jacaranda-purple-blue               "#655db0")
+       (jacaranda-light-blue                "#73a5eb")
+       (jacaranda-blue                      "#4b7dc3")
+       (jacaranda-deep-blue                 "#3246e3")
+       (jacaranda-cyan                      "#00afaf")
+       (jacaranda-dark-cyan                 "#005f5f")
 
-      (jacaranda-fg-1                      "#000000")
-      (jacaranda-fg-2                      "#3c3c3c")
-      (jacaranda-bg-1                      "#e9d9f9")
-      (jacaranda-highlight                 "#d5c5e5")
-      (jacaranda-shadow                    "#898989")
-      (jacaranda-tooltip                   "#ffffe0")
-      (jacaranda-region-1                  "#be87e6")
-      (jacaranda-region-2                  "#ff9f79")
+       (jacaranda-purple                    "#aa69e6")
+       (jacaranda-deep-purple               "#640cbe")
+       (jacaranda-purple-red                "#8b2252")
+       (jacaranda-purple-blue               "#655db0")
 
-      (jacaranda-error                     "#FF0000")
-      (jacaranda-warning                   "#ebb515")
-      (jacaranda-success                   "#00c200")
-      (jacaranda-change                    "#4534e3")
+       ;; Harmonic colors
+       (jacaranda-complementary-a-0         "#4680DE")
+       (jacaranda-complementary-a-1         "#DE4680")
 
-      (jacaranda-mode-line                 "#655db0")
-      (jacaranda-mode-line-inactive        "#aa69e6")
-      (jacaranda-mode-line-modified        "#FFAA8D")
-      (jacaranda-bell                      "#7EB05D")
+       (jacaranda-tetradic-a-0              "#FFAA8D")
+       (jacaranda-tetradic-a-1              "#8DE3FF")
+       (jacaranda-tetradic-a-2              "#AAFF8D")
+       (jacaranda-tetradic-a-3              "#E38DFF")
 
-      (jacaranda-tab-1                     jacaranda-mode-line)
-      (jacaranda-tab-2                     jacaranda-mode-line-inactive)
-      (jacaranda-tab-3                     jacaranda-light-purple)
+       (jacaranda-tetradic-b-0              "#9D50B4")
+       (jacaranda-tetradic-b-1              "#67B450")
+       (jacaranda-tetradic-b-2              "#B46B50")
+       (jacaranda-tetradic-b-3              "#5099B4")
 
-      (jacaranda-fl-comment                jacaranda-deep-green)
-      (jacaranda-fl-string                 jacaranda-purple-red)
-      (jacaranda-fl-keyword                jacaranda-deep-purple)
-      (jacaranda-fl-builtin                jacaranda-purple-blue)
-      (jacaranda-fl-type                   jacaranda-blue)
-      (jacaranda-fl-function-name          jacaranda-deep-blue)
-      (jacaranda-fl-variable-name          jacaranda-light-blue)
-      (jacaranda-fl-constant               jacaranda-oceanic-green)
-      (jacaranda-fl-warning                jacaranda-warning)
-      (jacaranda-fl-punctuation            jacaranda-fg-2)
-      (jacaranda-fl-negation-char          jacaranda-red)
+       ;; Symbolic colors
+       (jacaranda-fg-1                      "#000000")
+       (jacaranda-fg-2                      "#3c3c3c")
+       (jacaranda-bg-1                      "#e9d9f9")
+       (jacaranda-highlight                 "#d5c5e5")
+       (jacaranda-shadow                    "#898989")
+       (jacaranda-tooltip                   "#ffffe0")
+       (jacaranda-region-1                  "#be87e6")
+       (jacaranda-region-2                  "#ff9f79")
 
-      (jacaranda-diff-added                "#c8f0c8")
-      (jacaranda-diff-removed              "#f0c8c8")
-      (jacaranda-diff-refine-added         "#78f078")
-      (jacaranda-diff-refine-removed       "#f07878")
-      (jacaranda-diff-header               "#b4b4b4")
-      (jacaranda-diff-file-header          "#8c8c8c")
-      (jacaranda-diff-context              "#dcdcdc")
-      (jacaranda-smerge-base               "#C8C8F0")
+       (jacaranda-mode-line                 jacaranda-purple-blue)
+       (jacaranda-mode-line-inactive        jacaranda-purple)
+       (jacaranda-mode-line-modified        jacaranda-tetradic-a-0)
+       (jacaranda-paren                     jacaranda-mode-line)
+       (jacaranda-bell                      "#7EB05D")
 
-      (jacaranda-complementary-a-0         "#4680DE")
-      (jacaranda-complementary-a-1         "#DE4680")
+       (jacaranda-tab-1                     jacaranda-mode-line)
+       (jacaranda-tab-2                     jacaranda-mode-line-inactive)
+       (jacaranda-tab-3                     "#be87e6")
 
-      (jacaranda-tetradic-a-0              jacaranda-mode-line-modified)
-      (jacaranda-tetradic-a-1              "#8DE3FF")
-      (jacaranda-tetradic-a-2              "#AAFF8D")
-      (jacaranda-tetradic-a-3              "#E38DFF")
+       (jacaranda-error                     "#FF0000")
+       (jacaranda-warning                   "#ebb515")
+       (jacaranda-success                   "#00c200")
+       (jacaranda-change                    "#4534e3")
 
-      (jacaranda-tetradic-b-0              "#9D50B4")
-      (jacaranda-tetradic-b-1              "#67B450")
-      (jacaranda-tetradic-b-2              "#B46B50")
-      (jacaranda-tetradic-b-3              "#5099B4"))
+       (jacaranda-diff-added                "#c8f0c8")
+       (jacaranda-diff-removed              "#f0c8c8")
+       (jacaranda-diff-refine-added         "#78f078")
+       (jacaranda-diff-refine-removed       "#f07878")
+       (jacaranda-diff-header               "#b4b4b4")
+       (jacaranda-diff-file-header          "#8c8c8c")
+       (jacaranda-diff-context              "#dcdcdc")
+       (jacaranda-smerge-base               "#C8C8F0")
+
+       (jacaranda-fl-comment                jacaranda-deep-green)
+       (jacaranda-fl-string                 jacaranda-purple-red)
+       (jacaranda-fl-keyword                jacaranda-deep-purple)
+       (jacaranda-fl-builtin                jacaranda-purple-blue)
+       (jacaranda-fl-type                   jacaranda-blue)
+       (jacaranda-fl-function-name          jacaranda-deep-blue)
+       (jacaranda-fl-variable-name          jacaranda-light-blue)
+       (jacaranda-fl-constant               jacaranda-oceanic-green)
+       (jacaranda-fl-warning                jacaranda-warning)
+       (jacaranda-fl-punctuation            jacaranda-fg-2)
+       (jacaranda-fl-negation-char          jacaranda-red))
 
   (custom-theme-set-faces
    'guava-themes-jacaranda
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,jacaranda-class (:foreground ,jacaranda-fg-1 :background ,jacaranda-bg-1))))
@@ -153,12 +159,9 @@
    `(font-lock-function-name-face ((,jacaranda-class (:foreground ,jacaranda-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,jacaranda-class (:foreground ,jacaranda-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,jacaranda-class (:foreground ,jacaranda-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,jacaranda-class (:foreground ,jacaranda-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,jacaranda-class (:inherit warning))))
    `(font-lock-punctuation-face ((,jacaranda-class (:foreground ,jacaranda-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,jacaranda-class (:foreground ,jacaranda-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,jacaranda-class (:foreground ,jacaranda-white :background ,jacaranda-mode-line))))
@@ -211,8 +214,8 @@
    `(tab-line-highlight ((,jacaranda-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,jacaranda-class (:foreground ,jacaranda-black :background ,jacaranda-bell))))
-   `(show-paren-mismatch ((,jacaranda-class (:foreground ,jacaranda-white :background ,jacaranda-error :inherit show-paren-match))))
+   `(show-paren-match ((,jacaranda-class (:foreground ,jacaranda-bg-1 :background ,jacaranda-paren))))
+   `(show-paren-mismatch ((,jacaranda-class (:background ,jacaranda-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,jacaranda-class (:background ,jacaranda-error))))
@@ -239,10 +242,10 @@
 
    ;; pulse-highlight-start-face
    ;; M-: (pulse-momentary-highlight-region (point-min) (point-max))
-   `(pulse-highlight-start-face ((,jacaranda-class (:background ,jacaranda-light-blue))))
+   `(pulse-highlight-start-face ((,jacaranda-class (:background ,jacaranda-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,jacaranda-class (:foreground ,jacaranda-purple-blue :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
+   `(help-key-binding ((,jacaranda-class (:foreground ,jacaranda-dark-cyan :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,jacaranda-class (:foreground ,jacaranda-black :background ,jacaranda-diff-added :extend t :inherit diff-changed))))
@@ -262,6 +265,7 @@
    `(smerge-base ((,jacaranda-class (:foreground ,jacaranda-black :background ,jacaranda-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,jacaranda-class (:weight bold :foreground ,jacaranda-mode-line :inherit highlight))))
    `(completions-common-part ((,jacaranda-class (:foreground ,jacaranda-change :weight bold))))
    `(completions-first-difference ((,jacaranda-class (:foreground ,jacaranda-error :weight bold))))
 
@@ -278,6 +282,7 @@
    `(org-document-title ((,jacaranda-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,jacaranda-class (:inherit shadow))))
    `(org-meta-line ((,jacaranda-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,jacaranda-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,jacaranda-class (:foreground ,jacaranda-tab-3))))
@@ -321,8 +326,8 @@
    `(package-status-dependency ((,jacaranda-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,jacaranda-class (:weight bold :foreground ,jacaranda-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,jacaranda-class (:weight bold :foreground ,jacaranda-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,jacaranda-class (:weight bold :foreground ,jacaranda-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,jacaranda-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,jacaranda-class (:foreground ,jacaranda-mode-line :distant-foreground unspecified))))
@@ -351,7 +356,7 @@
    `(eww-form-textarea ((,jacaranda-class (:foreground ,jacaranda-fg-1 :background ,jacaranda-tab-3 :box (:line-width 1 :color ,jacaranda-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,jacaranda-class (:foreground ,jacaranda-purple-red))))
@@ -383,10 +388,14 @@
    `(doom-modeline-project-parent-dir ((,jacaranda-class (:foreground ,jacaranda-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,jacaranda-class (:foreground ,jacaranda-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,jacaranda-class (:foreground ,jacaranda-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,jacaranda-class (:foreground ,jacaranda-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,jacaranda-class (:weight bold :foreground ,jacaranda-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,jacaranda-class (:foreground ,jacaranda-fg-1 :background ,jacaranda-bg-1))))
-   `(corfu-current ((,jacaranda-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,jacaranda-class (:weight bold :foreground ,jacaranda-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,jacaranda-class (:background ,jacaranda-shadow))))
    `(corfu-border ((,jacaranda-class (:background ,jacaranda-shadow))))
 
@@ -428,8 +437,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-jacaranda-theme.el ends here

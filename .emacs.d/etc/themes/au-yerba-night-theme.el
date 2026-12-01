@@ -69,7 +69,7 @@
     (yellow "#477c3b")                    ; Keyword alias
     (yellow-warmer "#ba6e62")             ; Numeric literals
     (yellow-cooler "#96624e")             ; Preprocessor directives
-    (yellow-faint "#7c755a")              ; Informational tooltips, fringe markers
+    (yellow-faint "#938969")              ; Informational tooltips, fringe markers
 
     (blue "#8e5e74")                      ; Function definitions
     (blue-warmer "#776793")               ; Function calls
@@ -120,7 +120,7 @@
     (fg-mode-line-active "#a19f8a")       ; Active modeline primary text
     (bg-completion "#222317")             ; Minibuffer completion selected row
     (bg-popup "#161612")                  ; Autocomplete tooltip surface
-    (bg-hover "#2a2a19")                  ; Mouse hover overlay
+    (bg-hover "#2d2d1b")                  ; Mouse hover overlay
     (bg-hover-secondary "#2d2118")        ; Secondary hover overlay
     (bg-hl-line "#14140e")                ; Current line indicator
     (bg-paren-match "#38300f")            ; Matching delimiter highlight

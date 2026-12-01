@@ -59,20 +59,18 @@ Or a function that returns non-nil for such buffers."
   "A regular expression matching the characters `company-dabbrev' looks for."
   :type 'regexp)
 
-(defcustom company-dabbrev-ignore-case 'keep-prefix
-  "Non-nil to ignore case when collecting completion candidates.
-When it's `keep-prefix', the text before point will remain unchanged after
-candidate is inserted, even some of its characters have different case."
+(defcustom company-dabbrev-ignore-case t
+  "Non-nil to ignore case when collecting completion candidates."
   :type '(choice
           (const :tag "Don't ignore case" nil)
-          (const :tag "Ignore case" t)
-          (const :tag "Keep case before point" keep-prefix)))
+          (const :tag "Ignore case" t)))
 
 (defcustom company-dabbrev-downcase 'case-replace
-  "Whether to downcase the returned candidates.
+  "Whether to adjust the case of the returned candidates.
 
-The value of nil means keep them as-is.
-`case-replace' means use the value of `case-replace'.
+The value of nil means keep them as-is.  `case-replace' means use the value
+of `case-replace'.  And if `case-replace' is non-nil in such case, adjust
+the case of each candidates to fit the prefix's case if it is unambiguous.
 Any other value means downcase."
   :type '(choice
           (const :tag "Keep as-is" nil)
@@ -112,10 +110,7 @@ This variable affects both `company-dabbrev' and `company-dabbrev-code'."
   (concat
    (when (equal company-dabbrev-char-regexp "\\sw")
      "\\<")
-   (regexp-quote
-    (if (>= (length prefix) 2)
-        (substring prefix 0 2)
-      prefix))
+   (regexp-quote prefix)
    "\\(?:" company-dabbrev-char-regexp "\\)+"))
 
 (defun company-dabbrev--ppss (last-pos last-state)
@@ -131,30 +126,44 @@ scanning forward."
 
 (defun company-dabbrev--search-buffer ( regexp pos symbols start limit
                                         ignore-comments
-                                        &optional not-regexp-before)
+                                        &optional not-regexp-before
+                                        extend-beg-syntax)
   (save-excursion
     (let* (last-pos
            last-state
+           match
+           beg
            (maybe-collect-match
             (lambda (tmp-end)
+              (setq beg (match-beginning 0))
+              (when extend-beg-syntax
+                (save-excursion
+                  (goto-char beg)
+                  (skip-syntax-backward extend-beg-syntax)
+                  (setq beg (point))))
               (when (and (<= company-dabbrev-minimum-length
-                             (- (match-end 0)
-                                (match-beginning 0))
+                             (- (match-end 0) beg)
                              company-dabbrev-maximum-length)
                          (or (not not-regexp-before)
-                             (= (match-beginning 0) (point-min))
+                             (= beg (point-min))
                              (save-excursion
-                               (goto-char (1- (match-beginning 0)))
+                               (goto-char (1- beg))
                                (not (looking-at-p not-regexp-before))))
                          (not (and company-dabbrev-ignore-invisible
-                                   (invisible-p (match-beginning 0)))))
+                                   (invisible-p beg)))
+                         (setq match (buffer-substring-no-properties
+                                      beg (match-end 0)))
+                         ;; Check for duplicates first: a new parse state is
+                         ;; more expensive than allocating a new string.
+                         (not (and ignore-comments
+                                   (gethash match symbols))))
                 (if (and ignore-comments
                          (progn
                            (setq last-state (company-dabbrev--ppss last-pos last-state)
                                  last-pos (point))
                            (nth 8 last-state)))
                     (re-search-forward "\\s>\\|\\s!\\|\\s\"" tmp-end t)
-                  (puthash (match-string-no-properties 0) t symbols))))))
+                  (puthash match t symbols))))))
       (goto-char (if pos (1- pos) (point-min)))
       ;; Search before pos.
       (let ((tmp-end (point)))
@@ -187,13 +196,15 @@ scanning forward."
       symbols)))
 
 (defun company-dabbrev--search ( regexp &optional limit other-buffer-modes
-                                 ignore-comments not-regexp-before)
+                                 ignore-comments not-regexp-before
+                                 extend-beg-syntax)
   (let* ((start (current-time))
          (symbols (company-dabbrev--search-buffer regexp (point)
                                                   (make-hash-table :test 'equal)
                                                   start limit
                                                   ignore-comments
-                                                  not-regexp-before)))
+                                                  not-regexp-before
+                                                  extend-beg-syntax)))
     (when other-buffer-modes
       (cl-dolist (buffer (delq (current-buffer) (buffer-list)))
         (unless (if (stringp company-dabbrev-ignore-buffers)
@@ -206,7 +217,8 @@ scanning forward."
               (setq symbols
                     (company-dabbrev--search-buffer regexp nil symbols start
                                                     limit ignore-comments
-                                                    not-regexp-before)))))
+                                                    not-regexp-before
+                                                    extend-beg-syntax)))))
         (and limit
              (> (float-time (time-since start)) limit)
              (cl-return))))
@@ -224,19 +236,19 @@ scanning forward."
 (defun company-dabbrev--filter (prefix candidates)
   (let* ((completion-ignore-case company-dabbrev-ignore-case)
          (filtered (all-completions prefix candidates))
-         (lp (length prefix))
-         (downcase (if (eq company-dabbrev-downcase 'case-replace)
-                       case-replace
-                     company-dabbrev-downcase)))
-    (when downcase
+         (lp (length prefix)))
+    (cond
+     ((eq company-dabbrev-downcase 'case-replace)
+      (when (and case-replace
+                 (not (= lp 0)))
+        (company-substitute-prefix prefix filtered)))
+     (company-dabbrev-downcase
       (let ((ptr filtered))
         (while ptr
           (setcar ptr (downcase (car ptr)))
-          (setq ptr (cdr ptr)))))
-    (if (and (eq company-dabbrev-ignore-case 'keep-prefix)
-             (not (= lp 0)))
-        (company-substitute-prefix prefix filtered)
-      filtered)))
+          (setq ptr (cdr ptr))))
+      filtered)
+     (t filtered))))
 
 (defun company-dabbrev--fetch (regexp)
   (company-dabbrev--search regexp
@@ -253,8 +265,28 @@ scanning forward."
                            (when (not (equal "\\sw" company-dabbrev-char-regexp))
                              company-dabbrev-char-regexp)))
 
+(defun company-dabbrev--search-prefix (prefix key)
+  (let ((cached (company-cache-fetch
+                 key
+                 (lambda () prefix)
+                 :expire t)))
+    (if (or
+         (equal cached prefix)
+         (and
+          ;; If the cached result is for prefix shorter than minimum,
+          ;; recompute when prefix gets longer (a more thorough scan).
+          (>= (length cached) company-minimum-prefix-length)
+          (string-prefix-p cached prefix)))
+        cached
+      ;; Flush when the user backspaces over cached input.
+      (company-cache-delete key)
+      (company-dabbrev--search-prefix prefix key))))
+
 (defun company-dabbrev--candidates (prefix)
-  (let ((regexp (company-dabbrev--make-regexp prefix)))
+  (let ((regexp (company-dabbrev--make-regexp
+                 (company-dabbrev--search-prefix
+                  prefix
+                  'dabbrev-prefix))))
     (company-dabbrev--filter
      prefix
      (company-cache-fetch

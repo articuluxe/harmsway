@@ -37,7 +37,8 @@
 (defgroup guava-themes nil
   "Options for guava-themes.
 The theme has to be reloaded after changing anything in this group."
-  :prefix "guava-themes-" :group 'faces)
+  :prefix "guava-themes-"
+  :group 'faces)
 
 (defface guava-themes-visible-bell
   '((t (:foreground "#FFFFFF" :background "#808080")))
@@ -145,8 +146,6 @@ will blink when this function is called."
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes.el ends here

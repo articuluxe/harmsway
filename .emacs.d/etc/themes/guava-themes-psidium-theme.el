@@ -31,94 +31,101 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-psidium "A theme inspired by guava colors.")
+(deftheme guava-themes-psidium
+  "A theme inspired by guava colors."
+  :background-mode 'light
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (psidium-class '((class color) (min-colors 257)))
-      (psidium-black                     "#000000")
-      (psidium-white                     "#FFFFFF")
+       (psidium-class '((class color) (min-colors 257)))
 
-      (psidium-green                     "#599b48")
-      (psidium-light-green               "#28bb6b")
-      (psidium-guava-green               "#aecd34")
-      (psidium-deep-green                "#097d2c")
+       ;; Effective colors
+       (psidium-black                     "#000000")
+       (psidium-white                     "#FFFFFF")
 
-      (psidium-red-orange                "#cd605f")
-      (psidium-red                       "#c1153b")
-      (psidium-pink                      "#F8767C")
+       (psidium-green                     "#599b48")
+       (psidium-light-green               "#28bb6b")
+       (psidium-guava-green               "#aecd34")
+       (psidium-deep-green                "#097d2c")
 
-      (psidium-brown                     "#785f46")
+       (psidium-red-orange                "#cd605f")
+       (psidium-red                       "#c1153b")
+       (psidium-pink                      "#F8767C")
 
-      ;; (psidium-light-blue                "#3791c0")
-      (psidium-blue                      "#2a4ad9")
-      (psidium-deep-blue                 "#483d8b")
-      (psidium-cyan                      "#00afaf")
-      (psidium-dark-cyan                 "#006969")
+       (psidium-brown                     "#785f46")
 
-      (psidium-purple                    "#812db2")
+       (psidium-blue                      "#2a4ad9")
+       (psidium-deep-blue                 "#483d8b")
+       (psidium-cyan                      "#00afaf")
+       (psidium-dark-cyan                 "#006969")
 
-      (psidium-fg-1                      "#000000")
-      (psidium-fg-2                      "#3c3c3c")
-      (psidium-bg-1                      "#F1EECE")
-      (psidium-highlight                 "#dddaba")
-      (psidium-shadow                    "#7f7f7f")
-      (psidium-tooltip                   "#ffffe0")
-      (psidium-region-1                  "#ffbe9b")
-      (psidium-region-2                  "#8cb4d1")
+       (psidium-purple                    "#812db2")
 
-      (psidium-error                     "#FF0000")
-      (psidium-warning                   "#d6c800")
-      (psidium-success                   "#228B22")
-      (psidium-change                    "#2a4ad9")
+       ;; Harmonic colors
+       (psidium-complementary-a-0         "#4680DE")
+       (psidium-complementary-a-1         "#DE4680")
 
-      (psidium-mode-line                 "#F8767C")
-      (psidium-mode-line-inactive        "#aecd34")
-      (psidium-mode-line-modified        "#F8EDC6")
-      (psidium-bell                      "#76BEF8")
+       (psidium-tetradic-a-0              "#F8EDC6")
+       (psidium-tetradic-a-1              "#F8C6EA")
+       (psidium-tetradic-a-2              "#C6D1F8")
+       (psidium-tetradic-a-3              "#C6F8D4")
 
-      (psidium-tab-1                     psidium-mode-line)
-      (psidium-tab-2                     psidium-mode-line-inactive)
-      (psidium-tab-3                     psidium-light-green)
+       (psidium-tetradic-b-0              "#B54EBC")
+       (psidium-tetradic-b-1              "#55BC4E")
+       (psidium-tetradic-b-2              "#BC7E4E")
+       (psidium-tetradic-b-3              "#4E8CBC")
 
-      (psidium-fl-comment                psidium-green)
-      (psidium-fl-string                 psidium-brown)
-      (psidium-fl-keyword                psidium-red)
-      (psidium-fl-builtin                psidium-pink)
-      (psidium-fl-type                   psidium-deep-green)
-      (psidium-fl-function-name          psidium-light-green)
-      (psidium-fl-variable-name          psidium-purple)
-      (psidium-fl-constant               psidium-blue)
-      (psidium-fl-warning                psidium-warning)
-      (psidium-fl-punctuation            psidium-fg-2)
-      (psidium-fl-negation-char          psidium-deep-blue)
+       ;; Symbolic colors
+       (psidium-fg-1                      "#000000")
+       (psidium-fg-2                      "#3c3c3c")
+       (psidium-bg-1                      "#F1EECE")
+       (psidium-highlight                 "#dddaba")
+       (psidium-shadow                    "#7f7f7f")
+       (psidium-tooltip                   "#ffffe0")
+       (psidium-region-1                  "#ffbe9b")
+       (psidium-region-2                  "#8cb4d1")
 
-      (psidium-diff-added                "#c8f0c8")
-      (psidium-diff-removed              "#f0c8c8")
-      (psidium-diff-refine-added         "#78f078")
-      (psidium-diff-refine-removed       "#f07878")
-      (psidium-diff-header               "#b4b4b4")
-      (psidium-diff-file-header          "#8c8c8c")
-      (psidium-diff-context              "#dcdcdc")
-      (psidium-smerge-base               "#C8C8F0")
+       (psidium-mode-line                 psidium-pink)
+       (psidium-mode-line-inactive        psidium-guava-green)
+       (psidium-mode-line-modified        psidium-tetradic-a-0)
+       (psidium-paren                     psidium-mode-line)
+       (psidium-bell                      "#76BEF8")
 
-      (psidium-complementary-a-0         "#4680DE")
-      (psidium-complementary-a-1         "#DE4680")
+       (psidium-tab-1                     psidium-mode-line)
+       (psidium-tab-2                     psidium-mode-line-inactive)
+       (psidium-tab-3                     "#28bb6b")
 
-      (psidium-tetradic-a-0              psidium-mode-line-modified)
-      (psidium-tetradic-a-1              "#F8C6EA")
-      (psidium-tetradic-a-2              "#C6D1F8")
-      (psidium-tetradic-a-3              "#C6F8D4")
+       (psidium-error                     "#FF0000")
+       (psidium-warning                   "#d6c800")
+       (psidium-success                   "#228B22")
+       (psidium-change                    "#2a4ad9")
 
-      (psidium-tetradic-b-0              "#C94ED0")
-      (psidium-tetradic-b-1              "#55D04E")
-      (psidium-tetradic-b-2              "#D0894E")
-      (psidium-tetradic-b-3              "#4E96D0"))
+       (psidium-diff-added                "#c8f0c8")
+       (psidium-diff-removed              "#f0c8c8")
+       (psidium-diff-refine-added         "#78f078")
+       (psidium-diff-refine-removed       "#f07878")
+       (psidium-diff-header               "#b4b4b4")
+       (psidium-diff-file-header          "#8c8c8c")
+       (psidium-diff-context              "#dcdcdc")
+       (psidium-smerge-base               "#C8C8F0")
+
+       (psidium-fl-comment                psidium-green)
+       (psidium-fl-string                 psidium-brown)
+       (psidium-fl-keyword                psidium-red)
+       (psidium-fl-builtin                psidium-pink)
+       (psidium-fl-type                   psidium-deep-green)
+       (psidium-fl-function-name          psidium-light-green)
+       (psidium-fl-variable-name          psidium-purple)
+       (psidium-fl-constant               psidium-blue)
+       (psidium-fl-warning                psidium-warning)
+       (psidium-fl-punctuation            psidium-fg-2)
+       (psidium-fl-negation-char          psidium-deep-blue))
 
   (custom-theme-set-faces
    'guava-themes-psidium
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,psidium-class (:foreground ,psidium-fg-1 :background ,psidium-bg-1))))
@@ -150,12 +157,9 @@
    `(font-lock-function-name-face ((,psidium-class (:foreground ,psidium-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,psidium-class (:foreground ,psidium-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,psidium-class (:foreground ,psidium-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,psidium-class (:foreground ,psidium-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,psidium-class (:inherit warning))))
    `(font-lock-punctuation-face ((,psidium-class (:foreground ,psidium-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,psidium-class (:foreground ,psidium-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,psidium-class (:foreground ,psidium-black :background ,psidium-mode-line))))
@@ -208,8 +212,8 @@
    `(tab-line-highlight ((,psidium-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,psidium-class (:foreground ,psidium-black :background ,psidium-bell))))
-   `(show-paren-mismatch ((,psidium-class (:foreground ,psidium-black :background ,psidium-error :inherit show-paren-match))))
+   `(show-paren-match ((,psidium-class (:foreground ,psidium-bg-1 :background ,psidium-paren))))
+   `(show-paren-mismatch ((,psidium-class (:background ,psidium-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,psidium-class (:background ,psidium-error))))
@@ -239,7 +243,7 @@
    `(pulse-highlight-start-face ((,psidium-class (:background ,psidium-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,psidium-class (:foreground ,psidium-blue :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
+   `(help-key-binding ((,psidium-class (:foreground ,psidium-dark-cyan :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,psidium-class (:foreground ,psidium-black :background ,psidium-diff-added :extend t :inherit diff-changed))))
@@ -259,6 +263,7 @@
    `(smerge-base ((,psidium-class (:foreground ,psidium-black :background ,psidium-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,psidium-class (:weight bold :foreground ,psidium-mode-line :inherit highlight))))
    `(completions-common-part ((,psidium-class (:foreground ,psidium-change :weight bold))))
    `(completions-first-difference ((,psidium-class (:foreground ,psidium-error :weight bold))))
 
@@ -275,6 +280,7 @@
    `(org-document-title ((,psidium-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,psidium-class (:inherit shadow))))
    `(org-meta-line ((,psidium-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,psidium-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,psidium-class (:foreground ,psidium-tab-3))))
@@ -318,8 +324,8 @@
    `(package-status-dependency ((,psidium-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,psidium-class (:weight bold :foreground ,psidium-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,psidium-class (:weight bold :foreground ,psidium-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,psidium-class (:weight bold :foreground ,psidium-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,psidium-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,psidium-class (:foreground ,psidium-mode-line :distant-foreground unspecified))))
@@ -348,7 +354,7 @@
    `(eww-form-textarea ((,psidium-class (:foreground ,psidium-fg-1 :background ,psidium-tab-3 :box (:line-width 1 :color ,psidium-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,psidium-class (:foreground ,psidium-purple))))
@@ -380,10 +386,14 @@
    `(doom-modeline-project-parent-dir ((,psidium-class (:foreground ,psidium-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,psidium-class (:foreground ,psidium-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,psidium-class (:foreground ,psidium-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,psidium-class (:foreground ,psidium-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,psidium-class (:weight bold :foreground ,psidium-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,psidium-class (:foreground ,psidium-fg-1 :background ,psidium-bg-1))))
-   `(corfu-current ((,psidium-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,psidium-class (:weight bold :foreground ,psidium-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,psidium-class (:background ,psidium-shadow))))
    `(corfu-border ((,psidium-class (:background ,psidium-shadow))))
 
@@ -425,8 +435,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-psidium-theme.el ends here

@@ -5,7 +5,7 @@
 ;; Author: Nikolaj Schumacher
 ;; Maintainer: Dmitry Gutov <dmitry@gutov.dev>
 ;; URL: http://company-mode.github.io/
-;; Version: 1.2.0
+;; Version: 1.3.1
 ;; Keywords: abbrev, convenience, matching
 ;; Package-Requires: ((emacs "26.1") (posframe "1.5.1"))
 
@@ -1206,12 +1206,27 @@ MAX-LEN is how far back to try to match the IDLE-BEGIN-AFTER-RE regexp."
         (nth 3 ppss))))
 
 (defun company-substitute-prefix (prefix strings)
-  (let ((len (length prefix)))
+  (let* ((len (length prefix))
+         (up (and (> len 1)
+                  (equal (upcase prefix) prefix)))
+         (down (if (> len 1)
+                   (equal
+                    (substring prefix 1)
+                    (downcase (substring prefix 1)))
+                 (equal (aref prefix 0)
+                        (downcase (aref prefix 0))))))
     (mapcar
      (lambda (s)
-       (if (eq t (compare-strings prefix 0 len s 0 len))
-           s
-         (concat prefix (substring s len))))
+       (cond
+        ((eq t (compare-strings prefix 0 len s 0 len))
+         s)
+        (up
+         (upcase s))
+        (t
+         (concat prefix
+                 (if down
+                     (downcase (substring s len))
+                   (substring s len))))))
      strings)))
 
 (defvar completion-lazy-hilit)
@@ -1501,7 +1516,8 @@ be recomputed when this value changes."
                     (let ((inhibit-redisplay t)
                           (company-backend backend))
                       (company--expand-common (company--prefix-str bp)
-                                              (company--suffix-str bp))))
+                                              (company--suffix-str bp)
+                                              'refetch)))
                   when (consp expansion)
                   collect
                   (list backend bp expansion)))
@@ -2121,7 +2137,7 @@ end of the match."
     (reference "r" font-lock-doc-face)
     (search "q" minibuffer-prompt)
     (snippet "⇥" font-lock-string-face)
-    (string "" font-lock-string-face)
+    (string "s" font-lock-string-face)
     (struct "%" font-lock-variable-name-face)
     (text "w" shadow)
     (type-parameter "p" font-lock-type-face)
@@ -2526,6 +2542,7 @@ For more details see `company-insertion-on-trigger' and
       (company-update-candidates c)
       c)
      ((and (characterp last-command-event)
+           (not (event-modifiers last-command-event))
            (company-insertion-on-trigger-p (string last-command-event)))
       ;; Insertion on trigger.
       (save-excursion
@@ -2841,8 +2858,7 @@ each one wraps a part of the input string."
 (defun company--permutations (lst)
   (if (not lst)
       '(nil)
-    ;; FIXME: Replace with `mapcan' in Emacs 26.
-    (cl-mapcan
+    (mapcan
      (lambda (e)
        (mapcar (lambda (perm) (cons e perm))
                (company--permutations (cl-remove e lst :count 1))))
@@ -3169,12 +3185,14 @@ and adjusted suffix are empty strings, that means a new field."
     (let ((result (nth company-selection company-candidates)))
       (company-finish result))))
 
-(defun company--expand-common (prefix suffix)
+(defun company--expand-common (prefix suffix &optional refetch)
   (let ((expansion (company-call-backend 'expand-common prefix suffix)))
     (unless expansion
       ;; Backend doesn't implement this, try emulating.
-      (let* (;; XXX: We could also filter/group `company-candidates'.
-             (candidates (company-call-backend 'candidates prefix suffix))
+      (let* ((candidates
+              (if refetch
+                  (company-call-backend 'candidates prefix suffix)
+                company-candidates))
              ;; Assuming that boundaries don't vary between completions here.
              ;; If they do, the backend should have a custom `expand-common'.
              (boundaries-prefix (car (company--boundaries)))

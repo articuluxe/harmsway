@@ -41,6 +41,7 @@
     (bg-alt "#28221e")                    ; Subtle borders, alternating stripes
     (fg-main "#a9a18d")                   ; Default buffer text
     (fg-dim "#61584a")                    ; Comments, metadata
+    (fg-info "#c37b59")                   ; Info notes, marks, rebase commits done
     (fg-alt "#87917a")                    ; Struct properties
     (fg-var "#aa8f55")                    ; Variable definitions
     (bg-active "#3e3228")                 ; Active modeline frame, focused bars
@@ -110,9 +111,9 @@
 
     (bg-mode-line-active "#221c18")       ; Active modeline surface
     (fg-mode-line-active "#b2a47e")       ; Active modeline primary text
-    (bg-completion "#26201a")             ; Minibuffer completion selected row
+    (bg-completion "#2a241d")             ; Minibuffer completion selected row
     (bg-popup "#181412")                  ; Autocomplete tooltip surface
-    (bg-hover "#342a22")                  ; Mouse hover overlay
+    (bg-hover "#372c24")                  ; Mouse hover overlay
     (bg-hover-secondary "#3e2e38")        ; Secondary hover overlay
     (bg-hl-line "#1e1915")                ; Current line indicator
     (bg-paren-match "#3c3822")            ; Matching delimiter highlight
@@ -125,7 +126,7 @@
 (defconst au-themes-aurum-night-palette-mappings-partial
   '((err red)
     (warning yellow-warmer)
-    (info green)
+    (info fg-info)
 
     (fg-link blue-warmer)
     (fg-link-visited blue)

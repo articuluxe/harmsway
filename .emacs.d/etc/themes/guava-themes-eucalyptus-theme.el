@@ -31,95 +31,103 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-eucalyptus "A theme inspired by the eucalyptus tree colors.")
+(deftheme guava-themes-eucalyptus
+  "A theme inspired by the eucalyptus tree colors."
+  :background-mode 'light
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (eucalyptus-class '((class color) (min-colors 257)))
-      (eucalyptus-black                     "#000000")
-      (eucalyptus-white                     "#FFFFFF")
+       (eucalyptus-class '((class color) (min-colors 257)))
 
-      (eucalyptus-light-gray                "#9196a5")
-      (eucalyptus-gray                      "#646464")
-      (eucalyptus-gray-green                "#505a46")
+       ;; Effective colors
+       (eucalyptus-black                     "#000000")
+       (eucalyptus-white                     "#FFFFFF")
 
-      (eucalyptus-green                     "#465f32")
-      (eucalyptus-alt-green                 "#307d0f")
+       (eucalyptus-gray                      "#646464")
+       (eucalyptus-gray-green                "#505a46")
+       (eucalyptus-gray-blue                 "#737887")
 
-      (eucalyptus-red                       "#82312e")
-      (eucalyptus-deep-red                  "#693c50")
+       (eucalyptus-green                     "#465f32")
+       (eucalyptus-alt-green                 "#307d0f")
 
-      (eucalyptus-light-blue                "#2d8296")
-      (eucalyptus-blue                      "#2327dc")
-      (eucalyptus-deep-blue                 "#46466e")
-      (eucalyptus-alt-deep-blue             "#373c4b")
-      (eucalyptus-cyan                      "#007daf")
-      (eucalyptus-dark-cyan                 "#005f91")
+       (eucalyptus-red                       "#82312e")
+       (eucalyptus-deep-red                  "#693c50")
 
-      (eucalyptus-purple                    "#825a91")
-      (eucalyptus-purple-red                "#874164")
+       (eucalyptus-light-blue                "#2d8296")
+       (eucalyptus-blue                      "#2327dc")
+       (eucalyptus-deep-blue                 "#46466e")
+       (eucalyptus-alt-deep-blue             "#373c4b")
+       (eucalyptus-cyan                      "#007daf")
+       (eucalyptus-dark-cyan                 "#005f91")
 
-      (eucalyptus-fg-1                      "#2d3241")
-      (eucalyptus-fg-2                      "#696e7d")
-      (eucalyptus-bg-1                      "#a5aa96")
-      (eucalyptus-highlight                 "#9ba08c")
-      (eucalyptus-shadow                    "#717171")
-      (eucalyptus-tooltip                   "#ffffe0")
-      (eucalyptus-region-1                  "#e1e696")
-      (eucalyptus-region-2                  "#96B9E6")
+       (eucalyptus-purple                    "#825a91")
+       (eucalyptus-purple-red                "#874164")
 
-      (eucalyptus-error                     "#e10000")
-      (eucalyptus-warning                   "#f6c911")
-      (eucalyptus-success                   "#1ea01e")
-      (eucalyptus-change                    "#2327dc")
+       ;; Harmonic colors
+       (eucalyptus-complementary-a-0         "#4680DE")
+       (eucalyptus-complementary-a-1         "#DE4680")
 
-      (eucalyptus-mode-line                 "#373c4b")
-      (eucalyptus-mode-line-inactive        "#737887")
-      (eucalyptus-mode-line-modified        "#aa5956")
-      (eucalyptus-bell                      "#5a5f4b")
+       (eucalyptus-tetradic-a-0              "#E68282")
+       (eucalyptus-tetradic-a-1              "#B4E682")
+       (eucalyptus-tetradic-a-2              "#B482E6")
+       (eucalyptus-tetradic-a-3              "#82E6E6")
 
-      (eucalyptus-tab-1                     eucalyptus-mode-line)
-      (eucalyptus-tab-2                     eucalyptus-mode-line-inactive)
-      (eucalyptus-tab-3                     eucalyptus-light-gray)
+       (eucalyptus-tetradic-b-0              "#7F3C8C")
+       (eucalyptus-tetradic-b-1              "#498C3C")
+       (eucalyptus-tetradic-b-2              "#8C573C")
+       (eucalyptus-tetradic-b-3              "#3C718C")
 
-      (eucalyptus-fl-comment                eucalyptus-green)
-      (eucalyptus-fl-string                 eucalyptus-purple-red)
-      (eucalyptus-fl-keyword                eucalyptus-red)
-      (eucalyptus-fl-builtin                eucalyptus-alt-deep-blue)
-      (eucalyptus-fl-type                   eucalyptus-alt-green)
-      (eucalyptus-fl-function-name          eucalyptus-gray)
-      (eucalyptus-fl-variable-name          eucalyptus-gray-green)
-      (eucalyptus-fl-constant               eucalyptus-light-blue)
-      (eucalyptus-fl-warning                eucalyptus-warning)
-      (eucalyptus-fl-punctuation            eucalyptus-fg-2)
-      (eucalyptus-fl-negation-char          eucalyptus-purple)
+       ;; Symbolic colors
+       (eucalyptus-fg-1                      "#2d3241")
+       (eucalyptus-fg-2                      "#696e7d")
+       (eucalyptus-bg-1                      "#a5aa96")
+       (eucalyptus-highlight                 "#9ba08c")
+       (eucalyptus-shadow                    "#717171")
+       (eucalyptus-tooltip                   "#ffffe0")
+       (eucalyptus-region-1                  "#b9beaa")
+       (eucalyptus-region-2                  "#aabeb9")
 
-      (eucalyptus-diff-added                "#c8f0c8")
-      (eucalyptus-diff-removed              "#f0c8c8")
-      (eucalyptus-diff-refine-added         "#78f078")
-      (eucalyptus-diff-refine-removed       "#f07878")
-      (eucalyptus-diff-header               "#b4b4b4")
-      (eucalyptus-diff-file-header          "#8c8c8c")
-      (eucalyptus-diff-context              "#dcdcdc")
-      (eucalyptus-smerge-base               "#C8C8F0")
+       (eucalyptus-mode-line                 eucalyptus-alt-deep-blue)
+       (eucalyptus-mode-line-inactive        eucalyptus-gray-blue)
+       (eucalyptus-mode-line-modified        eucalyptus-tetradic-a-0)
+       (eucalyptus-paren                     eucalyptus-mode-line)
+       (eucalyptus-bell                      "#5a5f4b")
 
-      (eucalyptus-complementary-a-0         "#4680DE")
-      (eucalyptus-complementary-a-1         "#DE4680")
+       (eucalyptus-tab-1                     eucalyptus-mode-line)
+       (eucalyptus-tab-2                     eucalyptus-mode-line-inactive)
+       (eucalyptus-tab-3                     "#878c9b")
 
-      (eucalyptus-tetradic-a-0              eucalyptus-mode-line-modified)
-      (eucalyptus-tetradic-a-1              "#7DAA56")
-      (eucalyptus-tetradic-a-2              "#8356AA")
-      (eucalyptus-tetradic-a-3              "#56A7AA")
+       (eucalyptus-error                     "#e10000")
+       (eucalyptus-warning                   "#f6c911")
+       (eucalyptus-success                   "#1ea01e")
+       (eucalyptus-change                    "#2327dc")
 
-      (eucalyptus-tetradic-b-0              "#803C96")
-      (eucalyptus-tetradic-b-1              "#53963C")
-      (eucalyptus-tetradic-b-2              "#96533C")
-      (eucalyptus-tetradic-b-3              "#3C8096"))
+       (eucalyptus-diff-added                "#c8f0c8")
+       (eucalyptus-diff-removed              "#f0c8c8")
+       (eucalyptus-diff-refine-added         "#78f078")
+       (eucalyptus-diff-refine-removed       "#f07878")
+       (eucalyptus-diff-header               "#b4b4b4")
+       (eucalyptus-diff-file-header          "#8c8c8c")
+       (eucalyptus-diff-context              "#dcdcdc")
+       (eucalyptus-smerge-base               "#C8C8F0")
+
+       (eucalyptus-fl-comment                eucalyptus-green)
+       (eucalyptus-fl-string                 eucalyptus-purple-red)
+       (eucalyptus-fl-keyword                eucalyptus-red)
+       (eucalyptus-fl-builtin                eucalyptus-alt-deep-blue)
+       (eucalyptus-fl-type                   eucalyptus-alt-green)
+       (eucalyptus-fl-function-name          eucalyptus-gray)
+       (eucalyptus-fl-variable-name          eucalyptus-gray-green)
+       (eucalyptus-fl-constant               eucalyptus-light-blue)
+       (eucalyptus-fl-warning                eucalyptus-warning)
+       (eucalyptus-fl-punctuation            eucalyptus-fg-2)
+       (eucalyptus-fl-negation-char          eucalyptus-purple))
 
   (custom-theme-set-faces
    'guava-themes-eucalyptus
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,eucalyptus-class (:foreground ,eucalyptus-fg-1 :background ,eucalyptus-bg-1))))
@@ -151,12 +159,9 @@
    `(font-lock-function-name-face ((,eucalyptus-class (:foreground ,eucalyptus-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,eucalyptus-class (:foreground ,eucalyptus-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,eucalyptus-class (:foreground ,eucalyptus-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,eucalyptus-class (:foreground ,eucalyptus-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,eucalyptus-class (:inherit warning))))
    `(font-lock-punctuation-face ((,eucalyptus-class (:foreground ,eucalyptus-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,eucalyptus-class (:foreground ,eucalyptus-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,eucalyptus-class (:foreground ,eucalyptus-white :background ,eucalyptus-mode-line))))
@@ -209,8 +214,8 @@
    `(tab-line-highlight ((,eucalyptus-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,eucalyptus-class (:foreground ,eucalyptus-white :background ,eucalyptus-bell))))
-   `(show-paren-mismatch ((,eucalyptus-class (:foreground ,eucalyptus-white :background ,eucalyptus-error :inherit show-paren-match))))
+   `(show-paren-match ((,eucalyptus-class (:foreground ,eucalyptus-bg-1 :background ,eucalyptus-paren))))
+   `(show-paren-mismatch ((,eucalyptus-class (:background ,eucalyptus-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,eucalyptus-class (:background ,eucalyptus-error))))
@@ -240,7 +245,7 @@
    `(pulse-highlight-start-face ((,eucalyptus-class (:background ,eucalyptus-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,eucalyptus-class (:foreground ,eucalyptus-deep-blue :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
+   `(help-key-binding ((,eucalyptus-class (:foreground ,eucalyptus-dark-cyan :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,eucalyptus-class (:foreground ,eucalyptus-black :background ,eucalyptus-diff-added :extend t :inherit diff-changed))))
@@ -260,6 +265,7 @@
    `(smerge-base ((,eucalyptus-class (:foreground ,eucalyptus-black :background ,eucalyptus-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,eucalyptus-class (:weight bold :foreground ,eucalyptus-mode-line :inherit highlight))))
    `(completions-common-part ((,eucalyptus-class (:foreground ,eucalyptus-change :weight bold))))
    `(completions-first-difference ((,eucalyptus-class (:foreground ,eucalyptus-error :weight bold))))
 
@@ -276,6 +282,7 @@
    `(org-document-title ((,eucalyptus-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,eucalyptus-class (:inherit shadow))))
    `(org-meta-line ((,eucalyptus-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,eucalyptus-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,eucalyptus-class (:foreground ,eucalyptus-tab-3))))
@@ -319,8 +326,8 @@
    `(package-status-dependency ((,eucalyptus-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,eucalyptus-class (:weight bold :foreground ,eucalyptus-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,eucalyptus-class (:weight bold :foreground ,eucalyptus-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,eucalyptus-class (:weight bold :foreground ,eucalyptus-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,eucalyptus-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,eucalyptus-class (:foreground ,eucalyptus-mode-line :distant-foreground unspecified))))
@@ -349,7 +356,7 @@
    `(eww-form-textarea ((,eucalyptus-class (:foreground ,eucalyptus-fg-1 :background ,eucalyptus-tab-3 :box (:line-width 1 :color ,eucalyptus-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,eucalyptus-class (:foreground ,eucalyptus-gray-green))))
@@ -381,10 +388,14 @@
    `(doom-modeline-project-parent-dir ((,eucalyptus-class (:foreground ,eucalyptus-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,eucalyptus-class (:foreground ,eucalyptus-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,eucalyptus-class (:foreground ,eucalyptus-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,eucalyptus-class (:foreground ,eucalyptus-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,eucalyptus-class (:weight bold :foreground ,eucalyptus-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,eucalyptus-class (:foreground ,eucalyptus-fg-1 :background ,eucalyptus-bg-1))))
-   `(corfu-current ((,eucalyptus-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,eucalyptus-class (:weight bold :foreground ,eucalyptus-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,eucalyptus-class (:background ,eucalyptus-shadow))))
    `(corfu-border ((,eucalyptus-class (:background ,eucalyptus-shadow))))
 
@@ -422,12 +433,11 @@
    ;; nerd-icons-completion
    `(nerd-icons-completion-dir-face ((,eucalyptus-class (:foreground unspecified :inherit font-lock-function-name-face))))))
 
+
 (provide-theme 'guava-themes-eucalyptus)
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-eucalyptus-theme.el ends here

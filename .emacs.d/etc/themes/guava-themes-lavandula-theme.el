@@ -31,96 +31,103 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-lavandula "A theme inspired by lavender colors.")
+(deftheme guava-themes-lavandula
+  "A theme inspired by lavender colors."
+  :background-mode 'light
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (lavandula-class '((class color) (min-colors 257)))
-      (lavandula-black                     "#000000")
-      (lavandula-white                     "#FFFFFF")
+       (lavandula-class '((class color) (min-colors 257)))
 
-      (lavandula-gray-black                "#626262")
+       ;; Effective colors
+       (lavandula-black                     "#000000")
+       (lavandula-white                     "#FFFFFF")
 
-      (lavandula-light-green               "#64a464")
-      ;; (lavandula-alt-light-green           "#78c278")
-      (lavandula-green                     "#1e8246")
-      (lavandula-deep-green                "#0a6432")
+       (lavandula-gray                      "#626262")
+       (lavandula-gray-black                "#3a3a3a")
 
-      (lavandula-light-orange              "#cd5f46")
-      (lavandula-orange                    "#ff9f79")
-      (lavandula-red                       "#e01e50")
-      (lavandula-deep-red                  "#ae1e50")
+       (lavandula-light-green               "#64a464")
+       (lavandula-green                     "#1e8246")
+       (lavandula-deep-green                "#0a6432")
 
-      ;; (lavandula-alt-light-blue            "#b1c6c0")
-      (lavandula-blue                      "#1e9be0")
-      (lavandula-deep-blue                 "#2862b0")
-      (lavandula-cyan                      "#00afaf")
-      (lavandula-dark-cyan                 "#005f5f")
+       (lavandula-light-orange              "#cd5f46")
+       (lavandula-orange                    "#ff9f79")
+       (lavandula-red                       "#e01e50")
+       (lavandula-deep-red                  "#ae1e50")
 
-      (lavandula-purple                    "#7d509b")
-      (lavandula-lavender                  "#8061b8")
+       (lavandula-blue                      "#1e9be0")
+       (lavandula-deep-blue                 "#2862b0")
+       (lavandula-cyan                      "#00afaf")
+       (lavandula-dark-cyan                 "#005f5f")
 
-      (lavandula-fg-1                      "#505050")
-      (lavandula-fg-2                      "#a5a5a5")
-      (lavandula-bg-1                      "#eee8d9")
-      (lavandula-highlight                 "#dad4c5")
-      (lavandula-shadow                    "#898989")
-      (lavandula-tooltip                   "#ffffe0")
-      (lavandula-region-1                  "#E4C5B1")
-      (lavandula-region-2                  "#b1e4de")
+       (lavandula-purple                    "#7d509b")
+       (lavandula-lavender                  "#8061b8")
 
-      (lavandula-error                     "#FF0000")
-      (lavandula-warning                   "#ebb515")
-      (lavandula-success                   "#00c200")
-      (lavandula-change                    "#453ee3")
+       ;; Harmonic colors
+       (lavandula-complementary-a-0         "#4680DE")
+       (lavandula-complementary-a-1         "#DE4680")
 
-      (lavandula-mode-line                 "#8061b8")
-      (lavandula-mode-line-inactive        "#3a3a3a")
-      (lavandula-mode-line-modified        "#FFAE97")
-      (lavandula-bell                      "#6EB861")
+       (lavandula-tetradic-a-0              "#FFAE97")
+       (lavandula-tetradic-a-1              "#E297FF")
+       (lavandula-tetradic-a-2              "#B4FF97")
+       (lavandula-tetradic-a-3              "#97E8FF")
 
-      (lavandula-tab-1                     lavandula-mode-line)
-      (lavandula-tab-2                     lavandula-mode-line-inactive)
-      (lavandula-tab-3                     lavandula-gray-black)
+       (lavandula-tetradic-b-0              "#A864BE")
+       (lavandula-tetradic-b-1              "#7ABE64")
+       (lavandula-tetradic-b-2              "#BE7A64")
+       (lavandula-tetradic-b-3              "#64A8BE")
 
-      (lavandula-fl-comment                lavandula-light-green)
-      (lavandula-fl-string                 lavandula-light-orange)
-      (lavandula-fl-keyword                lavandula-red)
-      (lavandula-fl-builtin                lavandula-lavender)
-      (lavandula-fl-type                   lavandula-green)
-      (lavandula-fl-function-name          lavandula-purple)
-      (lavandula-fl-variable-name          lavandula-blue)
-      (lavandula-fl-constant               lavandula-deep-blue)
-      (lavandula-fl-warning                lavandula-warning)
-      (lavandula-fl-punctuation            lavandula-fg-2)
-      (lavandula-fl-negation-char          lavandula-deep-red)
+       ;; Symbolic colors
+       (lavandula-fg-1                      "#505050")
+       (lavandula-fg-2                      "#a5a5a5")
+       (lavandula-bg-1                      "#eee8d9")
+       (lavandula-highlight                 "#dad4c5")
+       (lavandula-shadow                    "#898989")
+       (lavandula-tooltip                   "#ffffe0")
+       (lavandula-region-1                  "#E4C5B1")
+       (lavandula-region-2                  "#b1e4de")
 
-      (lavandula-diff-added                "#c8f0c8")
-      (lavandula-diff-removed              "#f0c8c8")
-      (lavandula-diff-refine-added         "#78f078")
-      (lavandula-diff-refine-removed       "#f07878")
-      (lavandula-diff-header               "#b4b4b4")
-      (lavandula-diff-file-header          "#8c8c8c")
-      (lavandula-diff-context              "#dcdcdc")
-      (lavandula-smerge-base               "#C8C8F0")
+       (lavandula-mode-line                 lavandula-lavender)
+       (lavandula-mode-line-inactive        lavandula-gray-black)
+       (lavandula-mode-line-modified        lavandula-tetradic-a-0)
+       (lavandula-paren                     lavandula-mode-line)
+       (lavandula-bell                      "#6EB861")
 
-      (lavandula-complementary-a-0         "#4680DE")
-      (lavandula-complementary-a-1         "#DE4680")
+       (lavandula-tab-1                     lavandula-mode-line)
+       (lavandula-tab-2                     lavandula-mode-line-inactive)
+       (lavandula-tab-3                     "#626262")
 
-      (lavandula-tetradic-a-0              lavandula-mode-line-modified)
-      (lavandula-tetradic-a-1              "#E297FF")
-      (lavandula-tetradic-a-2              "#B4FF97")
-      (lavandula-tetradic-a-3              "#97E8FF")
+       (lavandula-error                     "#FF0000")
+       (lavandula-warning                   "#ebb515")
+       (lavandula-success                   "#00c200")
+       (lavandula-change                    "#453ee3")
 
-      (lavandula-tetradic-b-0              "#9D50B4")
-      (lavandula-tetradic-b-1              "#67B450")
-      (lavandula-tetradic-b-2              "#B46B50")
-      (lavandula-tetradic-b-3              "#5099B4"))
+       (lavandula-diff-added                "#c8f0c8")
+       (lavandula-diff-removed              "#f0c8c8")
+       (lavandula-diff-refine-added         "#78f078")
+       (lavandula-diff-refine-removed       "#f07878")
+       (lavandula-diff-header               "#b4b4b4")
+       (lavandula-diff-file-header          "#8c8c8c")
+       (lavandula-diff-context              "#dcdcdc")
+       (lavandula-smerge-base               "#C8C8F0")
+
+       (lavandula-fl-comment                lavandula-light-green)
+       (lavandula-fl-string                 lavandula-light-orange)
+       (lavandula-fl-keyword                lavandula-red)
+       (lavandula-fl-builtin                lavandula-lavender)
+       (lavandula-fl-type                   lavandula-green)
+       (lavandula-fl-function-name          lavandula-purple)
+       (lavandula-fl-variable-name          lavandula-blue)
+       (lavandula-fl-constant               lavandula-deep-blue)
+       (lavandula-fl-warning                lavandula-warning)
+       (lavandula-fl-punctuation            lavandula-fg-2)
+       (lavandula-fl-negation-char          lavandula-deep-red))
 
   (custom-theme-set-faces
    'guava-themes-lavandula
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,lavandula-class (:foreground ,lavandula-fg-1 :background ,lavandula-bg-1))))
@@ -152,12 +159,9 @@
    `(font-lock-function-name-face ((,lavandula-class (:foreground ,lavandula-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,lavandula-class (:foreground ,lavandula-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,lavandula-class (:foreground ,lavandula-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,lavandula-class (:foreground ,lavandula-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,lavandula-class (:inherit warning))))
    `(font-lock-punctuation-face ((,lavandula-class (:foreground ,lavandula-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,lavandula-class (:foreground ,lavandula-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,lavandula-class (:foreground ,lavandula-white :background ,lavandula-mode-line))))
@@ -210,8 +214,8 @@
    `(tab-line-highlight ((,lavandula-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,lavandula-class (:foreground ,lavandula-black :background ,lavandula-bell))))
-   `(show-paren-mismatch ((,lavandula-class (:foreground ,lavandula-white :background ,lavandula-error :inherit show-paren-match))))
+   `(show-paren-match ((,lavandula-class (:foreground ,lavandula-bg-1 :background ,lavandula-paren))))
+   `(show-paren-mismatch ((,lavandula-class (:background ,lavandula-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,lavandula-class (:background ,lavandula-error))))
@@ -241,7 +245,7 @@
    `(pulse-highlight-start-face ((,lavandula-class (:background ,lavandula-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,lavandula-class (:foreground ,lavandula-deep-blue :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
+   `(help-key-binding ((,lavandula-class (:foreground ,lavandula-dark-cyan :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,lavandula-class (:foreground ,lavandula-black :background ,lavandula-diff-added :extend t :inherit diff-changed))))
@@ -261,6 +265,7 @@
    `(smerge-base ((,lavandula-class (:foreground ,lavandula-black :background ,lavandula-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,lavandula-class (:weight bold :foreground ,lavandula-mode-line :inherit highlight))))
    `(completions-common-part ((,lavandula-class (:foreground ,lavandula-change :weight bold))))
    `(completions-first-difference ((,lavandula-class (:foreground ,lavandula-error :weight bold))))
 
@@ -277,6 +282,7 @@
    `(org-document-title ((,lavandula-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,lavandula-class (:inherit shadow))))
    `(org-meta-line ((,lavandula-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,lavandula-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,lavandula-class (:foreground ,lavandula-tab-3))))
@@ -320,8 +326,8 @@
    `(package-status-dependency ((,lavandula-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,lavandula-class (:weight bold :foreground ,lavandula-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,lavandula-class (:weight bold :foreground ,lavandula-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,lavandula-class (:weight bold :foreground ,lavandula-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,lavandula-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,lavandula-class (:foreground ,lavandula-mode-line :distant-foreground unspecified))))
@@ -350,13 +356,13 @@
    `(eww-form-textarea ((,lavandula-class (:foreground ,lavandula-white :background ,lavandula-tab-3 :box (:line-width 1 :color ,lavandula-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,lavandula-class (:foreground ,lavandula-blue))))
    `(elfeed-search-date-face ((,lavandula-class (:foreground ,lavandula-deep-blue))))
    `(elfeed-search-feed-face ((,lavandula-class (:foreground ,lavandula-purple))))
-   `(elfeed-search-title-face ((,lavandula-class (:foreground ,lavandula-gray-black))))
+   `(elfeed-search-title-face ((,lavandula-class (:foreground ,lavandula-gray))))
    `(elfeed-search-unread-title-face ((,lavandula-class (:weight bold :foreground ,lavandula-green))))
    `(elfeed-search-filter-face ((,lavandula-class (:weight bold :foreground ,lavandula-tetradic-a-1))))
    `(elfeed-search-last-update-face ((,lavandula-class (:weight bold :foreground ,lavandula-tetradic-a-1))))
@@ -382,10 +388,14 @@
    `(doom-modeline-project-parent-dir ((,lavandula-class (:foreground ,lavandula-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,lavandula-class (:foreground ,lavandula-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,lavandula-class (:foreground ,lavandula-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,lavandula-class (:foreground ,lavandula-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,lavandula-class (:weight bold :foreground ,lavandula-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,lavandula-class (:foreground ,lavandula-fg-1 :background ,lavandula-bg-1))))
-   `(corfu-current ((,lavandula-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,lavandula-class (:weight bold :foreground ,lavandula-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,lavandula-class (:background ,lavandula-shadow))))
    `(corfu-border ((,lavandula-class (:background ,lavandula-shadow))))
 
@@ -427,8 +437,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-lavandula-theme.el ends here

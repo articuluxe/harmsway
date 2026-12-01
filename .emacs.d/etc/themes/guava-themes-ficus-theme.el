@@ -31,100 +31,103 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-ficus "A theme inspired by fig colors.")
+(deftheme guava-themes-ficus
+  "A theme inspired by fig colors."
+  :background-mode 'dark
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (ficus-class '((class color) (min-colors 257)))
-      (ficus-black                     "#000000")
-      (ficus-white                     "#FFFFFF")
+       (ficus-class '((class color) (min-colors 257)))
 
-      ;; (ficus-light-gray                "#9196a5")
-      (ficus-gray                      "#646464")
+       ;; Effective colors
+       (ficus-black                     "#000000")
+       (ficus-white                     "#FFFFFF")
 
-      (ficus-light-green               "#6e7d64")
-      (ficus-green                     "#3c7328")
-      (ficus-alt-green                 "#44695a")
+       (ficus-gray                      "#646464")
 
-      (ficus-light-red                 "#b05051")
-      (ficus-red                       "#82322d")
-      ;; (ficus-deep-red                  "#693c50")
+       (ficus-light-green               "#6e7d64")
+       (ficus-green                     "#3c7328")
+       (ficus-alt-green                 "#44695a")
 
-      (ficus-light-brown               "#b49d97")
+       (ficus-light-red                 "#b05051")
+       (ficus-red                       "#82322d")
 
-      (ficus-light-blue                "#46cee0")
-      ;; (ficus-alt-light-blue            "#96B9E6")
-      ;; (ficus-blue                      "#2327dc")
-      (ficus-blue                      "#2d8296")
-      (ficus-deep-blue                 "#465a6e")
-      (ficus-cyan                      "#00afaf")
-      (ficus-dark-cyan                 "#007373")
+       (ficus-brown                     "#967f79")
 
-      (ficus-purple-red                "#914b6e")
-      (ficus-purple                    "#9678b9")
+       (ficus-light-blue                "#46cee0")
+       (ficus-blue                      "#2d8296")
+       (ficus-deep-blue                 "#465a6e")
+       (ficus-cyan                      "#00afaf")
+       (ficus-dark-cyan                 "#007373")
 
-      (ficus-fg-1                      "#d7d7d7")
-      (ficus-fg-2                      "#878787")
-      (ficus-bg-1                      "#232020")
-      (ficus-highlight                 "#322f2f")
-      (ficus-shadow                    "#7b7b7b")
-      (ficus-tooltip                   "#ffffe0")
-      (ficus-region-1                  "#464b50")
-      (ficus-region-2                  "#46504b")
+       (ficus-purple-red                "#914b6e")
+       (ficus-purple                    "#9678b9")
 
-      (ficus-error                     "#f50000")
-      (ficus-warning                   "#f6c911")
-      (ficus-success                   "#1ea01e")
-      (ficus-change                    "#144be7")
+       ;; Harmonic colors
+       (ficus-complementary-a-0         "#4680DE")
+       (ficus-complementary-a-1         "#DE4680")
 
-      (ficus-mode-line                 "#b05051")
-      (ficus-mode-line-inactive        "#967f79")
-      (ficus-mode-line-modified        "#8CF4ED")
-      (ficus-bell                      "#5082B0")
+       (ficus-tetradic-a-0              "#8CF4ED")
+       (ficus-tetradic-a-1              "#F48C93")
+       (ficus-tetradic-a-2              "#b98cf4")
+       (ficus-tetradic-a-3              "#C7F48C")
 
+       (ficus-tetradic-b-0              "#BA5ACD")
+       (ficus-tetradic-b-1              "#6DCD5A")
+       (ficus-tetradic-b-2              "#CD805A")
+       (ficus-tetradic-b-3              "#5AA7CD")
 
-      (ficus-tab-1                     ficus-mode-line)
-      (ficus-tab-2                     ficus-mode-line-inactive)
-      (ficus-tab-3                     ficus-light-brown)
+       ;; Symbolic colors
+       (ficus-fg-1                      "#d7d7d7")
+       (ficus-fg-2                      "#878787")
+       (ficus-bg-1                      "#232020")
+       (ficus-highlight                 "#322f2f")
+       (ficus-shadow                    "#7b7b7b")
+       (ficus-tooltip                   "#ffffe0")
+       (ficus-region-1                  "#464b50")
+       (ficus-region-2                  "#46504b")
 
-      (ficus-fl-comment                ficus-light-green)
-      (ficus-fl-string                 ficus-purple-red)
-      (ficus-fl-keyword                ficus-red)
-      (ficus-fl-builtin                ficus-light-red)
-      (ficus-fl-type                   ficus-green)
-      (ficus-fl-function-name          ficus-deep-blue)
-      (ficus-fl-variable-name          ficus-alt-green)
-      (ficus-fl-constant               ficus-blue)
-      (ficus-fl-warning                ficus-warning)
-      (ficus-fl-punctuation            ficus-fg-2)
-      (ficus-fl-negation-char          ficus-purple)
+       (ficus-mode-line                 ficus-light-red)
+       (ficus-mode-line-inactive        ficus-brown)
+       (ficus-mode-line-modified        ficus-tetradic-a-0)
+       (ficus-paren                     ficus-mode-line)
+       (ficus-bell                      "#5082B0")
 
-      (ficus-diff-added                "#5aa05a")
-      (ficus-diff-removed              "#a05a5a")
-      (ficus-diff-refine-added         "#007800")
-      (ficus-diff-refine-removed       "#780000")
-      (ficus-diff-header               "#5a5a5a")
-      (ficus-diff-file-header          "#3c3c3c")
-      (ficus-diff-context              "#828282")
-      (ficus-smerge-base               "#5A5AA0")
+       (ficus-tab-1                     ficus-mode-line)
+       (ficus-tab-2                     ficus-mode-line-inactive)
+       (ficus-tab-3                     "#b49d97")
 
-      (ficus-complementary-a-0         "#4680DE")
-      (ficus-complementary-a-1         "#DE4680")
+       (ficus-error                     "#f50000")
+       (ficus-warning                   "#f6c911")
+       (ficus-success                   "#1ea01e")
+       (ficus-change                    "#144be7")
 
-      (ficus-tetradic-a-0              ficus-mode-line-modified)
-      (ficus-tetradic-a-1              "#F48C93")
-      (ficus-tetradic-a-2              "#b98cf4")
-      (ficus-tetradic-a-3              "#C7F48C")
+       (ficus-diff-added                "#5aa05a")
+       (ficus-diff-removed              "#a05a5a")
+       (ficus-diff-refine-added         "#007800")
+       (ficus-diff-refine-removed       "#780000")
+       (ficus-diff-header               "#5a5a5a")
+       (ficus-diff-file-header          "#3c3c3c")
+       (ficus-diff-context              "#828282")
+       (ficus-smerge-base               "#5A5AA0")
 
-      (ficus-tetradic-b-0              "#BA5ACD")
-      (ficus-tetradic-b-1              "#6DCD5A")
-      (ficus-tetradic-b-2              "#CD805A")
-      (ficus-tetradic-b-3              "#5AA7CD"))
+       (ficus-fl-comment                ficus-light-green)
+       (ficus-fl-string                 ficus-purple-red)
+       (ficus-fl-keyword                ficus-red)
+       (ficus-fl-builtin                ficus-light-red)
+       (ficus-fl-type                   ficus-green)
+       (ficus-fl-function-name          ficus-deep-blue)
+       (ficus-fl-variable-name          ficus-alt-green)
+       (ficus-fl-constant               ficus-blue)
+       (ficus-fl-warning                ficus-warning)
+       (ficus-fl-punctuation            ficus-fg-2)
+       (ficus-fl-negation-char          ficus-purple))
 
   (custom-theme-set-faces
    'guava-themes-ficus
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,ficus-class (:foreground ,ficus-fg-1 :background ,ficus-bg-1))))
@@ -156,12 +159,9 @@
    `(font-lock-function-name-face ((,ficus-class (:foreground ,ficus-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,ficus-class (:foreground ,ficus-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,ficus-class (:foreground ,ficus-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,ficus-class (:foreground ,ficus-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,ficus-class (:inherit warning))))
    `(font-lock-punctuation-face ((,ficus-class (:foreground ,ficus-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,ficus-class (:foreground ,ficus-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,ficus-class (:foreground ,ficus-white :background ,ficus-mode-line))))
@@ -180,9 +180,9 @@
 
    ;; mode-line
    `(mode-line ((,ficus-class (:foreground ,ficus-white :background ,ficus-mode-line
-                                                :box ,(if guava-themes-boxed-mode-line
-                                                          '(:line-width -1 :style released-button)
-                                                        'unspecified)))))
+                                           :box ,(if guava-themes-boxed-mode-line
+                                                     '(:line-width -1 :style released-button)
+                                                   'unspecified)))))
    `(mode-line-inactive ((,ficus-class (:background ,ficus-mode-line-inactive :inherit mode-line))))
    `(mode-line-emphasis ((,ficus-class (:weight bold))))
    `(mode-line-highlight ((,ficus-class (:foreground unspecified :background unspecified :box (:line-width 2 :color "grey40" :style released-button)))))
@@ -214,8 +214,8 @@
    `(tab-line-highlight ((,ficus-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,ficus-class (:foreground ,ficus-white :background ,ficus-bell))))
-   `(show-paren-mismatch ((,ficus-class (:foreground ,ficus-white :background ,ficus-error :inherit show-paren-match))))
+   `(show-paren-match ((,ficus-class (:foreground ,ficus-bg-1 :background ,ficus-paren))))
+   `(show-paren-mismatch ((,ficus-class (:background ,ficus-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,ficus-class (:background ,ficus-error))))
@@ -245,7 +245,7 @@
    `(pulse-highlight-start-face ((,ficus-class (:background ,ficus-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,ficus-class (:foreground ,ficus-light-red :background "grey19" :box (:line-width (-1 . -1) :color "grey35") :inherit fixed-pitch))))
+   `(help-key-binding ((,ficus-class (:foreground ,ficus-cyan :background "grey19" :box (:line-width (-1 . -1) :color "grey35") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,ficus-class (:foreground ,ficus-white :background ,ficus-diff-added :extend t :inherit diff-changed))))
@@ -265,6 +265,7 @@
    `(smerge-base ((,ficus-class (:foreground ,ficus-white :background ,ficus-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,ficus-class (:weight bold :foreground ,ficus-mode-line :inherit highlight))))
    `(completions-common-part ((,ficus-class (:foreground ,ficus-warning :weight bold))))
    `(completions-first-difference ((,ficus-class (:foreground ,ficus-error :weight bold))))
 
@@ -281,6 +282,7 @@
    `(org-document-title ((,ficus-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,ficus-class (:inherit shadow))))
    `(org-meta-line ((,ficus-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,ficus-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,ficus-class (:foreground ,ficus-tab-3))))
@@ -324,8 +326,8 @@
    `(package-status-dependency ((,ficus-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,ficus-class (:weight bold :foreground ,ficus-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,ficus-class (:weight bold :foreground ,ficus-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,ficus-class (:weight bold :foreground ,ficus-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,ficus-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,ficus-class (:foreground ,ficus-mode-line :distant-foreground unspecified))))
@@ -354,7 +356,7 @@
    `(eww-form-textarea ((,ficus-class (:foreground ,ficus-black :background ,ficus-tab-3 :box (:line-width 1 :color ,ficus-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,ficus-class (:foreground ,ficus-light-green))))
@@ -386,10 +388,14 @@
    `(doom-modeline-project-parent-dir ((,ficus-class (:foreground ,ficus-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,ficus-class (:foreground ,ficus-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,ficus-class (:foreground ,ficus-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,ficus-class (:foreground ,ficus-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,ficus-class (:weight bold :foreground ,ficus-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,ficus-class (:foreground ,ficus-fg-1 :background ,ficus-bg-1))))
-   `(corfu-current ((,ficus-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,ficus-class (:weight bold :foreground ,ficus-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,ficus-class (:background ,ficus-shadow))))
    `(corfu-border ((,ficus-class (:background ,ficus-shadow))))
 
@@ -431,8 +437,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-ficus-theme.el ends here

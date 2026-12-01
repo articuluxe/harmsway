@@ -41,6 +41,7 @@
     (bg-alt "#b3b5ad")                    ; Subtle borders, alternating stripes
     (fg-main "#242d26")                   ; Default buffer text
     (fg-dim "#5d6a5e")                    ; Comments, metadata
+    (fg-info "#00663d")                   ; Info notes, marks, rebase commits done
     (fg-alt "#63506e")                    ; Struct properties
     (fg-var "#4c5b32")                    ; Variable definitions
     (bg-active "#b1b3ab")                 ; Active modeline frame, focused bars
@@ -110,9 +111,9 @@
 
     (bg-mode-line-active "#b1b5ad")       ; Active modeline surface
     (fg-mode-line-active "#17251c")       ; Active modeline primary text
-    (bg-completion "#c3c7bf")             ; Minibuffer completion selected row
+    (bg-completion "#b6bab2")             ; Minibuffer completion selected row
     (bg-popup "#d6d9d3")                  ; Autocomplete tooltip surface
-    (bg-hover "#bbbfb7")                  ; Mouse hover overlay
+    (bg-hover "#c1c7ba")                  ; Mouse hover overlay
     (bg-hover-secondary "#c1bdc7")        ; Secondary hover overlay
     (bg-hl-line "#c5c7bf")                ; Current line indicator
     (bg-paren-match "#abcbb3")            ; Matching delimiter highlight
@@ -125,7 +126,7 @@
 (defconst au-themes-whispergrove-day-palette-mappings-partial
   '((err red)
     (warning yellow-warmer)
-    (info green)
+    (info fg-info)
 
     (fg-link blue-warmer)
     (fg-link-visited blue)

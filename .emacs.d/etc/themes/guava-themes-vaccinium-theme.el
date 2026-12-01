@@ -31,97 +31,103 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-vaccinium "A theme inspired by blueberry, huckleberry, cranberry, and bilberry colors.")
+(deftheme guava-themes-vaccinium
+  "A theme inspired by blueberry, huckleberry, cranberry, and bilberry colors."
+  :background-mode 'dark
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (vaccinium-class '((class color) (min-colors 257)))
-      (vaccinium-black                     "#000000")
-      (vaccinium-white                     "#FFFFFF")
+       (vaccinium-class '((class color) (min-colors 257)))
 
-      (vaccinium-red                       "#b92e33")
-      (vaccinium-pink                      "#df7ce7")
-      (vaccinium-orange                    "#ffa07a")
+       ;; Effective colors
+       (vaccinium-black                     "#000000")
+       (vaccinium-white                     "#FFFFFF")
 
-      (vaccinium-yellow                    "#fde8b9")
+       (vaccinium-red                       "#b92e33")
+       (vaccinium-pink                      "#df7ce7")
+       (vaccinium-orange                    "#ffa07a")
 
-      (vaccinium-light-green               "#41aa64")
-      (vaccinium-green-forest              "#006e41")
+       (vaccinium-yellow                    "#fde8b9")
 
-      (vaccinium-blueberry                 "#5582d7")
-      (vaccinium-blue                      "#0f5fb4")
-      (vaccinium-alt-blue                  "#1455f1")
-      (vaccinium-deep-blue                 "#1c5367")
-      (vaccinium-steel-blue                "#6a7e98")
-      (vaccinium-alt-steel-blue            "#566a84")
-      (vaccinium-cyan                      "#00c3c3")
-      (vaccinium-dark-cyan                 "#007373")
+       (vaccinium-light-green               "#41aa64")
+       (vaccinium-green-forest              "#006e41")
 
-      (vaccinium-light-purple              "#8282af")
-      (vaccinium-purple                    "#6464af")
-      (vaccinium-purple-pink               "#aa78cf")
+       (vaccinium-blueberry                 "#5582d7")
+       (vaccinium-blue                      "#0f5fb4")
+       ;; (vaccinium-deep-blue                 "#1c5367")
+       (vaccinium-steel-blue                "#6a7e98")
+       (vaccinium-cyan                      "#00c3c3")
+       (vaccinium-dark-cyan                 "#007373")
 
-      (vaccinium-fg-1                      "#FFFFFF")
-      (vaccinium-fg-2                      "#c3c3c3")
-      (vaccinium-bg-1                      "#1c1c26")
-      (vaccinium-highlight                 "#30303a")
-      (vaccinium-shadow                    "#b3b3b3")
-      (vaccinium-tooltip                   "#ffffe0")
-      (vaccinium-region-1                  "#1c5367")
-      (vaccinium-region-2                  "#3755a0")
+       (vaccinium-light-purple              "#8282af")
+       (vaccinium-purple                    "#6464af")
+       (vaccinium-purple-pink               "#aa78cf")
 
-      (vaccinium-error                     "#FF0000")
-      (vaccinium-warning                   "#f6d909")
-      (vaccinium-success                   "#1ebe1e")
-      (vaccinium-change                    "#1455f1")
+       ;; Harmonic colors
+       (vaccinium-complementary-a-0         "#46C8A5")
+       (vaccinium-complementary-a-1         "#C84669")
 
-      (vaccinium-mode-line                 "#5582d7")
-      (vaccinium-mode-line-inactive        "#6a7e98")
-      (vaccinium-mode-line-modified        "#F5BBAC")
-      (vaccinium-bell                      "#D76955")
+       (vaccinium-tetradic-a-0              "#F5BBAC")
+       (vaccinium-tetradic-a-1              "#C2F5AC")
+       (vaccinium-tetradic-a-2              "#DFACF5")
+       (vaccinium-tetradic-a-3              "#ACE6F5")
 
-      (vaccinium-tab-1                     vaccinium-mode-line)
-      (vaccinium-tab-2                     vaccinium-mode-line-inactive)
-      (vaccinium-tab-3                     vaccinium-alt-steel-blue)
+       (vaccinium-tetradic-b-0              "#B046CD")
+       (vaccinium-tetradic-b-1              "#63CD46")
+       (vaccinium-tetradic-b-2              "#CD6C46")
+       (vaccinium-tetradic-b-3              "#46A7CD")
 
-      (vaccinium-fl-comment                vaccinium-green-forest)
-      (vaccinium-fl-string                 vaccinium-orange)
-      (vaccinium-fl-keyword                vaccinium-light-green)
-      (vaccinium-fl-builtin                vaccinium-blueberry)
-      (vaccinium-fl-type                   vaccinium-purple)
-      (vaccinium-fl-function-name          vaccinium-blue)
-      (vaccinium-fl-variable-name          vaccinium-red)
-      (vaccinium-fl-constant               vaccinium-pink)
-      (vaccinium-fl-warning                vaccinium-warning)
-      (vaccinium-fl-punctuation            vaccinium-fg-2)
-      (vaccinium-fl-negation-char          vaccinium-purple-pink)
+       ;; Symbolic colors
+       (vaccinium-fg-1                      "#FFFFFF")
+       (vaccinium-fg-2                      "#c3c3c3")
+       (vaccinium-bg-1                      "#1c1c26")
+       (vaccinium-highlight                 "#30303a")
+       (vaccinium-shadow                    "#b3b3b3")
+       (vaccinium-tooltip                   "#ffffe0")
+       (vaccinium-region-1                  "#1c5367")
+       (vaccinium-region-2                  "#3755a0")
 
-      (vaccinium-diff-added                "#5aa05a")
-      (vaccinium-diff-removed              "#a05a5a")
-      (vaccinium-diff-refine-added         "#007800")
-      (vaccinium-diff-refine-removed       "#780000")
-      (vaccinium-diff-header               "#5a5a5a")
-      (vaccinium-diff-file-header          "#3c3c3c")
-      (vaccinium-diff-context              "#828282")
-      (vaccinium-smerge-base               "#5A5AA0")
+       (vaccinium-mode-line                 vaccinium-blueberry)
+       (vaccinium-mode-line-inactive        vaccinium-steel-blue)
+       (vaccinium-mode-line-modified        vaccinium-tetradic-a-0)
+       (vaccinium-paren                     vaccinium-mode-line)
+       (vaccinium-bell                      "#D76955")
 
-      (vaccinium-complementary-a-0         "#46C8A5")
-      (vaccinium-complementary-a-1         "#C84669")
+       (vaccinium-tab-1                     vaccinium-mode-line)
+       (vaccinium-tab-2                     vaccinium-mode-line-inactive)
+       (vaccinium-tab-3                     "#566a84")
 
-      (vaccinium-tetradic-a-0              vaccinium-mode-line-modified)
-      (vaccinium-tetradic-a-1              "#C2F5AC")
-      (vaccinium-tetradic-a-2              "#DFACF5")
-      (vaccinium-tetradic-a-3              "#ACE6F5")
+       (vaccinium-error                     "#FF0000")
+       (vaccinium-warning                   "#f6d909")
+       (vaccinium-success                   "#1ebe1e")
+       (vaccinium-change                    "#1455f1")
 
-      (vaccinium-tetradic-b-0              "#BA5ACD")
-      (vaccinium-tetradic-b-1              "#6DCD5A")
-      (vaccinium-tetradic-b-2              "#CD805A")
-      (vaccinium-tetradic-b-3              "#5AA7CD"))
+       (vaccinium-diff-added                "#5aa05a")
+       (vaccinium-diff-removed              "#a05a5a")
+       (vaccinium-diff-refine-added         "#007800")
+       (vaccinium-diff-refine-removed       "#780000")
+       (vaccinium-diff-header               "#5a5a5a")
+       (vaccinium-diff-file-header          "#3c3c3c")
+       (vaccinium-diff-context              "#828282")
+       (vaccinium-smerge-base               "#5A5AA0")
+
+       (vaccinium-fl-comment                vaccinium-green-forest)
+       (vaccinium-fl-string                 vaccinium-orange)
+       (vaccinium-fl-keyword                vaccinium-light-green)
+       (vaccinium-fl-builtin                vaccinium-blueberry)
+       (vaccinium-fl-type                   vaccinium-purple)
+       (vaccinium-fl-function-name          vaccinium-blue)
+       (vaccinium-fl-variable-name          vaccinium-red)
+       (vaccinium-fl-constant               vaccinium-pink)
+       (vaccinium-fl-warning                vaccinium-warning)
+       (vaccinium-fl-punctuation            vaccinium-fg-2)
+       (vaccinium-fl-negation-char          vaccinium-purple-pink))
 
   (custom-theme-set-faces
    'guava-themes-vaccinium
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,vaccinium-class (:foreground ,vaccinium-fg-1 :background ,vaccinium-bg-1))))
@@ -153,12 +159,9 @@
    `(font-lock-function-name-face ((,vaccinium-class (:foreground ,vaccinium-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,vaccinium-class (:foreground ,vaccinium-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,vaccinium-class (:foreground ,vaccinium-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,vaccinium-class (:foreground ,vaccinium-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,vaccinium-class (:inherit warning))))
    `(font-lock-punctuation-face ((,vaccinium-class (:foreground ,vaccinium-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,vaccinium-class (:foreground ,vaccinium-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,vaccinium-class (:foreground ,vaccinium-white :background ,vaccinium-mode-line))))
@@ -211,8 +214,8 @@
    `(tab-line-highlight ((,vaccinium-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,vaccinium-class (:foreground ,vaccinium-white :background ,vaccinium-bell))))
-   `(show-paren-mismatch ((,vaccinium-class (:foreground ,vaccinium-white :background ,vaccinium-error :inherit show-paren-match))))
+   `(show-paren-match ((,vaccinium-class (:foreground ,vaccinium-bg-1 :background ,vaccinium-paren))))
+   `(show-paren-mismatch ((,vaccinium-class (:background ,vaccinium-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,vaccinium-class (:background ,vaccinium-error))))
@@ -262,6 +265,7 @@
    `(smerge-base ((,vaccinium-class (:foreground ,vaccinium-white :background ,vaccinium-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,vaccinium-class (:weight bold :foreground ,vaccinium-mode-line :inherit highlight))))
    `(completions-common-part ((,vaccinium-class (:foreground ,vaccinium-warning :weight bold))))
    `(completions-first-difference ((,vaccinium-class (:foreground ,vaccinium-error :weight bold))))
 
@@ -278,6 +282,7 @@
    `(org-document-title ((,vaccinium-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,vaccinium-class (:inherit shadow))))
    `(org-meta-line ((,vaccinium-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,vaccinium-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,vaccinium-class (:foreground ,vaccinium-tab-3))))
@@ -321,8 +326,8 @@
    `(package-status-dependency ((,vaccinium-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,vaccinium-class (:weight bold :foreground ,vaccinium-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,vaccinium-class (:weight bold :foreground ,vaccinium-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,vaccinium-class (:weight bold :foreground ,vaccinium-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,vaccinium-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,vaccinium-class (:foreground ,vaccinium-mode-line :distant-foreground unspecified))))
@@ -351,7 +356,7 @@
    `(eww-form-textarea ((,vaccinium-class (:foreground ,vaccinium-fg-1 :background ,vaccinium-tab-3 :box (:line-width 1 :color ,vaccinium-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,vaccinium-class (:foreground ,vaccinium-light-purple))))
@@ -383,10 +388,14 @@
    `(doom-modeline-project-parent-dir ((,vaccinium-class (:foreground ,vaccinium-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,vaccinium-class (:foreground ,vaccinium-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,vaccinium-class (:foreground ,vaccinium-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,vaccinium-class (:foreground ,vaccinium-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,vaccinium-class (:weight bold :foreground ,vaccinium-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,vaccinium-class (:foreground ,vaccinium-fg-1 :background ,vaccinium-bg-1))))
-   `(corfu-current ((,vaccinium-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,vaccinium-class (:weight bold :foreground ,vaccinium-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,vaccinium-class (:background ,vaccinium-shadow))))
    `(corfu-border ((,vaccinium-class (:background ,vaccinium-shadow))))
 
@@ -428,8 +437,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-vaccinium-theme.el ends here

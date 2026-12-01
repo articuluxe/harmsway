@@ -997,9 +997,11 @@ The INFO object is optionally inserted into page.  If PROC is t use the
 ;; Old names. Not deprecated to avoid churn.
 (defalias 'defservlet #'httpd-servlet)
 (defalias 'defservlet* #'httpd-servlet*)
-(defalias 'httpd-def-file-servlet #'httpd-file-servlet)
-(defalias 'with-httpd-buffer #'httpd-with-buffer)
-(defalias 'httpd-resolve-proc #'httpd--resolve-proc)
+
+;; Marked obsolete since they are mostly used internally.
+(define-obsolete-function-alias 'httpd-def-file-servlet #'httpd-file-servlet "1.8")
+(define-obsolete-function-alias 'with-httpd-buffer #'httpd-with-buffer "1.8")
+(define-obsolete-function-alias 'httpd-resolve-proc #'httpd--resolve-proc "1.8")
 
 (provide 'simple-httpd)
 ;;; simple-httpd.el ends here

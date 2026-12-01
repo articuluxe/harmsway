@@ -31,98 +31,104 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-acer "A theme inspired by maple colors.")
+(deftheme guava-themes-acer
+  "A theme inspired by maple colors."
+  :background-mode 'light
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (acer-class '((class color) (min-colors 257)))
-      (acer-black                     "#000000")
-      (acer-white                     "#FFFFFF")
+       (acer-class '((class color) (min-colors 257)))
 
-      (acer-green                     "#237c34")
-      (acer-green-cyan                "#277a6a")
-      (acer-deep-green                "#006041")
+       ;; Effective colors
+       (acer-black                     "#000000")
+       (acer-white                     "#FFFFFF")
 
-      (acer-orange                    "#e76144")
-      ;; (acer-deep-orange               "#d44400")
-      (acer-orange-pink               "#cd475f")
-      (acer-autumn                    "#ff8c4e")
+       (acer-green                     "#237c34")
+       (acer-green-cyan                "#277a6a")
+       (acer-deep-green                "#006041")
 
-      (acer-cream                     "#dca56e")
-      (acer-deep-brown                "#8c695a")
+       (acer-light-orange              "#eb8c4e")
+       (acer-orange                    "#e76144")
+       (acer-orange-pink               "#cd475f")
+       (acer-autumn                    "#ff8c4e")
 
-      (acer-light-blue                "#3a9187")
-      ;; (acer-blue                      "#2134d5")
-      (acer-deep-blue                 "#1B3B4D")
-      (acer-cyan                      "#009b9b")
-      (acer-dark-cyan                 "#006969")
+       (acer-deep-brown                "#8c695a")
 
-      (acer-purple                    "#8a618a")
-      (acer-deep-purple               "#60366e")
-      (acer-purple-red                "#9b234b")
-      (acer-purple-pink               "#5f2258")
+       (acer-light-blue                "#3a9187")
+       (acer-deep-blue                 "#1B3B4D")
+       (acer-cyan                      "#009b9b")
+       (acer-dark-cyan                 "#006969")
 
-      (acer-fg-1                      "#000000")
-      (acer-fg-2                      "#3c3c3c")
-      (acer-bg-1                      "#f7bb78")
-      (acer-highlight                 "#e3a764")
-      (acer-shadow                    "#717171")
-      (acer-tooltip                   "#ffffe0")
-      (acer-region-1                  "#c88550")
-      (acer-region-2                  "#a07150")
+       (acer-purple                    "#8a618a")
+       (acer-deep-purple               "#60366e")
+       (acer-purple-red                "#9b234b")
+       (acer-purple-pink               "#5f2258")
 
-      (acer-error                     "#d70000")
-      (acer-warning                   "#b4a000")
-      (acer-success                   "#28823c")
-      (acer-change                    "#2134d5")
+       ;; Harmonic colors
+       (acer-complementary-a-0         "#4680DE")
+       (acer-complementary-a-1         "#DE4680")
 
-      (acer-mode-line                 "#e76144")
-      (acer-mode-line-inactive        "#eb8c4e")
-      (acer-mode-line-modified        "#CEB2D7")
-      (acer-bell                      "#4478E7")
+       (acer-tetradic-a-0              "#CEB2D7")
+       (acer-tetradic-a-1              "#D7BBB2")
+       (acer-tetradic-a-2              "#B2CED7")
+       (acer-tetradic-a-3              "#BBD7B2")
 
-      (acer-tab-1                     acer-mode-line)
-      (acer-tab-2                     acer-mode-line-inactive)
-      (acer-tab-3                     acer-cream)
+       (acer-tetradic-b-0              "#9C50AA")
+       (acer-tetradic-b-1              "#5DAA50")
+       (acer-tetradic-b-2              "#AA6F50")
+       (acer-tetradic-b-3              "#508AAA")
 
-      (acer-fl-comment                acer-deep-green)
-      (acer-fl-string                 acer-deep-brown)
-      (acer-fl-keyword                acer-deep-purple)
-      (acer-fl-builtin                acer-orange)
-      (acer-fl-type                   acer-green)
-      (acer-fl-function-name          acer-purple-red)
-      (acer-fl-variable-name          acer-orange-pink)
-      (acer-fl-constant               acer-green-cyan)
-      (acer-fl-warning                acer-warning)
-      (acer-fl-punctuation            acer-fg-2)
-      (acer-fl-negation-char          acer-light-blue)
+       ;; Symbolic colors
+       (acer-fg-1                      "#000000")
+       (acer-fg-2                      "#3c3c3c")
+       (acer-bg-1                      "#f0bb78")
+       (acer-highlight                 "#ffca87")
+       (acer-shadow                    "#717171")
+       (acer-tooltip                   "#ffffe0")
+       (acer-region-1                  "#c89964")
+       (acer-region-2                  "#b49978")
 
-      (acer-diff-added                "#c8f0c8")
-      (acer-diff-removed              "#f0c8c8")
-      (acer-diff-refine-added         "#78f078")
-      (acer-diff-refine-removed       "#f07878")
-      (acer-diff-header               "#b4b4b4")
-      (acer-diff-file-header          "#8c8c8c")
-      (acer-diff-context              "#dcdcdc")
-      (acer-smerge-base               "#C8C8F0")
+       (acer-mode-line                 acer-orange)
+       (acer-mode-line-inactive        acer-light-orange)
+       (acer-mode-line-modified        acer-tetradic-a-0)
+       (acer-paren                     acer-mode-line)
+       (acer-bell                      "#4478E7")
 
-      (acer-complementary-a-0         "#4680DE")
-      (acer-complementary-a-1         "#DE4680")
+       (acer-tab-1                     acer-mode-line)
+       (acer-tab-2                     acer-mode-line-inactive)
+       (acer-tab-3                     "#dca56e")
 
-      (acer-tetradic-a-0              acer-mode-line-modified)
-      (acer-tetradic-a-1              "#D7BBB2")
-      (acer-tetradic-a-2              "#B2CED7")
-      (acer-tetradic-a-3              "#BBD7B2")
+       (acer-error                     "#d70000")
+       (acer-warning                   "#b4a000")
+       (acer-success                   "#28823c")
+       (acer-change                    "#2134d5")
 
-      (acer-tetradic-b-0              "#9D50B4")
-      (acer-tetradic-b-1              "#67B450")
-      (acer-tetradic-b-2              "#B46B50")
-      (acer-tetradic-b-3              "#5099B4"))
+       (acer-diff-added                "#c8f0c8")
+       (acer-diff-removed              "#f0c8c8")
+       (acer-diff-refine-added         "#78f078")
+       (acer-diff-refine-removed       "#f07878")
+       (acer-diff-header               "#b4b4b4")
+       (acer-diff-file-header          "#8c8c8c")
+       (acer-diff-context              "#dcdcdc")
+       (acer-smerge-base               "#C8C8F0")
+
+       (acer-fl-comment                acer-deep-green)
+       (acer-fl-string                 acer-deep-brown)
+       (acer-fl-keyword                acer-deep-purple)
+       (acer-fl-builtin                acer-orange)
+       (acer-fl-type                   acer-green)
+       (acer-fl-function-name          acer-purple-red)
+       (acer-fl-variable-name          acer-orange-pink)
+       (acer-fl-constant               acer-green-cyan)
+       (acer-fl-warning                acer-warning)
+       (acer-fl-punctuation            acer-fg-2)
+       (acer-fl-negation-char          acer-light-blue))
 
   (custom-theme-set-faces
    'guava-themes-acer
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,acer-class (:foreground ,acer-fg-1 :background ,acer-bg-1))))
@@ -154,12 +160,9 @@
    `(font-lock-function-name-face ((,acer-class (:foreground ,acer-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,acer-class (:foreground ,acer-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,acer-class (:foreground ,acer-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,acer-class (:foreground ,acer-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,acer-class (:inherit warning))))
    `(font-lock-punctuation-face ((,acer-class (:foreground ,acer-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,acer-class (:foreground ,acer-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,acer-class (:foreground ,acer-black :background ,acer-mode-line))))
@@ -212,8 +215,8 @@
    `(tab-line-highlight ((,acer-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,acer-class (:foreground ,acer-black :background ,acer-bell))))
-   `(show-paren-mismatch ((,acer-class (:foreground ,acer-black :background ,acer-error :inherit show-paren-match))))
+   `(show-paren-match ((,acer-class (:foreground ,acer-bg-1 :background ,acer-paren))))
+   `(show-paren-mismatch ((,acer-class (:background ,acer-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,acer-class (:background ,acer-error))))
@@ -240,10 +243,10 @@
 
    ;; pulse-highlight-start-face
    ;; M-: (pulse-momentary-highlight-region (point-min) (point-max))
-   `(pulse-highlight-start-face ((,acer-class (:background ,acer-light-blue))))
+   `(pulse-highlight-start-face ((,acer-class (:background ,acer-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,acer-class (:foreground ,acer-cyan :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
+   `(help-key-binding ((,acer-class (:foreground ,acer-dark-cyan :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,acer-class (:foreground ,acer-black :background ,acer-diff-added :extend t :inherit diff-changed))))
@@ -263,6 +266,7 @@
    `(smerge-base ((,acer-class (:foreground ,acer-black :background ,acer-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,acer-class (:weight bold :foreground ,acer-mode-line :inherit highlight))))
    `(completions-common-part ((,acer-class (:foreground ,acer-change :weight bold))))
    `(completions-first-difference ((,acer-class (:foreground ,acer-error :weight bold))))
 
@@ -279,6 +283,7 @@
    `(org-document-title ((,acer-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,acer-class (:inherit shadow))))
    `(org-meta-line ((,acer-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,acer-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,acer-class (:foreground ,acer-tab-3))))
@@ -322,8 +327,8 @@
    `(package-status-dependency ((,acer-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,acer-class (:weight bold :foreground ,acer-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,acer-class (:weight bold :foreground ,acer-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,acer-class (:weight bold :foreground ,acer-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,acer-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,acer-class (:foreground ,acer-mode-line :distant-foreground unspecified))))
@@ -352,7 +357,7 @@
    `(eww-form-textarea ((,acer-class (:foreground ,acer-fg-1 :background ,acer-tab-3 :box (:line-width 1 :color ,acer-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,acer-class (:foreground ,acer-orange-pink))))
@@ -384,10 +389,14 @@
    `(doom-modeline-project-parent-dir ((,acer-class (:foreground ,acer-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,acer-class (:foreground ,acer-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,acer-class (:foreground ,acer-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,acer-class (:foreground ,acer-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,acer-class (:weight bold :foreground ,acer-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,acer-class (:foreground ,acer-fg-1 :background ,acer-bg-1))))
-   `(corfu-current ((,acer-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,acer-class (:weight bold :foreground ,acer-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,acer-class (:background ,acer-shadow))))
    `(corfu-border ((,acer-class (:background ,acer-shadow))))
 
@@ -429,8 +438,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-acer-theme.el ends here

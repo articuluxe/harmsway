@@ -41,6 +41,7 @@
     (bg-alt "#282e24")                    ; Subtle borders, alternating stripes
     (fg-main "#9ca69e")                   ; Default buffer text
     (fg-dim "#506250")                    ; Comments, metadata
+    (fg-accent "#007b9d")                 ; Accent: current rebase commit, completion match
     (fg-alt "#6ea288")                    ; Struct properties
     (fg-var "#99bca9")                    ; Variable definitions
     (bg-active "#3e463a")                 ; Active modeline frame, focused bars
@@ -110,7 +111,7 @@
 
     (bg-mode-line-active "#1e2420")       ; Active modeline surface
     (fg-mode-line-active "#9ca69e")       ; Active modeline primary text
-    (bg-completion "#202622")             ; Minibuffer completion selected row
+    (bg-completion "#252c28")             ; Minibuffer completion selected row
     (bg-popup "#151912")                  ; Autocomplete tooltip surface
     (bg-hover "#24382e")                  ; Mouse hover overlay
     (bg-hover-secondary "#362a3c")        ; Secondary hover overlay
@@ -155,7 +156,7 @@
     (rx-backslash yellow-cooler)
     (rx-construct red)
 
-    (accent-0 blue)
+    (accent-0 fg-accent)
     (accent-1 green)
     (accent-2 yellow)
     (accent-3 green-warmer)))

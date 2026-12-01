@@ -66,7 +66,7 @@
     (green-cooler "#3f3824")              ; Control keywords
     (green-faint "#5c5c5c")               ; Documentation strings, inline comments
 
-    (yellow "#3f3824")                    ; Keyword alias
+    (yellow "#3e3723")                    ; Keyword alias
     (yellow-warmer "#5e4204")             ; Numeric literals
     (yellow-cooler "#79381c")             ; Preprocessor directives
     (yellow-faint "#19579f")              ; Informational tooltips, fringe markers
@@ -120,7 +120,7 @@
     (fg-mode-line-active "#1a1a1b")       ; Active modeline primary text
     (bg-completion "#919da7")             ; Minibuffer completion selected row
     (bg-popup "#a7abae")                  ; Autocomplete tooltip surface
-    (bg-hover "#8295a3")                  ; Mouse hover overlay
+    (bg-hover "#8194a2")                  ; Mouse hover overlay
     (bg-hover-secondary "#a49589")        ; Secondary hover overlay
     (bg-hl-line "#a8afb4")                ; Current line indicator
     (bg-paren-match "#928967")            ; Matching delimiter highlight

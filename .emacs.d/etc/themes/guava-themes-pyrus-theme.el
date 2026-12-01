@@ -31,96 +31,104 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-pyrus "A theme inspired by pear colors.")
+(deftheme guava-themes-pyrus
+  "A theme inspired by pear colors."
+  :background-mode 'light
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (pyrus-class '((class color) (min-colors 257)))
-      (pyrus-black                     "#000000")
-      (pyrus-white                     "#FFFFFF")
+       (pyrus-class '((class color) (min-colors 257)))
 
-      (pyrus-light-green               "#97ad24")
-      (pyrus-green                     "#228b22")
-      (pyrus-alt-green                 "#295323")
-      (pyrus-green-subdued             "#316355")
+       ;; Effective colors
+       (pyrus-black                     "#000000")
+       (pyrus-white                     "#FFFFFF")
 
-      (pyrus-deep-orange               "#eb4b37")
-      (pyrus-orange-subdued            "#c06747")
-      (pyrus-red-pink                  "#ab3755")
-      (pyrus-red                       "#dc2828")
-      (pyrus-orange-pink               "#f38866")
+       (pyrus-light-green               "#97ad24")
+       (pyrus-green                     "#228b22")
+       (pyrus-alt-green                 "#295323")
+       (pyrus-green-subdued             "#316355")
 
-      (pyrus-light-blue                "#4ba5e6")
-      (pyrus-blue                      "#2a4ad9")
-      (pyrus-deep-blue                 "#483d8b")
-      (pyrus-cyan                      "#00a5a5")
-      (pyrus-dark-cyan                 "#005f5f")
+       (pyrus-deep-orange               "#eb4b37")
+       (pyrus-orange-subdued            "#c06747")
+       (pyrus-red-pink                  "#ab3755")
+       (pyrus-red                       "#dc2828")
+       (pyrus-orange-pink               "#f38866")
 
-      (pyrus-light-purple              "#8787e1")
-      (pyrus-purple                    "#874be1")
-      (pyrus-deep-magenta              "#642864")
+       (pyrus-light-blue                "#4ba5e6")
+       (pyrus-blue                      "#2a4ad9")
+       (pyrus-deep-blue                 "#483d8b")
+       (pyrus-cyan                      "#00a5a5")
+       (pyrus-dark-cyan                 "#005f5f")
 
-      (pyrus-fg-1                      "#6e0000")
-      (pyrus-fg-2                      "#b43c3c")
-      (pyrus-bg-1                      "#f9fefd")
-      (pyrus-highlight                 "#e5eae9")
-      (pyrus-shadow                    "#898989")
-      (pyrus-tooltip                   "#ffffe0")
-      (pyrus-region-1                  "#c8c887")
-      (pyrus-region-2                  "#e5e73b")
+       (pyrus-light-purple              "#8787e1")
+       (pyrus-purple                    "#874be1")
+       (pyrus-deep-magenta              "#642864")
 
-      (pyrus-error                     "#ff0000")
-      (pyrus-warning                   "#ffd200")
-      (pyrus-success                   "#228B22")
-      (pyrus-change                    "#2a4ad9")
+       ;; Harmonic colors
+       (pyrus-complementary-a-0         "#4680DE")
+       (pyrus-complementary-a-1         "#DE4680")
 
-      (pyrus-mode-line                 "#295323")
-      (pyrus-mode-line-inactive        "#228b22")
-      (pyrus-mode-line-modified        "#F3A5A2")
-      (pyrus-bell                      "#532341")
+       (pyrus-tetradic-a-0              "#F3A5A2")
+       (pyrus-tetradic-a-1              "#C8F3A2")
+       (pyrus-tetradic-a-2              "#CDA2F3")
+       (pyrus-tetradic-a-3              "#A2F0F3")
 
-      (pyrus-tab-1                     pyrus-mode-line)
-      (pyrus-tab-2                     pyrus-mode-line-inactive)
-      (pyrus-tab-3                     pyrus-green-subdued)
+       (pyrus-tetradic-b-0              "#8F82BE")
+       (pyrus-tetradic-b-1              "#B1BE82")
+       (pyrus-tetradic-b-2              "#BE8293")
+       (pyrus-tetradic-b-3              "#82BEAD")
 
-      (pyrus-fl-comment                pyrus-light-green)
-      (pyrus-fl-string                 pyrus-deep-orange)
-      (pyrus-fl-keyword                pyrus-green-subdued)
-      (pyrus-fl-builtin                pyrus-alt-green)
-      (pyrus-fl-type                   pyrus-green)
-      (pyrus-fl-function-name          pyrus-red-pink)
-      (pyrus-fl-variable-name          pyrus-orange-pink)
-      (pyrus-fl-constant               pyrus-deep-blue)
-      (pyrus-fl-warning                pyrus-warning)
-      (pyrus-fl-punctuation            pyrus-fg-2)
-      (pyrus-fl-negation-char          pyrus-orange-subdued)
+       ;; Symbolic colors
+       (pyrus-fg-1                      "#6e0000")
+       (pyrus-fg-2                      "#b43c3c")
+       (pyrus-bg-1                      "#f9fefd")
+       (pyrus-highlight                 "#e5eae9")
+       (pyrus-shadow                    "#898989")
+       (pyrus-tooltip                   "#ffffe0")
+       (pyrus-region-1                  "#c8c887")
+       (pyrus-region-2                  "#e5e73b")
 
-      (pyrus-diff-added                "#c8f0c8")
-      (pyrus-diff-removed              "#f0c8c8")
-      (pyrus-diff-refine-added         "#78f078")
-      (pyrus-diff-refine-removed       "#f07878")
-      (pyrus-diff-header               "#b4b4b4")
-      (pyrus-diff-file-header          "#8c8c8c")
-      (pyrus-diff-context              "#dcdcdc")
-      (pyrus-smerge-base               "#C8C8F0")
+       (pyrus-mode-line                 pyrus-alt-green)
+       (pyrus-mode-line-inactive        pyrus-green)
+       (pyrus-mode-line-modified        pyrus-tetradic-a-0)
+       (pyrus-paren                     pyrus-mode-line)
+       (pyrus-bell                      "#532341")
 
-      (pyrus-complementary-a-0         "#4680DE")
-      (pyrus-complementary-a-1         "#DE4680")
+       (pyrus-tab-1                     pyrus-mode-line)
+       (pyrus-tab-2                     pyrus-mode-line-inactive)
+       (pyrus-tab-3                     "#316355")
 
-      (pyrus-tetradic-a-0              pyrus-mode-line-modified)
-      (pyrus-tetradic-a-1              "#C8F3A2")
-      (pyrus-tetradic-a-2              "#CDA2F3")
-      (pyrus-tetradic-a-3              "#A2F0F3")
+       (pyrus-error                     "#ff0000")
+       (pyrus-warning                   "#ffd200")
+       (pyrus-success                   "#228B22")
+       (pyrus-change                    "#2a4ad9")
 
-      (pyrus-tetradic-b-0              "#8F82BE")
-      (pyrus-tetradic-b-1              "#B1BE82")
-      (pyrus-tetradic-b-2              "#BE8293")
-      (pyrus-tetradic-b-3              "#82BEAD"))
+       (pyrus-diff-added                "#c8f0c8")
+       (pyrus-diff-removed              "#f0c8c8")
+       (pyrus-diff-refine-added         "#78f078")
+       (pyrus-diff-refine-removed       "#f07878")
+       (pyrus-diff-header               "#b4b4b4")
+       (pyrus-diff-file-header          "#8c8c8c")
+       (pyrus-diff-context              "#dcdcdc")
+       (pyrus-smerge-base               "#C8C8F0")
+
+       (pyrus-fl-comment                pyrus-light-green)
+       (pyrus-fl-string                 pyrus-deep-orange)
+       (pyrus-fl-keyword                pyrus-green-subdued)
+       (pyrus-fl-builtin                pyrus-alt-green)
+       (pyrus-fl-type                   pyrus-green)
+       (pyrus-fl-function-name          pyrus-red-pink)
+       (pyrus-fl-variable-name          pyrus-orange-pink)
+       (pyrus-fl-constant               pyrus-deep-blue)
+       (pyrus-fl-warning                pyrus-warning)
+       (pyrus-fl-punctuation            pyrus-fg-2)
+       (pyrus-fl-negation-char          pyrus-orange-subdued))
 
   (custom-theme-set-faces
    'guava-themes-pyrus
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,pyrus-class (:foreground ,pyrus-fg-1 :background ,pyrus-bg-1))))
@@ -152,12 +160,9 @@
    `(font-lock-function-name-face ((,pyrus-class (:foreground ,pyrus-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,pyrus-class (:foreground ,pyrus-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,pyrus-class (:foreground ,pyrus-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,pyrus-class (:foreground ,pyrus-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,pyrus-class (:inherit warning))))
    `(font-lock-punctuation-face ((,pyrus-class (:foreground ,pyrus-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,pyrus-class (:foreground ,pyrus-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,pyrus-class (:foreground ,pyrus-white :background ,pyrus-mode-line))))
@@ -210,8 +215,8 @@
    `(tab-line-highlight ((,pyrus-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,pyrus-class (:foreground ,pyrus-white :background ,pyrus-bell))))
-   `(show-paren-mismatch ((,pyrus-class (:foreground ,pyrus-white :background ,pyrus-error :inherit show-paren-match))))
+   `(show-paren-match ((,pyrus-class (:foreground ,pyrus-bg-1 :background ,pyrus-paren))))
+   `(show-paren-mismatch ((,pyrus-class (:background ,pyrus-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,pyrus-class (:background ,pyrus-error))))
@@ -238,10 +243,10 @@
 
    ;; pulse-highlight-start-face
    ;; M-: (pulse-momentary-highlight-region (point-min) (point-max))
-   `(pulse-highlight-start-face ((,pyrus-class (:background ,pyrus-light-blue))))
+   `(pulse-highlight-start-face ((,pyrus-class (:background ,pyrus-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,pyrus-class (:foreground ,pyrus-cyan :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
+   `(help-key-binding ((,pyrus-class (:foreground ,pyrus-dark-cyan :background "grey96" :box (:line-width (-1 . -1) :color "grey80") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,pyrus-class (:foreground ,pyrus-black :background ,pyrus-diff-added :extend t :inherit diff-changed))))
@@ -261,6 +266,7 @@
    `(smerge-base ((,pyrus-class (:foreground ,pyrus-black :background ,pyrus-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,pyrus-class (:weight bold :foreground ,pyrus-mode-line :inherit highlight))))
    `(completions-common-part ((,pyrus-class (:foreground ,pyrus-change :weight bold))))
    `(completions-first-difference ((,pyrus-class (:foreground ,pyrus-error :weight bold))))
 
@@ -277,6 +283,7 @@
    `(org-document-title ((,pyrus-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,pyrus-class (:inherit shadow))))
    `(org-meta-line ((,pyrus-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,pyrus-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,pyrus-class (:foreground ,pyrus-tab-3))))
@@ -320,8 +327,8 @@
    `(package-status-dependency ((,pyrus-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,pyrus-class (:weight bold :foreground ,pyrus-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,pyrus-class (:weight bold :foreground ,pyrus-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,pyrus-class (:weight bold :foreground ,pyrus-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,pyrus-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,pyrus-class (:foreground ,pyrus-mode-line :distant-foreground unspecified))))
@@ -350,7 +357,7 @@
    `(eww-form-textarea ((,pyrus-class (:foreground ,pyrus-white :background ,pyrus-tab-3 :box (:line-width 1 :color ,pyrus-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,pyrus-class (:foreground ,pyrus-light-purple))))
@@ -382,10 +389,14 @@
    `(doom-modeline-project-parent-dir ((,pyrus-class (:foreground ,pyrus-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,pyrus-class (:foreground ,pyrus-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,pyrus-class (:foreground ,pyrus-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,pyrus-class (:foreground ,pyrus-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,pyrus-class (:weight bold :foreground ,pyrus-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,pyrus-class (:foreground ,pyrus-fg-1 :background ,pyrus-bg-1))))
-   `(corfu-current ((,pyrus-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,pyrus-class (:weight bold :foreground ,pyrus-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,pyrus-class (:background ,pyrus-shadow))))
    `(corfu-border ((,pyrus-class (:background ,pyrus-shadow))))
 
@@ -427,8 +438,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-pyrus-theme.el ends here

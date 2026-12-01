@@ -31,95 +31,103 @@
 
 (require 'guava-themes)
 
-(deftheme guava-themes-solanum "A theme inspired by eggplant, potato, and tomato colors.")
+(deftheme guava-themes-solanum
+  "A theme inspired by eggplant, potato, and tomato colors."
+  :background-mode 'dark
+  :family 'guava-themes
+  :kind 'color-scheme)
 
 (let* (
-      (solanum-class '((class color) (min-colors 257)))
-      (solanum-black                     "#000000")
-      (solanum-white                     "#FFFFFF")
+       (solanum-class '((class color) (min-colors 257)))
 
-      (solanum-red-tomato                "#b91f29")
-      (solanum-orange                    "#e98c85")
+       ;; Effective colors
+       (solanum-black                     "#000000")
+       (solanum-white                     "#FFFFFF")
 
-      (solanum-yellow-potato             "#fde8b9")
+       (solanum-red-tomato                "#b91f29")
+       (solanum-orange                    "#e98c85")
 
-      (solanum-light-green               "#39b982")
-      (solanum-alt-light-green           "#61ff96")
-      (solanum-deep-green                "#007d37")
+       (solanum-yellow-potato             "#fde8b9")
 
-      (solanum-light-blue                "#8ec4de")
-      (solanum-blue                      "#0d62b2")
-      (solanum-cyan                      "#00c3c3")
-      (solanum-dark-cyan                 "#007373")
+       (solanum-light-green               "#39b982")
+       (solanum-alt-light-green           "#61ff96")
+       (solanum-deep-green                "#007d37")
 
-      (solanum-light-purple              "#bec8ff")
-      (solanum-purple                    "#786ed7")
-      (solanum-purple-pink               "#915d93")
-      (solanum-dark-purple               "#73466e")
-      (solanum-alt-dark-purple           "#59536e")
+       (solanum-light-blue                "#8ec4de")
+       (solanum-blue                      "#0d62b2")
+       (solanum-cyan                      "#00c3c3")
+       (solanum-dark-cyan                 "#007373")
 
-      (solanum-fg-1                      "#FFFFFF")
-      (solanum-fg-2                      "#c3c3c3")
-      (solanum-bg-1                      "#130d1a")
-      (solanum-highlight                 "#27212e")
-      (solanum-shadow                    "#b3b3b3")
-      (solanum-tooltip                   "#ffffe0")
-      (solanum-region-1                  "#492b87")
-      (solanum-region-2                  "#3a6b43")
+       (solanum-light-purple              "#b4aad7")
+       (solanum-purple                    "#786ed7")
+       (solanum-purple-pink               "#915d93")
+       (solanum-dark-purple               "#7d5078")
+       (solanum-alt-dark-purple           "#3b3550")
 
-      (solanum-error                     "#FF0000")
-      (solanum-warning                   "#f6d909")
-      (solanum-success                   "#23b734")
-      (solanum-change                    "#0d62b2")
+       ;; Harmonic colors
+       (solanum-complementary-a-0         "#46C8A5")
+       (solanum-complementary-a-1         "#C84669")
 
-      (solanum-mode-line                 "#73466e")
-      (solanum-mode-line-inactive        "#3b3550")
-      (solanum-mode-line-modified        "#AAA0DC")
-      (solanum-bell                      "#4b7337")
+       (solanum-tetradic-a-0              "#AAA0DC")
+       (solanum-tetradic-a-1              "#DCA0B4")
+       (solanum-tetradic-a-2              "#A0DCC8")
+       (solanum-tetradic-a-3              "#D2DCA0")
 
-      (solanum-tab-1                     solanum-mode-line)
-      (solanum-tab-2                     solanum-mode-line-inactive)
-      (solanum-tab-3                     solanum-alt-dark-purple)
+       (solanum-tetradic-b-0              "#B046CD")
+       (solanum-tetradic-b-1              "#63CD46")
+       (solanum-tetradic-b-2              "#CD6C46")
+       (solanum-tetradic-b-3              "#46A7CD")
 
-      (solanum-fl-comment                solanum-deep-green)
-      (solanum-fl-string                 solanum-yellow-potato)
-      (solanum-fl-keyword                solanum-red-tomato)
-      (solanum-fl-builtin                solanum-dark-purple)
-      (solanum-fl-type                   solanum-orange)
-      (solanum-fl-function-name          solanum-purple)
-      (solanum-fl-variable-name          solanum-light-green)
-      (solanum-fl-constant               solanum-light-blue)
-      (solanum-fl-warning                solanum-warning)
-      (solanum-fl-punctuation            solanum-fg-2)
-      (solanum-fl-negation-char          solanum-blue)
+       ;; Symbolic colors
+       (solanum-fg-1                      "#FFFFFF")
+       (solanum-fg-2                      "#c3c3c3")
+       (solanum-bg-1                      "#130d1a")
+       (solanum-highlight                 "#27212e")
+       (solanum-shadow                    "#b3b3b3")
+       (solanum-tooltip                   "#ffffe0")
+       (solanum-region-1                  "#492b87")
+       (solanum-region-2                  "#3a6b43")
 
-      (solanum-diff-added                "#5aa05a")
-      (solanum-diff-removed              "#a05a5a")
-      (solanum-diff-refine-added         "#007800")
-      (solanum-diff-refine-removed       "#780000")
-      (solanum-diff-header               "#5a5a5a")
-      (solanum-diff-file-header          "#3c3c3c")
-      (solanum-diff-context              "#828282")
-      (solanum-smerge-base               "#5A5AA0")
+       (solanum-mode-line                 solanum-dark-purple)
+       (solanum-mode-line-inactive        solanum-alt-dark-purple)
+       (solanum-mode-line-modified        solanum-tetradic-a-0)
+       (solanum-paren                     solanum-mode-line)
+       (solanum-bell                      "#4b7337")
 
-      (solanum-complementary-a-0         "#46C8A5")
-      (solanum-complementary-a-1         "#C84669")
+       (solanum-tab-1                     solanum-mode-line)
+       (solanum-tab-2                     solanum-mode-line-inactive)
+       (solanum-tab-3                     "#59536e")
 
-      (solanum-tetradic-a-0              solanum-mode-line-modified)
-      (solanum-tetradic-a-1              "#DCA0B4")
-      (solanum-tetradic-a-2              "#A0DCC8")
-      (solanum-tetradic-a-3              "#D2DCA0")
+       (solanum-error                     "#FF0000")
+       (solanum-warning                   "#f6d909")
+       (solanum-success                   "#23b734")
+       (solanum-change                    "#0d62b2")
 
-      (solanum-tetradic-b-0              "#BA5ACD")
-      (solanum-tetradic-b-1              "#6DCD5A")
-      (solanum-tetradic-b-2              "#CD805A")
-      (solanum-tetradic-b-3              "#5AA7CD"))
+       (solanum-diff-added                "#5aa05a")
+       (solanum-diff-removed              "#a05a5a")
+       (solanum-diff-refine-added         "#007800")
+       (solanum-diff-refine-removed       "#780000")
+       (solanum-diff-header               "#5a5a5a")
+       (solanum-diff-file-header          "#3c3c3c")
+       (solanum-diff-context              "#828282")
+       (solanum-smerge-base               "#5A5AA0")
+
+       (solanum-fl-comment                solanum-deep-green)
+       (solanum-fl-string                 solanum-yellow-potato)
+       (solanum-fl-keyword                solanum-red-tomato)
+       (solanum-fl-builtin                solanum-dark-purple)
+       (solanum-fl-type                   solanum-orange)
+       (solanum-fl-function-name          solanum-purple)
+       (solanum-fl-variable-name          solanum-light-green)
+       (solanum-fl-constant               solanum-light-blue)
+       (solanum-fl-warning                solanum-warning)
+       (solanum-fl-punctuation            solanum-fg-2)
+       (solanum-fl-negation-char          solanum-blue))
 
   (custom-theme-set-faces
    'guava-themes-solanum
 
    ;; built-in faces
-   ;; with unique colors
 
    ;; default
    `(default ((,solanum-class (:foreground ,solanum-fg-1 :background ,solanum-bg-1))))
@@ -151,12 +159,9 @@
    `(font-lock-function-name-face ((,solanum-class (:foreground ,solanum-fl-function-name :weight medium))))
    `(font-lock-variable-name-face ((,solanum-class (:foreground ,solanum-fl-variable-name :weight medium))))
    `(font-lock-constant-face ((,solanum-class (:foreground ,solanum-fl-constant :weight medium))))
-   `(font-lock-warning-face ((,solanum-class (:foreground ,solanum-fl-warning :weight bold))))
+   `(font-lock-warning-face ((,solanum-class (:inherit warning))))
    `(font-lock-punctuation-face ((,solanum-class (:foreground ,solanum-fl-punctuation :weight medium))))
    `(font-lock-negation-char-face ((,solanum-class (:foreground ,solanum-fl-negation-char :weight medium))))
-
-   ;; built-in faces
-   ;; with non-unique colors
 
    ;; cursor
    `(cursor ((,solanum-class (:foreground ,solanum-white :background ,solanum-mode-line))))
@@ -209,8 +214,8 @@
    `(tab-line-highlight ((,solanum-class (:foreground unspecified :background unspecified :box (:line-width 2 :style released-button)))))
 
    ;; parentheses
-   `(show-paren-match ((,solanum-class (:foreground ,solanum-white :background ,solanum-bell))))
-   `(show-paren-mismatch ((,solanum-class (:foreground ,solanum-white :background ,solanum-error :inherit show-paren-match))))
+   `(show-paren-match ((,solanum-class (:foreground ,solanum-bg-1 :background ,solanum-paren))))
+   `(show-paren-mismatch ((,solanum-class (:background ,solanum-error :inherit show-paren-match))))
 
    ;; trailing whitespaces
    `(trailing-whitespace ((,solanum-class (:background ,solanum-error))))
@@ -237,10 +242,10 @@
 
    ;; pulse-highlight-start-face
    ;; M-: (pulse-momentary-highlight-region (point-min) (point-max))
-   `(pulse-highlight-start-face ((,solanum-class (:background ,solanum-light-blue))))
+   `(pulse-highlight-start-face ((,solanum-class (:background ,solanum-cyan))))
 
    ;; help-key-binding
-   `(help-key-binding ((,solanum-class (:foreground ,solanum-light-purple :background "grey19" :box (:line-width (-1 . -1) :color "grey35") :inherit fixed-pitch))))
+   `(help-key-binding ((,solanum-class (:foreground ,solanum-cyan :background "grey19" :box (:line-width (-1 . -1) :color "grey35") :inherit fixed-pitch))))
 
    ;; diff
    `(diff-added ((,solanum-class (:foreground ,solanum-white :background ,solanum-diff-added :extend t :inherit diff-changed))))
@@ -260,6 +265,7 @@
    `(smerge-base ((,solanum-class (:foreground ,solanum-white :background ,solanum-smerge-base :extend t))))
 
    ;; completions
+   `(completions-highlight ((,solanum-class (:weight bold :foreground ,solanum-mode-line :inherit highlight))))
    `(completions-common-part ((,solanum-class (:foreground ,solanum-warning :weight bold))))
    `(completions-first-difference ((,solanum-class (:foreground ,solanum-error :weight bold))))
 
@@ -276,6 +282,7 @@
    `(org-document-title ((,solanum-class (:inherit font-lock-keyword-face))))
    `(org-document-info-keyword ((,solanum-class (:inherit shadow))))
    `(org-meta-line ((,solanum-class (:inherit font-lock-comment-face))))
+   `(org-ellipsis ((,solanum-class (:foreground unspecified :underline nil))))
 
    ;; window-divider
    `(window-divider ((,solanum-class (:foreground ,solanum-tab-3))))
@@ -319,8 +326,8 @@
    `(package-status-dependency ((,solanum-class (:inherit (font-lock-string-face)))))
 
    ;; icomplete
-   `(icomplete-selected-match ((,solanum-class (:weight bold :foreground ,solanum-mode-line :inherit (highlight)))))
-   `(icomplete-first-match ((,solanum-class (:weight bold :foreground ,solanum-mode-line :inherit (highlight)))))
+   `(icomplete-first-match ((,solanum-class (:weight bold :foreground ,solanum-mode-line :inherit highlight))))
+   `(icomplete-selected-match ((,solanum-class (:extend t :inherit icomplete-first-match))))
 
    ;; bookmark
    `(bookmark-face ((,solanum-class (:foreground ,solanum-mode-line :distant-foreground unspecified))))
@@ -349,13 +356,13 @@
    `(eww-form-textarea ((,solanum-class (:foreground ,solanum-fg-1 :background ,solanum-tab-3 :box (:line-width 1 :color ,solanum-tab-1)))))
 
 
-   ;; external packages
+   ;; third-party packages
 
    ;; elfeed
    `(elfeed-search-tag-face ((,solanum-class (:foreground ,solanum-light-blue))))
    `(elfeed-search-date-face ((,solanum-class (:foreground ,solanum-purple))))
    `(elfeed-search-feed-face ((,solanum-class (:foreground ,solanum-light-green))))
-   `(elfeed-search-title-face ((,solanum-class (:foreground ,solanum-alt-dark-purple))))
+   `(elfeed-search-title-face ((,solanum-class (:foreground ,solanum-light-purple))))
    `(elfeed-search-unread-title-face ((,solanum-class (:weight bold :foreground ,solanum-deep-green))))
    `(elfeed-search-filter-face ((,solanum-class (:weight bold :foreground ,solanum-tetradic-a-1))))
    `(elfeed-search-last-update-face ((,solanum-class (:weight bold :foreground ,solanum-tetradic-a-1))))
@@ -381,10 +388,14 @@
    `(doom-modeline-project-parent-dir ((,solanum-class (:foreground ,solanum-tetradic-a-2 :inherit (doom-modeline bold)))))
    `(doom-modeline-buffer-minor-mode ((,solanum-class (:foreground ,solanum-tetradic-a-1 :inherit (doom-modeline)))))
    `(doom-modeline-buffer-modified ((,solanum-class (:foreground ,solanum-tetradic-a-0 :inherit (doom-modeline warning bold)))))
+   `(doom-modeline-overwrite ((,solanum-class (:foreground ,solanum-tetradic-a-2 :inherit (doom-modeline-urgent)))))
+
+   ;; vertico
+   `(vertico-current ((,solanum-class (:weight bold :foreground ,solanum-mode-line :extend t :inherit highlight))))
 
    ;; corfu
    `(corfu-default ((,solanum-class (:foreground ,solanum-fg-1 :background ,solanum-bg-1))))
-   `(corfu-current ((,solanum-class (:foreground unspecified :background unspecified :extend t :inherit highlight))))
+   `(corfu-current ((,solanum-class (:weight bold :foreground ,solanum-mode-line :background unspecified  :extend t :inherit highlight))))
    `(corfu-bar ((,solanum-class (:background ,solanum-shadow))))
    `(corfu-border ((,solanum-class (:background ,solanum-shadow))))
 
@@ -426,8 +437,6 @@
 
 ;; Local Variables:
 ;; no-byte-compile: t
-;; indent-tabs-mode: nil
-;; eval: (when (featurep 'package-lint-flymake) (package-lint-flymake-setup))
 ;; End:
 
 ;;; guava-themes-solanum-theme.el ends here

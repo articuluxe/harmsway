@@ -402,6 +402,24 @@ The light flavor.")
          `(window-divider-first-pixel ((,class (:foreground ,bat-surface1))))
          `(window-divider-last-pixel ((,class (:foreground ,bat-surface1))))
          `(widget-field ((,class (:background ,bat-surface0 :extend t))))
+         `(help-key-binding ((,class (:inherit fixed-pitch :foreground ,bat-blue :background ,bat-mantle
+                                                  :box (:line-width -1 :color ,bat-surface0)))))
+         `(nobreak-space ((,class (:foreground ,bat-pink :underline t))))
+         `(nobreak-hyphen ((,class (:foreground ,bat-pink))))
+         `(separator-line ((,class (:background ,bat-surface1 :height 0.1))))
+         `(tool-bar ((,class (:foreground ,bat-text :background ,bat-mantle))))
+         `(tty-menu-enabled-face ((,class (:foreground ,bat-text :background ,bat-mantle))))
+         `(tty-menu-disabled-face ((,class (:foreground ,bat-overlay1 :background ,bat-mantle))))
+         `(tty-menu-selected-face ((,class (:foreground ,bat-text :background ,bat-selection))))
+         `(confusingly-reordered ((,class (:underline (:style wave :color ,bat-red)))))
+         `(textsec-suspicious ((,class (:foreground ,bat-red :background ,bat-diff-del-bg))))
+         `(icon-button ((,class (:foreground ,bat-text :background ,bat-surface0
+                                             :box (:line-width -1 :color ,bat-surface1)))))
+         `(emoji-with-derivations ((,class (:background ,bat-surface0))))
+         `(widget-single-line-field ((,class (:background ,bat-surface0))))
+         `(widget-button-pressed ((,class (:foreground ,bat-red))))
+         `(widget-documentation ((,class (:foreground ,bat-subtext1))))
+         `(scroll-bar ((,class (:foreground ,bat-overlay1 :background ,bat-mantle))))
 
 ;;;;; fill-column-indicator
          `(fill-column-indicator ((,class (:foreground ,bat-surface0 :weight normal))))
@@ -480,6 +498,7 @@ The light flavor.")
          `(show-paren-match ((,class (:foreground ,bat-text :background ,bat-surface1 :weight bold))))
          `(show-paren-match-expression ((,class (:background ,bat-surface0))))
          `(show-paren-mismatch ((,class (:foreground ,bat-base :background ,bat-red :weight bold :underline t))))
+         `(blink-matching-paren-offscreen ((,class (:inherit show-paren-match))))
 
 ;;;;; completions
          `(completions-annotations ((,class (:foreground ,bat-overlay2))))
@@ -510,6 +529,16 @@ The light flavor.")
                                                      :box (:line-width 2 :color ,bat-surface1 :style released-button)))))
          `(custom-button-pressed ((,class (:foreground ,bat-text :background ,bat-surface0
                                                        :box (:line-width 2 :color ,bat-surface1 :style pressed-button)))))
+         `(custom-button-pressed-unraised ((,class (:foreground ,bat-mauve :underline t))))
+         `(custom-changed ((,class (:foreground ,bat-peach))))
+         `(custom-comment ((,class (:background ,bat-surface0))))
+         `(custom-comment-tag ((,class (:foreground ,bat-subtext1))))
+         `(custom-invalid ((,class (:foreground ,bat-red :background ,bat-diff-del-bg))))
+         `(custom-modified ((,class (:foreground ,bat-yellow))))
+         `(custom-rogue ((,class (:foreground ,bat-red :background ,bat-mantle))))
+         `(custom-set ((,class (:foreground ,bat-blue))))
+         `(custom-themed ((,class (:foreground ,bat-teal))))
+         `(custom-variable-obsolete ((,class (:foreground ,bat-overlay1))))
 
 ;;;;; diff
          `(diff-added ((,class (:foreground ,bat-green :background ,bat-diff-add-bg :extend t))))
@@ -525,6 +554,8 @@ The light flavor.")
          `(diff-indicator-removed ((,class (:foreground ,bat-red))))
          `(diff-indicator-changed ((,class (:foreground ,bat-blue))))
          `(diff-nonexistent ((,class (:foreground ,bat-overlay2))))
+         `(diff-changed-unspecified ((,class (:background ,bat-diff-chg-bg :extend t))))
+         `(diff-error ((,class (:foreground ,bat-red :weight bold))))
 
 ;;;;; dired
          `(dired-directory ((,class (:foreground ,bat-blue :weight bold))))
@@ -578,6 +609,10 @@ The light flavor.")
          `(ediff-odd-diff-A ((,class (:background ,bat-surface0 :extend t))))
          `(ediff-odd-diff-B ((,class (:background ,bat-surface0 :extend t))))
          `(ediff-odd-diff-C ((,class (:background ,bat-surface0 :extend t))))
+         `(ediff-current-diff-Ancestor ((,class (:background ,bat-selection :extend t))))
+         `(ediff-fine-diff-Ancestor ((,class (:foreground ,bat-mauve :background ,bat-selection :weight bold :extend t))))
+         `(ediff-even-diff-Ancestor ((,class (:background ,bat-surface0 :extend t))))
+         `(ediff-odd-diff-Ancestor ((,class (:background ,bat-surface0 :extend t))))
 
 ;;;;; eshell
          `(eshell-prompt ((,class (:foreground ,bat-blue :weight bold))))
@@ -612,6 +647,12 @@ The light flavor.")
          `(erc-prompt-face ((,class (:foreground ,bat-blue :weight bold))))
          `(erc-timestamp-face ((,class (:foreground ,bat-overlay1))))
          `(erc-underline-face ((,class (:underline t))))
+         `(erc-dangerous-host-face ((,class (:foreground ,bat-red))))
+         `(erc-fill-wrap-merge-indicator-face ((,class (:foreground ,bat-overlay1))))
+         `(erc-header-line ((,class (:foreground ,bat-text :background ,bat-surface0))))
+         `(erc-inverse-face ((,class (:foreground ,bat-base :background ,bat-text))))
+         `(erc-keep-place-indicator-arrow ((,class (:foreground ,bat-green))))
+         `(erc-keep-place-indicator-line ((,class (:underline (:style wave :color ,bat-green)))))
 
 ;;;;; flymake
          `(flymake-error ((,class (:underline (:style wave :color ,bat-red)))))
@@ -648,6 +689,30 @@ The light flavor.")
          `(gnus-summary-normal-ticked ((,class (:foreground ,bat-subtext1 :slant italic))))
          `(gnus-summary-normal-unread ((,class (:foreground ,bat-text :weight bold))))
          `(gnus-summary-selected ((,class (:foreground ,bat-blue :weight bold :underline t))))
+         `(gnus-cite-1 ((,class (:foreground ,bat-blue))))
+         `(gnus-cite-2 ((,class (:foreground ,bat-mauve))))
+         `(gnus-cite-3 ((,class (:foreground ,bat-teal))))
+         `(gnus-cite-4 ((,class (:foreground ,bat-peach))))
+         `(gnus-cite-5 ((,class (:foreground ,bat-green))))
+         `(gnus-cite-6 ((,class (:foreground ,bat-sky))))
+         `(gnus-cite-7 ((,class (:foreground ,bat-yellow))))
+         `(gnus-cite-8 ((,class (:foreground ,bat-red))))
+         `(gnus-cite-9 ((,class (:foreground ,bat-blue))))
+         `(gnus-cite-10 ((,class (:foreground ,bat-mauve))))
+         `(gnus-cite-11 ((,class (:foreground ,bat-teal))))
+         `(gnus-emphasis-highlight-words ((,class (:foreground ,bat-base :background ,bat-yellow))))
+         `(gnus-server-agent ((,class (:foreground ,bat-sky :weight bold))))
+         `(gnus-server-closed ((,class (:foreground ,bat-overlay1 :slant italic))))
+         `(gnus-server-cloud ((,class (:foreground ,bat-teal :weight bold))))
+         `(gnus-server-cloud-host ((,class (:foreground ,bat-base :background ,bat-teal))))
+         `(gnus-server-denied ((,class (:foreground ,bat-red :weight bold))))
+         `(gnus-server-offline ((,class (:foreground ,bat-yellow :weight bold))))
+         `(gnus-server-opened ((,class (:foreground ,bat-green :weight bold))))
+         `(gnus-splash ((,class (:foreground ,bat-overlay1))))
+         `(gnus-summary-normal-undownloaded ((,class (:foreground ,bat-subtext1))))
+         `(mm-command-output ((,class (:foreground ,bat-green))))
+         `(mm-uu-extract ((,class (:foreground ,bat-text :background ,bat-mantle :extend t))))
+         `(spam ((,class (:foreground ,bat-overlay1))))
 
 ;;;;; grep
          `(grep-context-face ((,class (:foreground ,bat-subtext1))))
@@ -663,6 +728,8 @@ The light flavor.")
          `(hi-blue-b ((,class (:foreground ,bat-blue :weight bold))))
          `(hi-green-b ((,class (:foreground ,bat-green :weight bold))))
          `(hi-red-b ((,class (:foreground ,bat-red :weight bold))))
+         `(hi-aquamarine ((,class (:foreground ,bat-base :background ,bat-teal))))
+         `(hi-salmon ((,class (:foreground ,bat-base :background ,bat-peach))))
 
 ;;;;; hl-line
          `(hl-line ((,class (:background ,bat-cursor-line :extend t))))
@@ -673,6 +740,8 @@ The light flavor.")
 ;;;;; icomplete
          `(icomplete-first-match ((,class (:foreground ,bat-green :weight bold))))
          `(icomplete-selected-match ((,class (:background ,bat-surface0))))
+         `(icomplete-vertical-selected-prefix-indicator-face ((,class (:foreground ,bat-blue :weight bold))))
+         `(icomplete-vertical-unselected-prefix-indicator-face ((,class (:foreground ,bat-overlay1))))
 
 ;;;;; ido
          `(ido-first-match ((,class (:foreground ,bat-green :weight bold))))
@@ -841,6 +910,27 @@ The light flavor.")
          `(org-agenda-done ((,class (:foreground ,bat-green))))
          `(org-agenda-structure ((,class (:foreground ,bat-mauve :weight bold))))
          `(org-agenda-current-time ((,class (:foreground ,bat-sky))))
+         `(org-agenda-dimmed-todo-face ((,class (:foreground ,bat-overlay1))))
+         `(org-agenda-restriction-lock ((,class (:background ,bat-surface0))))
+         `(org-beamer-tag ((,class (:box (:line-width 1 :color ,bat-overlay1)))))
+         `(org-clock-overlay ((,class (:foreground ,bat-text :background ,bat-selection))))
+         `(org-column ((,class (:background ,bat-mantle))))
+         `(org-column-title ((,class (:background ,bat-mantle :weight bold :underline t))))
+         `(org-date-selected ((,class (:foreground ,bat-base :background ,bat-sky))))
+         `(org-dispatcher-highlight ((,class (:foreground ,bat-base :background ,bat-yellow :weight bold))))
+         `(org-headline-todo ((,class (:foreground ,bat-peach))))
+         `(org-latex-and-related ((,class (:foreground ,bat-peach))))
+         `(org-mode-line-clock-overrun ((,class (:foreground ,bat-red :weight bold))))
+         `(org-sexp-date ((,class (:foreground ,bat-sky))))
+         `(org-table-header ((,class (:foreground ,bat-text :background ,bat-surface0 :weight bold))))
+         `(org-habit-clear-face ((,class (:background ,bat-surface2))))
+         `(org-habit-clear-future-face ((,class (:background ,bat-surface0))))
+         `(org-habit-ready-face ((,class (:background ,bat-green))))
+         `(org-habit-ready-future-face ((,class (:background ,bat-diff-add-bg))))
+         `(org-habit-alert-face ((,class (:foreground ,bat-base :background ,bat-yellow))))
+         `(org-habit-alert-future-face ((,class (:foreground ,bat-base :background ,bat-peach))))
+         `(org-habit-overdue-face ((,class (:background ,bat-red))))
+         `(org-habit-overdue-future-face ((,class (:background ,bat-diff-del-bg))))
 
 ;;;;; outline
          `(outline-1 ((,class (:inherit ,vpitch :foreground ,bat-heading1 :weight bold :height ,h1))))
@@ -863,6 +953,12 @@ The light flavor.")
          `(ruler-mode-column-number ((,class (:foreground ,bat-subtext1))))
          `(ruler-mode-current-column ((,class (:foreground ,bat-yellow :weight bold))))
          `(ruler-mode-fill-column ((,class (:foreground ,bat-red))))
+         `(ruler-mode-comment-column ((,class (:inherit ruler-mode-default :foreground ,bat-mauve))))
+         `(ruler-mode-fringes ((,class (:inherit ruler-mode-default :foreground ,bat-green))))
+         `(ruler-mode-goal-column ((,class (:inherit ruler-mode-default :foreground ,bat-peach))))
+         `(ruler-mode-margins ((,class (:inherit ruler-mode-default :foreground ,bat-text))))
+         `(ruler-mode-pad ((,class (:inherit ruler-mode-default :background ,bat-surface0))))
+         `(ruler-mode-tab-stop ((,class (:inherit ruler-mode-default :foreground ,bat-blue))))
 
 ;;;;; sh-mode
          `(sh-heredoc ((,class (:foreground ,bat-green :slant italic))))
@@ -892,6 +988,9 @@ The light flavor.")
          `(tab-line-tab-current ((,class (:foreground ,bat-text :background ,bat-base :weight bold))))
          `(tab-line-tab-inactive ((,class (:foreground ,bat-overlay1 :background ,bat-mantle))))
          `(tab-line-highlight ((,class (:background ,bat-surface0))))
+         `(tab-bar-tab-highlight ((,class (:foreground ,bat-text :background ,bat-surface0))))
+         `(tab-line-tab-inactive-alternate ((,class (:foreground ,bat-overlay1 :background ,bat-crust))))
+         `(tab-line-close-highlight ((,class (:foreground ,bat-red))))
 
 ;;;;; term / ansi-term / vterm
          `(term ((,class (:foreground ,bat-text :background ,bat-base))))
@@ -916,6 +1015,7 @@ The light flavor.")
          `(whitespace-tab ((,class (:foreground ,bat-surface1))))
          `(whitespace-trailing ((,class (:foreground ,bat-red :background ,bat-diff-del-bg))))
          `(whitespace-big-indent ((,class (:foreground ,bat-base :background ,bat-red))))
+         `(whitespace-missing-newline-at-eof ((,class (:foreground ,bat-base :background ,bat-yellow))))
 
 ;;;;; woman
          `(woman-bold ((,class (:foreground ,bat-blue :weight bold))))
@@ -937,6 +1037,7 @@ The light flavor.")
          `(calendar-month-header ((,class (:foreground ,bat-mauve :weight bold))))
          `(holiday ((,class (:foreground ,bat-peach))))
          `(diary ((,class (:foreground ,bat-yellow))))
+         `(diary-button ((,class (:foreground ,bat-blue :underline t))))
 
 ;;;;; completion-preview
          `(completion-preview ((,class (:foreground ,bat-overlay1))))
@@ -979,6 +1080,8 @@ The light flavor.")
                                                  :box (:line-width -1 :color ,bat-surface1)))))
          `(eww-form-submit ((,class (:foreground ,bat-text :background ,bat-surface1
                                                  :box (:line-width -1 :color ,bat-surface2)))))
+         `(eww-form-file ((,class (:foreground ,bat-text :background ,bat-surface0
+                                               :box (:line-width -1 :color ,bat-overlay1)))))
 
 ;;;;; man
          `(Man-overstrike ((,class (:foreground ,bat-blue :weight bold))))
@@ -989,9 +1092,26 @@ The light flavor.")
          `(proced-mark ((,class (:foreground ,bat-peach :weight bold))))
          `(proced-marked ((,class (:foreground ,bat-mauve :weight bold))))
          `(proced-sort-header ((,class (:foreground ,bat-blue :weight bold :underline t))))
+         `(proced-cpu ((,class (:foreground ,bat-mauve :weight bold))))
+         `(proced-emacs-pid ((,class (:foreground ,bat-pink))))
+         `(proced-executable ((,class (:foreground ,bat-blue))))
+         `(proced-interruptible-sleep-status-code ((,class (:foreground ,bat-overlay1))))
+         `(proced-mem ((,class (:foreground ,bat-mauve))))
+         `(proced-memory-high-usage ((,class (:foreground ,bat-red))))
+         `(proced-memory-low-usage ((,class (:foreground ,bat-green))))
+         `(proced-memory-medium-usage ((,class (:foreground ,bat-yellow))))
+         `(proced-pgrp ((,class (:foreground ,bat-teal))))
+         `(proced-pid ((,class (:foreground ,bat-sky))))
+         `(proced-ppid ((,class (:foreground ,bat-sky))))
+         `(proced-run-status-code ((,class (:foreground ,bat-green))))
+         `(proced-sess ((,class (:foreground ,bat-teal))))
+         `(proced-session-leader-pid ((,class (:foreground ,bat-sky :underline t))))
+         `(proced-time-colon ((,class (:foreground ,bat-overlay1))))
+         `(proced-uninterruptible-sleep-status-code ((,class (:foreground ,bat-red))))
 
 ;;;;; pulse
          `(pulse-highlight-start-face ((,class (:background ,bat-surface1))))
+         `(pulse-highlight-face ((,class (:background ,bat-surface1))))
 
 ;;;;; speedbar
          `(speedbar-button-face ((,class (:foreground ,bat-green))))
@@ -1012,6 +1132,8 @@ The light flavor.")
          `(vc-needs-update-state ((,class (:foreground ,bat-peach))))
          `(vc-removed-state ((,class (:foreground ,bat-red))))
          `(vc-up-to-date-state ((,class (:foreground ,bat-green))))
+         `(log-view-file ((,class (:foreground ,bat-blue :weight bold :extend t))))
+         `(log-view-message ((,class (:foreground ,bat-mauve :weight bold :extend t))))
 
 ;;;;; diff-hl
          `(diff-hl-change ((,class (:foreground ,bat-blue :background ,bat-diff-chg-bg))))
@@ -1026,6 +1148,126 @@ The light flavor.")
          `(smerge-refined-added ((,class (:foreground ,bat-green :background ,bat-diff-add-bg :weight bold :extend t))))
          `(smerge-refined-removed ((,class (:foreground ,bat-red :background ,bat-diff-del-bg :weight bold :extend t))))
          `(smerge-refined-changed ((,class (:foreground ,bat-blue :background ,bat-diff-chg-bg :weight bold :extend t))))
+
+;;;;; cperl-mode
+         `(cperl-array-face ((,class (:foreground ,bat-sky))))
+         `(cperl-hash-face ((,class (:foreground ,bat-peach))))
+         `(cperl-nonoverridable-face ((,class (:foreground ,bat-mauve))))
+
+;;;;; cua
+         `(cua-global-mark ((,class (:foreground ,bat-base :background ,bat-yellow))))
+         `(cua-rectangle ((,class (:foreground ,bat-text :background ,bat-selection))))
+         `(cua-rectangle-noselect ((,class (:foreground ,bat-subtext1 :background ,bat-surface0))))
+
+;;;;; edebug
+         `(edebug-disabled-breakpoint ((,class (:background ,bat-diff-add-bg :extend t))))
+
+;;;;; edmacro
+         `(edmacro-label ((,class (:foreground ,bat-blue :weight bold))))
+
+;;;;; elisp-mode
+         `(elisp-condition ((,class (:foreground ,bat-red))))
+         `(elisp-major-mode-name ((,class (:foreground ,bat-green))))
+         `(elisp-non-local-exit ((,class (:inherit elisp-function :underline (:color ,bat-red)))))
+         `(elisp-rx ((,class (:foreground ,bat-pink))))
+         `(elisp-shorthand-font-lock-face ((,class (:foreground ,bat-sky))))
+         `(elisp-symbol-at-mouse ((,class (:background ,bat-surface0))))
+         `(elisp-symbol-role ((,class (:foreground ,bat-blue))))
+         `(elisp-symbol-role-definition ((,class (:foreground ,bat-blue))))
+         `(elisp-unknown-call ((,class (:foreground ,bat-subtext1))))
+
+;;;;; ert / testcover
+         `(ert-test-result-expected ((,class (:foreground ,bat-base :background ,bat-green))))
+         `(ert-test-result-unexpected ((,class (:foreground ,bat-base :background ,bat-red))))
+         `(testcover-1value ((,class (:background ,bat-diff-chg-bg))))
+         `(testcover-nohits ((,class (:background ,bat-diff-del-bg))))
+
+;;;;; gdb
+         `(breakpoint-disabled ((,class (:foreground ,bat-overlay1))))
+         `(breakpoint-enabled ((,class (:foreground ,bat-red :weight bold))))
+
+;;;;; hexl
+         `(hexl-ascii-region ((,class (:foreground ,bat-text :background ,bat-surface0))))
+
+;;;;; highlight-changes
+         `(highlight-changes ((,class (:foreground ,bat-blue))))
+         `(highlight-changes-delete ((,class (:foreground ,bat-red :underline t))))
+
+;;;;; ibuffer
+         `(ibuffer-locked-buffer ((,class (:foreground ,bat-peach))))
+
+;;;;; image-dired
+         `(image-dired-thumb-flagged ((,class (:foreground ,bat-base :background ,bat-red))))
+         `(image-dired-thumb-header-file-size ((,class (:foreground ,bat-sky))))
+         `(image-dired-thumb-mark ((,class (:foreground ,bat-peach))))
+
+;;;;; make-mode
+         `(makefile-makepp-perl ((,class (:background ,bat-surface0))))
+         `(makefile-space ((,class (:background ,bat-red))))
+
+;;;;; markdown-ts-mode
+         `(markdown-ts-code-block-markup-hidden ((,class (:background ,bat-mantle :extend t))))
+         `(markdown-ts-hard-line-break-space ((,class (:background ,bat-surface0))))
+
+;;;;; nxml-mode
+         `(nxml-glyph ((,class (:foreground ,bat-text :background ,bat-surface0))))
+
+;;;;; package
+         `(package-mark-delete-line ((,class (:background ,bat-diff-del-bg :extend t))))
+         `(package-mark-install-line ((,class (:background ,bat-diff-add-bg :extend t))))
+
+;;;;; rcirc
+         `(rcirc-bright-nick ((,class (:foreground ,bat-sky))))
+         `(rcirc-my-nick ((,class (:foreground ,bat-blue))))
+         `(rcirc-nick-in-message ((,class (:foreground ,bat-yellow))))
+         `(rcirc-other-nick ((,class (:foreground ,bat-teal))))
+         `(rcirc-prompt ((,class (:foreground ,bat-sky))))
+         `(rcirc-server ((,class (:foreground ,bat-overlay1))))
+         `(rcirc-server-prefix ((,class (:foreground ,bat-overlay1))))
+
+;;;;; rst-mode
+         `(rst-level-1 ((,class (:foreground ,bat-heading1 :weight bold))))
+         `(rst-level-2 ((,class (:foreground ,bat-heading2 :weight bold))))
+         `(rst-level-3 ((,class (:foreground ,bat-heading3 :weight bold))))
+         `(rst-level-4 ((,class (:foreground ,bat-heading4 :weight bold))))
+         `(rst-level-5 ((,class (:foreground ,bat-heading5 :weight bold))))
+         `(rst-level-6 ((,class (:foreground ,bat-heading6 :weight bold))))
+
+;;;;; table
+         `(table-cell ((,class (:foreground ,bat-text :background ,bat-surface0))))
+
+;;;;; todo-mode
+         `(todo-archived-only ((,class (:foreground ,bat-overlay1))))
+         `(todo-button ((,class (:background ,bat-surface0))))
+         `(todo-category-string ((,class (:foreground ,bat-blue))))
+         `(todo-comment ((,class (:foreground ,bat-overlay1))))
+         `(todo-diary-expired ((,class (:foreground ,bat-subtext1))))
+         `(todo-done ((,class (:foreground ,bat-overlay1))))
+         `(todo-done-sep ((,class (:foreground ,bat-overlay1))))
+         `(todo-mark ((,class (:foreground ,bat-peach :weight bold))))
+         `(todo-nondiary ((,class (:foreground ,bat-green))))
+         `(todo-prefix-string ((,class (:foreground ,bat-teal))))
+         `(todo-search ((,class (:foreground ,bat-text :background ,bat-selection))))
+         `(todo-sorted-column ((,class (:foreground ,bat-text :background ,bat-surface0))))
+         `(todo-top-priority ((,class (:foreground ,bat-peach))))
+
+;;;;; window-tool-bar
+         `(window-tool-bar-button ((,class (:foreground ,bat-text :background ,bat-surface0
+                                                        :box (:line-width -1 :style released-button)))))
+         `(window-tool-bar-button-hover ((,class (:foreground ,bat-text :background ,bat-selection
+                                                              :box (:line-width -1 :style released-button)))))
+         `(window-tool-bar-button-checked ((,class (:foreground ,bat-text :background ,bat-surface0
+                                                                :box (:line-width -1 :style pressed-button)))))
+         `(window-tool-bar-button-checked-hover ((,class (:foreground ,bat-text :background ,bat-selection
+                                                                      :box (:line-width -1 :style pressed-button)))))
+         `(window-tool-bar-button-disabled ((,class (:foreground ,bat-overlay1 :background ,bat-mantle
+                                                                 :box (:line-width -1 :style released-button)))))
+
+;;;;; sieve
+         `(sieve-action-commands ((,class (:foreground ,bat-blue))))
+         `(sieve-control-commands ((,class (:foreground ,bat-mauve))))
+         `(sieve-tagged-arguments ((,class (:foreground ,bat-peach))))
+         `(sieve-test-commands ((,class (:foreground ,bat-teal))))
 
 ;;;; Third-party packages
 ;;;;; evil
@@ -1123,6 +1365,8 @@ The light flavor.")
          `(company-scrollbar-fg ((,class (:background ,bat-surface2))))
          `(company-preview ((,class (:foreground ,bat-overlay1))))
          `(company-preview-common ((,class (:foreground ,bat-blue :weight bold))))
+         `(company-echo-common ((,class (:foreground ,bat-blue :weight bold))))
+         `(company-template-field ((,class (:foreground ,bat-text :background ,bat-selection))))
 
 ;;;;; consult
          `(consult-file ((,class (:foreground ,bat-subtext1))))
@@ -1145,6 +1389,9 @@ The light flavor.")
          `(corfu-annotations ((,class (:foreground ,bat-overlay2))))
          `(corfu-deprecated ((,class (:foreground ,bat-overlay2 :strike-through t))))
          `(corfu-popupinfo ((,class (:foreground ,bat-text :background ,bat-mantle))))
+         `(corfu-indexed ((,class (:foreground ,bat-subtext1 :background ,bat-surface0 :height 0.75))))
+         `(corfu-quick1 ((,class (:foreground ,bat-base :background ,bat-blue :weight bold))))
+         `(corfu-quick2 ((,class (:foreground ,bat-base :background ,bat-mauve :weight bold))))
 
 ;;;;; copilot
          `(copilot-overlay-face ((,class (:foreground ,bat-overlay1 :slant italic))))
@@ -1205,6 +1452,9 @@ The light flavor.")
          `(flycheck-fringe-error ((,class (:foreground ,bat-red))))
          `(flycheck-fringe-warning ((,class (:foreground ,bat-yellow))))
          `(flycheck-fringe-info ((,class (:foreground ,bat-teal))))
+         `(flycheck-annotate-error-background ((,class (:background ,bat-diff-del-bg :extend t))))
+         `(flycheck-annotate-info-background ((,class (:background ,bat-diff-chg-bg :extend t))))
+         `(flycheck-annotate-warning-background ((,class (:background ,bat-surface0 :extend t))))
 
 ;;;;; erlang
          `(erlang-font-lock-exported-function-name-face ((,class (:foreground ,bat-blue :weight bold))))
@@ -1263,6 +1513,71 @@ The light flavor.")
          `(haskell-interactive-face-result ((,class (:foreground ,bat-green))))
          `(haskell-interactive-face-garbage ((,class (:foreground ,bat-overlay1))))
 
+;;;;; helm
+         `(helm-M-x-short-doc ((,class (:foreground ,bat-overlay1))))
+         `(helm-bookmark-addressbook ((,class (:foreground ,bat-peach))))
+         `(helm-bookmark-file ((,class (:foreground ,bat-text))))
+         `(helm-bookmark-file-not-found ((,class (:foreground ,bat-overlay1))))
+         `(helm-bookmark-gnus ((,class (:foreground ,bat-mauve))))
+         `(helm-bookmark-info ((,class (:foreground ,bat-green))))
+         `(helm-bookmark-man ((,class (:foreground ,bat-yellow))))
+         `(helm-bookmark-w3m ((,class (:foreground ,bat-teal))))
+         `(helm-buffer-archive ((,class (:foreground ,bat-yellow))))
+         `(helm-buffer-directory ((,class (:foreground ,bat-blue :weight bold))))
+         `(helm-buffer-not-saved ((,class (:foreground ,bat-red))))
+         `(helm-buffer-process ((,class (:foreground ,bat-teal))))
+         `(helm-buffer-renamed-out ((,class (:foreground ,bat-green))))
+         `(helm-buffer-saved-out ((,class (:foreground ,bat-peach))))
+         `(helm-buffer-size ((,class (:foreground ,bat-overlay1))))
+         `(helm-delete-async-message ((,class (:foreground ,bat-yellow))))
+         `(helm-eshell-prompts-buffer-name ((,class (:foreground ,bat-green))))
+         `(helm-eshell-prompts-promptidx ((,class (:foreground ,bat-sky))))
+         `(helm-etags-file ((,class (:foreground ,bat-yellow))))
+         `(helm-fd-finish ((,class (:foreground ,bat-green))))
+         `(helm-ff-backup-file ((,class (:foreground ,bat-overlay1))))
+         `(helm-ff-denied ((,class (:foreground ,bat-red))))
+         `(helm-ff-directory ((,class (:foreground ,bat-blue :weight bold))))
+         `(helm-ff-dotted-directory ((,class (:foreground ,bat-overlay1))))
+         `(helm-ff-dotted-symlink-directory ((,class (:foreground ,bat-overlay1 :slant italic))))
+         `(helm-ff-executable ((,class (:foreground ,bat-green))))
+         `(helm-ff-file-extension ((,class (:foreground ,bat-mauve))))
+         `(helm-ff-invalid-symlink ((,class (:foreground ,bat-red :weight bold))))
+         `(helm-ff-pipe ((,class (:foreground ,bat-yellow))))
+         `(helm-ff-prefix ((,class (:foreground ,bat-base :background ,bat-yellow))))
+         `(helm-ff-rsync-progress-1 ((,class (:foreground ,bat-base :background ,bat-teal))))
+         `(helm-ff-rsync-progress-2 ((,class (:foreground ,bat-base :background ,bat-peach))))
+         `(helm-ff-rsync-progress-3 ((,class (:foreground ,bat-base :background ,bat-subtext1))))
+         `(helm-ff-rsync-progress-svg ((,class (:foreground ,bat-text :background ,bat-mantle))))
+         `(helm-ff-socket ((,class (:foreground ,bat-pink))))
+         `(helm-ff-suid ((,class (:foreground ,bat-base :background ,bat-red))))
+         `(helm-grep-file ((,class (:foreground ,bat-mauve))))
+         `(helm-grep-finish ((,class (:foreground ,bat-green))))
+         `(helm-grep-lineno ((,class (:foreground ,bat-overlay1))))
+         `(helm-grep-match ((,class (:inherit helm-match))))
+         `(helm-history-remote ((,class (:foreground ,bat-peach))))
+         `(helm-indirect-buffer ((,class (:foreground ,bat-overlay1 :slant italic))))
+         `(helm-lisp-completion-info ((,class (:foreground ,bat-red))))
+         `(helm-lisp-show-completion ((,class (:background ,bat-surface0))))
+         `(helm-locate-finish ((,class (:foreground ,bat-green))))
+         `(helm-moccur-buffer ((,class (:foreground ,bat-teal))))
+         `(helm-mode-prefix ((,class (:foreground ,bat-base :background ,bat-red))))
+         `(helm-no-file-buffer-modified ((,class (:foreground ,bat-peach))))
+         `(helm-resume-need-update ((,class (:foreground ,bat-base :background ,bat-red))))
+         `(helm-selection-line ((,class (:background ,bat-surface0))))
+         `(helm-time-zone-current ((,class (:foreground ,bat-green))))
+         `(helm-time-zone-home ((,class (:foreground ,bat-red))))
+         `(helm-tooltip ((,class (:foreground ,bat-text :background ,bat-mantle))))
+         `(helm-ucs-char ((,class (:foreground ,bat-yellow))))
+         `(helm-candidate-number ((,class (:foreground ,bat-peach :weight bold))))
+         `(helm-dim-prompt ((,class (:foreground ,bat-overlay1))))
+         `(helm-header-line-left-margin ((,class (:foreground ,bat-base :background ,bat-yellow))))
+         `(helm-match ((,class (:foreground ,bat-blue :weight bold))))
+         `(helm-prefarg ((,class (:foreground ,bat-green))))
+         `(helm-selection ((,class (:background ,bat-surface0 :extend t))))
+         `(helm-separator ((,class (:foreground ,bat-overlay1))))
+         `(helm-source-header ((,class (:foreground ,bat-mauve :background ,bat-mantle :weight bold :extend t))))
+         `(helm-visible-mark ((,class (:foreground ,bat-base :background ,bat-yellow))))
+
 ;;;;; hydra
          `(hydra-face-red ((,class (:foreground ,bat-red :weight bold))))
          `(hydra-face-blue ((,class (:foreground ,bat-blue :weight bold))))
@@ -1284,6 +1599,7 @@ The light flavor.")
          `(ivy-match-required-face ((,class (:foreground ,bat-red))))
          `(ivy-remote ((,class (:foreground ,bat-mauve))))
          `(ivy-virtual ((,class (:foreground ,bat-overlay2))))
+         `(ivy-cursor ((,class (:foreground ,bat-base :background ,bat-text))))
 
 ;;;;; jinx
          `(jinx-misspelled ((,class (:underline (:style wave :color ,bat-red)))))
@@ -1300,6 +1616,21 @@ The light flavor.")
          `(lsp-face-highlight-textual ((,class (:background ,bat-surface0))))
          `(lsp-face-highlight-read ((,class (:background ,bat-surface0))))
          `(lsp-face-highlight-write ((,class (:background ,bat-surface0 :weight bold))))
+         `(lsp-dired-path-error-face ((,class (:underline (:style wave :color ,bat-red)))))
+         `(lsp-dired-path-hint-face ((,class (:underline (:style wave :color ,bat-green)))))
+         `(lsp-dired-path-info-face ((,class (:underline (:style wave :color ,bat-teal)))))
+         `(lsp-dired-path-warning-face ((,class (:underline (:style wave :color ,bat-yellow)))))
+         `(lsp-headerline-breadcrumb-path-error-face ((,class (:inherit lsp-headerline-breadcrumb-path-face :underline (:style wave :color ,bat-red)))))
+         `(lsp-headerline-breadcrumb-path-hint-face ((,class (:inherit lsp-headerline-breadcrumb-path-face :underline (:style wave :color ,bat-green)))))
+         `(lsp-headerline-breadcrumb-path-info-face ((,class (:inherit lsp-headerline-breadcrumb-path-face :underline (:style wave :color ,bat-teal)))))
+         `(lsp-headerline-breadcrumb-path-warning-face ((,class (:inherit lsp-headerline-breadcrumb-path-face :underline (:style wave :color ,bat-yellow)))))
+         `(lsp-headerline-breadcrumb-symbols-error-face ((,class (:inherit lsp-headerline-breadcrumb-symbols-face :underline (:style wave :color ,bat-red)))))
+         `(lsp-headerline-breadcrumb-symbols-hint-face ((,class (:inherit lsp-headerline-breadcrumb-symbols-face :underline (:style wave :color ,bat-green)))))
+         `(lsp-headerline-breadcrumb-symbols-info-face ((,class (:inherit lsp-headerline-breadcrumb-symbols-face :underline (:style wave :color ,bat-teal)))))
+         `(lsp-headerline-breadcrumb-symbols-warning-face ((,class (:inherit lsp-headerline-breadcrumb-symbols-face :underline (:style wave :color ,bat-yellow)))))
+         `(lsp-installation-buffer-face ((,class (:foreground ,bat-green))))
+         `(lsp-installation-finished-buffer-face ((,class (:foreground ,bat-peach))))
+         `(lsp-modeline-code-actions-preferred-face ((,class (:foreground ,bat-yellow))))
 
 ;;;;; lsp-ui
          `(lsp-ui-doc-background ((,class (:background ,bat-mantle))))
@@ -1321,6 +1652,14 @@ The light flavor.")
          `(lsp-ui-sideline-global ((,class (:foreground ,bat-overlay2))))
 
 ;;;;; magit
+         `(magit-blame-highlight ((,class (:background ,bat-surface0 :extend t))))
+         `(magit-diff-added-indicator ((,class (:foreground ,bat-green))))
+         `(magit-diff-base-heading ((,class (:foreground ,bat-base :background ,bat-yellow :extend t))))
+         `(magit-diff-base-indicator ((,class (:foreground ,bat-blue))))
+         `(magit-diff-our-heading ((,class (:foreground ,bat-red :background ,bat-mantle :extend t))))
+         `(magit-diff-removed-indicator ((,class (:foreground ,bat-red))))
+         `(magit-diff-their-heading ((,class (:foreground ,bat-green :background ,bat-mantle :extend t))))
+         `(magit-refname ((,class (:foreground ,bat-overlay1))))
 ;;;;;; magit-bisect
          `(magit-bisect-bad ((,class (:foreground ,bat-red))))
          `(magit-bisect-good ((,class (:foreground ,bat-green))))
@@ -1508,6 +1847,7 @@ The light flavor.")
          `(markdown-html-attr-value-face ((,class (:foreground ,bat-green))))
          `(markdown-html-tag-name-face ((,class (:foreground ,bat-blue))))
          `(markdown-table-face ((,class (:foreground ,bat-subtext0))))
+         `(markdown-highlighting-face ((,class (:foreground ,bat-base :background ,bat-yellow))))
 
 ;;;;; mistty
          `(mistty-fringe-face ((,class (:foreground ,bat-overlay0))))
@@ -1558,6 +1898,15 @@ The light flavor.")
          `(transient-purple ((,class (:foreground ,bat-mauve :weight bold))))
          `(transient-red ((,class (:foreground ,bat-red :weight bold))))
          `(transient-teal ((,class (:foreground ,bat-teal :weight bold))))
+         `(transient-higher-level ((,class (:underline t))))
+         `(transient-key-exit ((,class (:foreground ,bat-red))))
+         `(transient-key-noop ((,class (:foreground ,bat-overlay1))))
+         `(transient-key-recurse ((,class (:foreground ,bat-peach))))
+         `(transient-key-return ((,class (:foreground ,bat-mauve))))
+         `(transient-key-stack ((,class (:foreground ,bat-blue :weight bold))))
+         `(transient-key-stay ((,class (:foreground ,bat-teal :weight bold))))
+         `(transient-mismatched-key ((,class (:foreground ,bat-yellow :underline t))))
+         `(transient-nonstandard-key ((,class (:foreground ,bat-yellow :underline t))))
 
 ;;;;; treemacs
          `(treemacs-directory-face ((,class (:foreground ,bat-blue :weight bold))))
@@ -1594,6 +1943,8 @@ The light flavor.")
          `(vertico-group-title ((,class (:foreground ,bat-mauve :weight bold :slant italic))))
          `(vertico-group-separator ((,class (:foreground ,bat-overlay2 :strike-through t))))
          `(vertico-multiline ((,class (:foreground ,bat-overlay2))))
+         `(vertico-quick1 ((,class (:foreground ,bat-base :background ,bat-blue :weight bold))))
+         `(vertico-quick2 ((,class (:foreground ,bat-base :background ,bat-mauve :weight bold))))
 
 ;;;;; web-mode
          `(web-mode-error-face ((,class (:foreground ,bat-red :underline t))))
