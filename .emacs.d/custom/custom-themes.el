@@ -2,7 +2,7 @@
 ;; Copyright (C) 2016-2022, 2024-2026  Dan Harms (dan.harms)
 ;; Author: Dan Harms <enniomore@icloud.com>
 ;; Created: Wednesday, December 21, 2016
-;; Modified Time-stamp: <2026-01-07 19:08:36 dharms>
+;; Modified Time-stamp: <2026-12-01 10:26:10 dharms>
 ;; Modified by: Dan Harms
 ;; Keywords: themes colors
 
@@ -273,7 +273,7 @@
            (custom-theme-set-faces sym '(magit-section-highlight ((t (:background "PaleGoldenrod"))))))
           ((eq sym 'yoshi)
            (harmsway/make-comment-delimiter-face-same-as-comment-face))
-          ((eq sym 'zenburn)
+          ((memq sym '(zenburn zenburn-high-contrast))
            (custom-theme-set-faces sym '(region ((t (:background "#5F5F5F"))))))
           ((memq sym '(nordless lavenderless broceliande chocolateless seagreenless nofrils-darkless
                                 hydrangealess einkless darkless))
